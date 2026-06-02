@@ -1,0 +1,76 @@
+---
+type: workflow
+status: active
+platform: jst
+updated: 2026-06-02
+source: auto-generated
+workflow_id: jst_massage_chair_order_remark
+---
+
+# jst_massage_chair_order_remark — 按摩椅订单自动备注
+
+<!-- AUTO-GENERATED:START -->
+
+## 状态
+
+active
+
+## 所属平台
+
+jst
+
+## 中文名称
+
+聚水潭按摩椅订单自动备注
+
+## 触发方式（触发词）
+
+`jst_massage_chair_order_remark`, `按摩椅订单自动备注`, `聚水潭按摩椅备注`, `猫超按摩椅订单备注`, `按摩椅订单备注`
+
+```bash
+# dry-run（安全预览）
+python3 run.py workflow jst_massage_chair_order_remark --dry-run
+```
+
+
+
+## 业务目标
+
+_详见 `01-工作流/jst_massage_chair_order_remark.md` 人工描述区域_
+
+## 执行流程（Steps）
+
+| Step | 说明 |
+|---|---|
+| `check_inputs` | 解析参数 |
+| `fetch_orders` | 查询聚水潭订单 |
+| `load_massage_chair_mapping` | 读取按摩椅资料表 |
+| `build_remark_plan` | 生成备注计划 |
+| `apply_remarks` | 执行备注 |
+| `collect_outputs` | 收集结果 |
+
+## 依赖能力
+
+_详见 `01-工作流/jst_massage_chair_order_remark.md` 人工描述区域_
+
+## 相关文件
+
+- `运营自动化工具/workflows/jst_massage_chair_order_remark/`
+- `运营自动化工具/tasks/jst_massage_chair_order_remark/task.yaml`
+
+## Hermes 调用建议
+
+⚠️ 需确认
+
+```bash
+# 推荐调用方式
+python3 run.py workflow jst_massage_chair_order_remark --dry-run
+```
+
+## Codex 开发建议
+
+- 新增功能时在 `workflows/jst_massage_chair_order_remark/steps.py` 中添加新 step
+- 禁止在此 workflow 层直接请求平台 URL / Cookie / Token
+- 必须支持 `--dry-run`，危险操作用 `if not ctx.dry_run:` 守卫
+
+<!-- AUTO-GENERATED:END -->
