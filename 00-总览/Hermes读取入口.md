@@ -13,13 +13,29 @@ source: ai-updated
 
 <!-- AUTO-GENERATED:START -->
 
-## 优先读取顺序
+## 强制重读规则
 
-1. **本文件** `00-总览/Hermes读取入口.md`
-2. `00-总览/Workflow命令映射表.md`
+Hermes 在执行任何以下任务前，必须重新读取 AI Knowledge Base，不得只依赖历史 memory：
+
+- 电商Brain
+- 运营店铺
+- 猫超
+- 聚水潭
+- 自动化 workflow
+- 小红书内容生成
+- Codex 开发交付
+- Hermes 调度任务
+
+如果 Hermes memory 与 AI Knowledge Base 内容冲突，以 AI Knowledge Base 为准。
+
+## 必须优先读取顺序
+
+1. `00-总览/知识库版本.md`
+2. `00-总览/Hermes读取入口.md`
 3. `00-总览/系统能力地图.md`
-4. `01-工作流/<workflow_id>.md`
-5. `03-SOP/Hermes调用项目知识库SOP.md`
+4. `00-总览/自动化工作流总览.md`
+5. `00-总览/Workflow命令映射表.md`
+6. `00-总览/当前项目状态.md`
 
 ## 任务决策树
 
@@ -27,33 +43,27 @@ source: ai-updated
 收到中文需求
     │
     ▼
-查 Workflow命令映射表.md
+先读取 知识库版本.md
     │
-    ├─ 已有 workflow？
-    │       ├─ YES → 读取 01-工作流/<id>.md → 按触发方式执行
-    │       └─ NO  → 进入 03-SOP/新增自动化工作流SOP.md 或 03-SOP/新增平台能力SOP.md
+    ▼
+再读取 Hermes读取入口.md
     │
-    ├─ 需求涉及知识库更新？→ 优先走 ai_knowledge_base_update
-    ├─ 需求涉及猫超商品销售 CSV 分析？→ 走 jst_tmcs_shop_product_sales_analysis
-    ├─ 需求涉及猫超？→ 先读 02-平台能力/tmcs猫超.md
-    ├─ 需求涉及聚水潭？→ 先读 02-平台能力/jst聚水潭.md
-    ├─ 需求涉及 Excel/主数据？→ 先读 02-平台能力/本地Excel与主数据.md
-    └─ 需求涉及浏览器/Session？→ 先读 02-平台能力/浏览器与SessionHub.md
+    ▼
+若任务属于电商Brain / 运营店铺 / 猫超 / 聚水潭 / 自动化 workflow / 小红书内容生成 / Codex 开发交付 / Hermes 调度
+    │
+    └─ 强制继续读取 系统能力地图 / 工作流总览 / Workflow命令映射表 / 当前项目状态
+            │
+            ├─ 已有 workflow → 读取 01-工作流/<id>.md
+            └─ 无现成 workflow → 进入相应 SOP
 ```
 
 ## 执行前必知规则
 
-- 涉及平台写入、主数据写入、通知发送时先 dry-run
-- 知识库更新不再默认走 `scripts/sync_ai_knowledge_base.py`
-- 需要知识库刷新时，优先运行 `ai_knowledge_base_update`
-- 无法确认命令或状态时，明确写“待确认”
-
-## 关键 workflow 补充
-
-| 需求关键词 | 对应 workflow | 参考文件 |
-|---|---|---|
-| 知识库同步、AI知识库、更新知识库 | `ai_knowledge_base_update` | `01-工作流/ai_knowledge_base_update.md` |
-| 猫超店铺商品销售分析、商品销售情况分析 | `jst_tmcs_shop_product_sales_analysis` | `01-工作流/jst_tmcs_shop_product_sales_analysis.md` |
+- 有平台写入、主数据写入、通知发送风险的任务必须先 dry-run
+- 知识库更新优先走 `ai_knowledge_base_update`
+- `scripts/sync_ai_knowledge_base.py` 只作为 legacy / fallback
+- 不要只凭历史 memory 直接执行旧命令
+- 如果 memory 与知识库冲突，以知识库为准
 
 ## 知识库维护
 
@@ -62,12 +72,12 @@ source: ai-updated
 cd /Users/dasheng/Desktop/电商Brain/02-运营店铺/运营自动化工具
 python3 run.py workflow ai_knowledge_base_update --source-root /Users/dasheng/Desktop/电商Brain/02-运营店铺 --kb-root /Users/dasheng/Desktop/电商Brain-AI-Knowledge
 
-# legacy / fallback
+# 只刷新版本文件并复核校验
 cd /Users/dasheng/Desktop/电商Brain/02-运营店铺
-python scripts/sync_ai_knowledge_base.py
+python3 scripts/finalize_ai_knowledge_base.py
 
 # 校验
-python scripts/validate_ai_knowledge_base.py
+python3 scripts/validate_ai_knowledge_base.py
 ```
 
 <!-- AUTO-GENERATED:END -->

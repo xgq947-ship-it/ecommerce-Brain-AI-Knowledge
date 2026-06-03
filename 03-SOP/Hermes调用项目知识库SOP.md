@@ -12,24 +12,35 @@ source: ai-updated
 
 ## 概述
 
-本 SOP 规定 Hermes 如何读取和使用本项目的 AI Knowledge Base，避免跳过总览、误用旧入口或直接猜测任务命令。
+本 SOP 规定 Hermes 如何读取和使用本项目的 AI Knowledge Base，避免依赖历史 memory、误用旧入口或跳过最新知识库版本。
 
-## 标准流程
+## 强制规则
 
-1. 先读 `00-总览/Hermes读取入口.md`
-2. 再读 `00-总览/Workflow命令映射表.md`
-3. 确认已有 workflow 后，再进入 `01-工作流/<workflow_id>.md`
-4. 如果没有现成 workflow，按 `03-SOP/新增自动化工作流SOP.md` 或 `03-SOP/新增平台能力SOP.md` 处理
+- 不要依赖历史 memory。
+- 每次任务前重新读取知识库版本和核心入口文件。
+- 如果 Hermes memory 与 AI Knowledge Base 内容冲突，以 AI Knowledge Base 为准。
 
-## 读取顺序
+## 每次任务前的必读顺序
 
-| 顺序 | 文件 | 用途 |
-|---|---|---|
-| 1 | `00-总览/Hermes读取入口.md` | 决定应该继续读哪里 |
-| 2 | `00-总览/Workflow命令映射表.md` | 中文需求到 workflow 的快速映射 |
-| 3 | `00-总览/系统能力地图.md` | 了解平台边界和能力范围 |
-| 4 | `01-工作流/<workflow_id>.md` | 查看执行命令、dry-run、依赖能力 |
-| 5 | `02-平台能力/*.md` | 查看平台命令和鉴权/浏览器口径 |
+1. `00-总览/知识库版本.md`
+2. `00-总览/Hermes读取入口.md`
+3. `00-总览/系统能力地图.md`
+4. `00-总览/自动化工作流总览.md`
+5. `00-总览/Workflow命令映射表.md`
+6. `00-总览/当前项目状态.md`
+
+## 适用任务范围
+
+以下任务类型都必须按上面的顺序重新读取知识库：
+
+- 电商Brain
+- 运营店铺
+- 猫超
+- 聚水潭
+- 自动化 workflow
+- 小红书内容生成
+- Codex 开发交付
+- Hermes 调度任务
 
 ## 执行规则
 
@@ -37,7 +48,7 @@ source: ai-updated
 - 不确定命令时，优先写“待确认”，不要猜
 - 遇到 `AUTH_REQUIRED` 先走平台鉴权恢复
 - 不直接读取或暴露 Cookie、Token、账号密码
-- 不跳过知识库总览直接执行历史记忆中的命令
+- 不跳过知识库版本和核心入口直接执行历史记忆中的命令
 
 ## 当知识库可能过期时
 
@@ -50,16 +61,12 @@ python3 run.py workflow ai_knowledge_base_update \
   --kb-root /Users/dasheng/Desktop/电商Brain-AI-Knowledge
 ```
 
-由当前 AI 会话完成理解和更新后，再执行知识库校验。
+必要时再执行：
 
-## 输出要求
-
-Hermes 在回复用户时，至少要明确：
-
-- 采用的 workflow 或平台命令
-- 是否先 dry-run
-- 是否涉及真实写入
-- 如果没有现成能力，应该进入哪个 SOP
+```bash
+cd /Users/dasheng/Desktop/电商Brain/02-运营店铺
+python3 scripts/finalize_ai_knowledge_base.py
+```
 
 ## 与 AI 知识库更新 workflow 的关系
 
