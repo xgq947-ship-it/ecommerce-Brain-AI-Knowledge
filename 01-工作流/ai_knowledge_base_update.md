@@ -1,0 +1,94 @@
+---
+type: workflow
+status: active
+platform: all
+updated: 2026-06-03
+source: ai-updated
+workflow_id: ai_knowledge_base_update
+---
+
+# AI知识库同步更新
+
+<!-- AUTO-GENERATED:START -->
+
+## 状态
+
+active
+
+## 所属平台
+
+all
+
+## 中文名称
+
+AI知识库同步更新
+
+## 触发方式（触发词）
+
+`AI知识库同步更新`、`知识库同步更新`、`更新AI Knowledge Base`
+
+```bash
+python3 run.py workflow ai_knowledge_base_update \
+  --source-root /Users/dasheng/Desktop/电商Brain/02-运营店铺 \
+  --kb-root /Users/dasheng/Desktop/电商Brain-AI-Knowledge
+```
+
+## 业务目标
+
+读取固定提示词、扫描最新项目、把更新请求包交给当前 AI 会话理解，然后按 `updates.json` 回写 AI Knowledge Base，最后调用校验脚本确认知识库完整性。
+
+## 执行流程
+
+| Step | 说明 |
+|---|---|
+| `check_inputs` | 校验 `--source-root`、`--kb-root`、`--prompt-file`、`--updates-file` |
+| `collect_context` | 扫描 workflow、task、README、docs、scripts、CLI、配置和现有知识库 |
+| `build_update_bundle` | 生成固定提示词、目标文档清单、差异提示、源项目摘要 |
+| `apply_updates` | 按当前 AI 会话产出的 `updates.json` 只更新 `AUTO-GENERATED` 区域 |
+| `validate_knowledge_base` | 调用 `scripts/validate_ai_knowledge_base.py` 校验 |
+| `collect_outputs` | 汇总 bundle 路径、更新结果、校验结果 |
+
+## 依赖能力
+
+- 当前 AI 会话负责理解和生成更新内容
+- `scripts/validate_ai_knowledge_base.py` 负责结构校验
+- `scripts/sync_ai_knowledge_base.py` 仅作为 legacy / fallback
+
+## 相关文件
+
+- `运营自动化工具/workflows/ai_knowledge_base_update/`
+- `运营自动化工具/tasks/ai_knowledge_base_update.py`
+- `运营自动化工具/tasks/ai_knowledge_base_update.yaml`
+- `运营自动化工具/runtime/ai_knowledge_base_update/`
+
+## 输入
+
+- `--source-root`：源项目目录
+- `--kb-root`：AI Knowledge Base 目录
+- `--prompt-file`：固定提示词模板，默认 `workflows/ai_knowledge_base_update/prompt_template.md`
+- `--updates-file`：当前 AI 会话产出的更新包 JSON
+
+## 输出
+
+- `latest_update_request.md`
+- `latest_source_manifest.json`
+- `latest_targets.json`
+- 应用结果和校验结果
+
+## Hermes
+
+Hermes 可先运行本 workflow 生成更新请求包，再把请求包交给当前 AI 会话；Hermes 自己不直接生成知识库内容。
+
+## Codex
+
+Codex 开发收尾时，应优先运行本 workflow，而不是直接依赖规则脚本刷新知识库。
+
+## 已知问题
+
+当前 workflow 不内嵌某个固定模型客户端；必须由当前 AI 会话负责真正的知识理解。
+
+## 下次优化
+
+增加 `updates.json` 差异摘要、归档记录和知识库变更报告。
+
+<!-- AUTO-GENERATED:END -->
