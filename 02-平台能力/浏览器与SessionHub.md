@@ -1,9 +1,9 @@
 ---
-type: platform-capability
+type: platform
 status: active
-platform: browser
-updated: 2026-06-02
-source: auto-generated
+platform: multi
+updated: 2026-06-03
+source: ai-updated
 ---
 
 # 浏览器与 SessionHub
@@ -17,6 +17,8 @@ source: auto-generated
 | **主浏览器**（日常 Chrome） | 真实页面观察、学习新接口、操作复杂 UI | 本机日常使用的 Chrome |
 | **9222 专用浏览器**（SessionHub） | 稳定执行、scene 沉淀、长期复用 | `localhost:9222` CDP |
 
+> 主浏览器与 9222 专用浏览器是相互独立的应用实例，互不抢占焦点。
+
 ### 主浏览器职责
 
 - 由用户先手动打开目标页面
@@ -29,6 +31,29 @@ source: auto-generated
 - 稳定执行正式业务（scene 回放）
 - 长期沉淀 scene 资产
 - 会话校验与恢复
+
+## 9222 静默运行策略
+
+> 原则：9222 专用浏览器默认 **静默后台运行**，不抢占前台焦点；**仅当检测到登录页** 时才主动切到前台，让用户手动登录。
+
+| 场景 | 行为 |
+|---|---|
+| 启动 9222（冷启动） | `open -g` 后台启动 + 压回后台，不弹窗 |
+| 9222 已在运行 | 非登录场景也压回后台，避免上次残留前台窗口持续打扰 |
+| 检测到登录页 | 切到前台让用户手动登录，并抛出 `*_LOGIN_REQUIRED` 中断当前命令 |
+| dry-run / 无风险 | 不触发任何弹窗 |
+
+统一出口：
+
+- `Ops-Cli/sessionhub/scene/chrome_cdp.py` → `surface_for_login(reason)`：切前台 + 抛错，是 9222 唯一允许主动弹窗的出口。
+- `Ops-Cli/src/ops_cli/platforms/jst/shared.py` → `surface_jst_login_if_needed(page)`：聚水潭通用登录检测（URL 命中 `/login`，或正文同时出现「登录」+「密码/账号」）。
+
+覆盖的 9222 自动化流程：
+
+- 猫超（tmcs）：`fulfillment` / `xp_workorder` / `zdx` / `inventory`（库存为原生 CDP 抓包路径，单独做了登录检测）
+- 聚水潭（jst）：`profit` / `stats` / `order` / `report` / `shop_goods`
+
+> 主浏览器是独立的另一个应用，AppleScript 的 `hide` / `activate` 只作用于 9222 专用 Chrome，不会影响日常浏览窗口。
 
 ## 命令
 
@@ -59,8 +84,8 @@ Ops-Cli/sessionhub/
 
 当平台 session 失效时，交互终端（有 TTY）自动触发：
 
-1. 自动拉起 9222 专用浏览器
-2. 等待手动登录一次
+1. 自动拉起 9222 专用浏览器（后台静默）
+2. 等待手动登录一次（检测到登录页时自动切前台）
 3. 登录后脚本按 scene 配置自动刷新页面 / 点击固定按钮
 4. 捕获新 scene 后只重试原命令一次
 
