@@ -2,7 +2,7 @@
 type: workflow
 status: active
 platform: local/nas
-updated: 2026-06-02
+updated: 2026-06-05
 source: auto-generated
 workflow_id: company_nas_index
 ---
@@ -77,8 +77,12 @@ _详见 `01-工作流/company_nas_index.md` 人工描述区域_
 
 ✅ 可自动调用
 
+无参数即按 workflow 默认行为直接执行，无需追问参数。
+
 ```bash
-# 推荐调用方式
+# 直接执行（按默认参数）
+python3 run.py workflow company_nas_index
+# 安全预览（不写入/不发送）
 python3 run.py workflow company_nas_index --dry-run
 ```
 

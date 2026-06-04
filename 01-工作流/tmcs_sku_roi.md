@@ -2,7 +2,7 @@
 type: workflow
 status: active
 platform: local
-updated: 2026-06-02
+updated: 2026-06-05
 source: auto-generated
 workflow_id: tmcs_sku_roi
 ---
@@ -66,8 +66,12 @@ _详见 `01-工作流/tmcs_sku_roi.md` 人工描述区域_
 
 ✅ 可自动调用
 
+无参数即按 workflow 默认行为直接执行，无需追问参数。
+
 ```bash
-# 推荐调用方式
+# 直接执行（按默认参数）
+python3 run.py workflow tmcs_sku_roi
+# 安全预览（不写入/不发送）
 python3 run.py workflow tmcs_sku_roi --dry-run
 ```
 

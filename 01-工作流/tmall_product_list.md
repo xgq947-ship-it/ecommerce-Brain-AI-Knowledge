@@ -2,7 +2,7 @@
 type: workflow
 status: active
 platform: tmcs
-updated: 2026-06-02
+updated: 2026-06-05
 source: auto-generated
 workflow_id: tmall_product_list
 ---
@@ -77,8 +77,12 @@ _详见 `01-工作流/tmall_product_list.md` 人工描述区域_
 
 ✅ 可自动调用
 
+无参数即按 workflow 默认行为直接执行，无需追问参数。
+
 ```bash
-# 推荐调用方式
+# 直接执行（按默认参数）
+python3 run.py workflow tmall_product_list
+# 安全预览（不写入/不发送）
 python3 run.py workflow tmall_product_list --dry-run
 ```
 

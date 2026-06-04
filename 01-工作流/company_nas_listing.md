@@ -2,7 +2,7 @@
 type: workflow
 status: active
 platform: local/nas
-updated: 2026-06-02
+updated: 2026-06-05
 source: auto-generated
 workflow_id: company_nas_listing
 ---
@@ -61,7 +61,7 @@ _详见 `01-工作流/company_nas_listing.md` 人工描述区域_
 |------|------|--------------|
 | `check_inputs` | 解析参数（含自然语言）、校验品牌/类目/型号 | 缺参数时安全跳过 |
 | `parse_listing_request` | 解析型号规格（`load_models`） | 只解析 |
-| `search_nas_index` | 挂载 NAS + 索引定位源目录 + 选材计数 | 只读预览 |
+| `search_nas_index` | 挂载 NAS + 索引定位源目录 + 选材计数（索引加速 / 实时回退） | 只读预览 |
 | `copy_product_assets` | 复制素材到目标目录（`copy_product`） | **跳过：不复制/移动任何文件** |
 | `build_listing_data` | 匹配聚水潭 + 生成上架数据 Excel | **跳过：不生成/覆盖 Excel** |
 | `collect_artifacts` | 校验产出、收尾卸载 NAS | 卸载 + 汇总 |
@@ -77,10 +77,14 @@ _详见 `01-工作流/company_nas_listing.md` 人工描述区域_
 
 ## Hermes 调用建议
 
-⚠️ 需确认
+✅ 可自动调用
+
+无参数即按 workflow 默认行为直接执行，无需追问参数。
 
 ```bash
-# 推荐调用方式
+# 直接执行（按默认参数）
+python3 run.py workflow company_nas_listing
+# 安全预览（不写入/不发送）
 python3 run.py workflow company_nas_listing --dry-run
 ```
 

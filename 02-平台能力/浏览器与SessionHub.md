@@ -46,14 +46,38 @@ source: ai-updated
 统一出口：
 
 - `Ops-Cli/sessionhub/scene/chrome_cdp.py` → `surface_for_login(reason)`：切前台 + 抛错，是 9222 唯一允许主动弹窗的出口。
-- `Ops-Cli/src/ops_cli/platforms/jst/shared.py` → `surface_jst_login_if_needed(page)`：聚水潭通用登录检测（URL 命中 `/login`，或正文同时出现「登录」+「密码/账号」）。
+- `Ops-Cli/src/ops_cli/platforms/jst/shared.py` → `surface_jst_login_if_needed(page)`：聚水潭通用登录检测。
 
-覆盖的 9222 自动化流程：
+## Session 恢复流程
 
-- 猫超（tmcs）：`fulfillment` / `xp_workorder` / `zdx` / `inventory`（库存为原生 CDP 抓包路径，单独做了登录检测）
-- 聚水潭（jst）：`profit` / `stats` / `order` / `report` / `shop_goods`
+当平台 session 失效时自动触发：
 
-> 主浏览器是独立的另一个应用，AppleScript 的 `hide` / `activate` 只作用于 9222 专用 Chrome，不会影响日常浏览窗口。
+1. 自动拉起 9222 专用浏览器（后台静默）
+2. 等待手动登录一次（检测到登录页时自动切前台）
+3. 登录后脚本按 scene 配置自动刷新页面 / 点击固定按钮
+4. 捕获新 scene 后只重试原命令一次
+
+### 恢复条件控制
+
+| 条件 | 行为 |
+|---|---|
+| 有 TTY（交互终端） | 自动拉起浏览器恢复 |
+| 无 TTY 但无人值守开关开启 | 仍允许从 9222 自愈（见下） |
+| 无 TTY 且开关关闭 | 快速返回 `AUTH_REQUIRED`，不拉起浏览器 |
+| `--dry-run` 或 `auth check` | 不触发恢复 |
+| `recovery_policy="never"` 的能力 | 始终不恢复 |
+| `--interactive-login` | 强制启用交互恢复 |
+| `--no-interactive-login` | 强制禁用交互恢复（硬性意图，覆盖开关） |
+
+## 无人值守登录恢复（OPS_UNATTENDED_LOGIN_RECOVERY）
+
+定时任务 / 后台脚本以非 tty 方式运行，原本登录态失效会直接 `AUTH_REQUIRED` 中断。为让 workflow 无人值守自愈：
+
+- **统一开关**：`clients/ops_cli_client.py` 的 `_run_command` 给每个 ops 子进程默认注入 `OPS_UNATTENDED_LOGIN_RECOVERY=1`（用 `setdefault`，可被环境里显式的值覆盖）。所有走桥接的 workflow（含后续新增）自动继承，无需逐个改。
+- **唯一生效点**：Ops-Cli 的 `bind_capability_execution` 是所有能力的汇聚口。未显式指定 `--interactive-login/--no-interactive-login` 时，`tty 或 无人值守开关` 任一成立即允许恢复；失效时由 Ops-Cli 自行从 9222 浏览器重沉淀 scene 后重试。
+- **安全边界不变**：`--dry-run` 始终不恢复；`recovery_policy="never"` 的能力始终不恢复；显式 `--no-interactive-login` 覆盖开关。
+- **前提**：9222 专用浏览器需保持平台登录态。若它本身也登出，恢复时会把 9222 切前台等待真人登录，并使该次任务失败——此为唯一仍需人工的场景。
+- **关闭方式**：`export OPS_UNATTENDED_LOGIN_RECOVERY=0`。
 
 ## 命令
 
@@ -80,30 +104,12 @@ Ops-Cli/sessionhub/
 
 注：Cookie、session 日志、浏览器 profile 永久排除于 git 版本控制。
 
-## Session 恢复流程
-
-当平台 session 失效时，交互终端（有 TTY）自动触发：
-
-1. 自动拉起 9222 专用浏览器（后台静默）
-2. 等待手动登录一次（检测到登录页时自动切前台）
-3. 登录后脚本按 scene 配置自动刷新页面 / 点击固定按钮
-4. 捕获新 scene 后只重试原命令一次
-
-### 恢复条件控制
-
-| 条件 | 行为 |
-|---|---|
-| 有 TTY（交互终端） | 自动拉起浏览器恢复 |
-| 无 TTY（定时任务/自动化） | 快速返回 `AUTH_REQUIRED`，不拉起浏览器 |
-| `--dry-run` 或 `auth check` | 不触发恢复 |
-| `--interactive-login` | 强制启用交互恢复 |
-| `--no-interactive-login` | 强制禁用交互恢复 |
-
 ## 环境变量
 
 ```env
 SESSIONHUB_ROOT=/Users/dasheng/Desktop/电商Brain/02-运营店铺/Ops-Cli/sessionhub
-PRIMARY_CHROME_CDP_URL=   # 主浏览器 CDP，可选，不填 9222
+PRIMARY_CHROME_CDP_URL=             # 主浏览器 CDP，可选，不填用 9222
+OPS_UNATTENDED_LOGIN_RECOVERY=1     # 非 tty 无人值守登录恢复开关，0 关闭
 ```
 
 ## 本地通知

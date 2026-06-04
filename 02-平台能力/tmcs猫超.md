@@ -1,9 +1,9 @@
 ---
-type: platform-capability
+type: platform
 status: active
 platform: tmcs
-updated: 2026-06-02
-source: auto-generated
+updated: 2026-06-03
+source: ai-updated
 ---
 
 # TMCS — 天猫超市平台能力
@@ -50,6 +50,8 @@ source: auto-generated
 | `ops --json tmcs inventory learn` | 学习库存 scene |
 | `ops --json tmcs inventory adjust` | 库存调整 |
 | `ops --json tmcs stock query --item-ids ... --warehouse-code ... --output json` | 一盘货库存查询 |
+
+> 库存登录态**纯 9222 沉淀**：`inventory` / `stock query` 走原生 CDP 抓包路径，scene 与 cookie 只在 9222 专用浏览器内沉淀，并**按域名过滤 cookie**，避免跨域 cookie 串入导致登录态误判。失效时单独做登录检测，必要时切 9222 前台等待手动登录。
 
 ### 账单
 
@@ -119,7 +121,7 @@ source: auto-generated
 4. 捕获新 scene 后只重试原命令一次
 
 - `--dry-run` 和 `auth check` 不触发恢复
-- 无 TTY 时返回 `AUTH_REQUIRED`
+- 无 TTY 时，若 `OPS_UNATTENDED_LOGIN_RECOVERY` 开启仍可从 9222 自愈，否则返回 `AUTH_REQUIRED`（详见「浏览器与 SessionHub」）
 - `--interactive-login` / `--no-interactive-login` 可显式覆盖
 
 ## 输出标准

@@ -30,21 +30,29 @@ jst
 ```bash
 python3 run.py workflow jst_tmcs_shop_product_sales_analysis --month 2026-05 --dry-run
 python3 run.py 猫超店铺商品销售分析 --use-local-file /path/to/商品销售情况.csv --dry-run
+python3 run.py workflow jst_tmcs_shop_product_sales_analysis --month 2026-05 --output output/编码.csv --execute
 ```
 
 ## 业务目标
 
-下载指定月份、指定门店的聚水潭「商品销售情况.csv」，调用集成的 CSV 分析脚本输出店铺款式编码列表，供推广和后续运营分析使用。
+下载指定月份、指定门店的聚水潭「商品销售情况.csv」，调用集成的 CSV 分析脚本输出店铺款式编码列表（优先推广 + 次级推广，去重保序），供推广和后续运营分析使用。
 
 ## 执行流程
 
 | Step | 说明 |
 |---|---|
-| `check_inputs` | 解析月份、门店、输出路径、本地 CSV、dry-run/execute 参数 |
+| `check_inputs` | 解析月份（默认上个月）、门店（默认「（猫超）福安市启明工贸有限公司」）、输出路径、本地 CSV、dry-run/execute |
 | `fetch_sales_csv` | 本地 CSV 直读，或调用 `ops --json jst report product-profit export` 获取源文件 |
 | `analyze_sales_csv` | 调 `csv_analyzer.py` 生成店铺款式编码结果 |
 | `write_outputs` | 按需写出 CSV / JSON / XLSX 结果 |
-| `collect_artifacts` | 记录原始 CSV 和分析结果 |
+| `collect_artifacts` | 记录原始 CSV 和分析结果，并按规则清理下载的 CSV |
+
+## 输出与清理规则
+
+- **不指定 `--output` 时默认生成 Excel**：`output/猫超店铺推广清单_<月份>.xlsx`（分档位推广清单）。
+- **分析输出成功后，自动删除「我们下载的」原始 CSV**（`source=ops_export`）；`--use-local-file` 指定的本地文件**绝不删除**。删除记录在 `collect_artifacts.source_csv_deleted`，Artifact 里留 `deleted_after_analysis` 溯源标记。
+- dry-run 不写文件、不删除任何东西。
+- 指定 `--output` 时输出格式由后缀决定：`.xlsx` → 分档位推广清单（🏆优先 / ✅次级 / ⚠️过高预警 / 🛑建议暂停，含利润率/毛利率/销量/销售额/均价/退款率/当前推广/推广占比）；`.csv` → 单列 `店铺款式编码`；`.json` → 结构化结果（style_codes / categories / 计数）。
 
 ## 依赖能力
 
@@ -70,7 +78,7 @@ python3 run.py 猫超店铺商品销售分析 --use-local-file /path/to/商品�
 ## 输出
 
 - `sales_source` 原始商品销售情况 CSV
-- `style_code_output` 分析结果文件
+- `style_code_output` 分析结果文件（默认 Excel 分档推广清单）
 
 ## Hermes
 
@@ -78,11 +86,11 @@ python3 run.py 猫超店铺商品销售分析 --use-local-file /path/to/商品�
 
 ## Codex
 
-分析逻辑只放在纯 CSV 模块，不在 workflow 层直接写聚水潭 URL、Cookie、Token、Selector。
+分析逻辑只放在纯 CSV 模块，不在 workflow 层直接写聚水潭 URL、Cookie、Token、Selector；CSV 下载只在 Ops-Cli。
 
 ## 已知问题
 
-字段依赖聚水潭导出的 CSV 列名；若缺失关键字段会直接报错。
+字段依赖聚水潭导出的 CSV 列名；若缺「店铺款式编码」等关键字段会直接报错。
 
 ## 下次优化
 

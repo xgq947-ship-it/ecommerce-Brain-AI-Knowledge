@@ -2,7 +2,7 @@
 type: workflow
 status: active
 platform: local
-updated: 2026-06-02
+updated: 2026-06-05
 source: auto-generated
 workflow_id: buyer_show
 ---
@@ -63,8 +63,8 @@ _详见 `01-工作流/buyer_show.md` 人工描述区域_
 | `scan_buyer_show_sources` | 匹配型号订单、按日期分批（`read_matches`） | 只读 |
 | `select_groups` | 规划分组与轮询游标（`select_group_batches`） | 只读；分组不足时记 `can_execute=False` |
 | `build_zip_packages` | 打包买家秀 zip（`package_zip`/`verify_zip`） | **跳过，不打包、不复制图片** |
-| `update_register` | 备份 + 回写登记表 + 推进轮询游标 | **跳过，登记表与轮询状态零改写** |
-| `collect_artifacts` | 汇总 zip、备份、轮询信息 | 只汇总 |
+| `update_register` | 回写登记表 + 推进轮询游标 | **跳过，登记表与轮询状态零改写** |
+| `collect_artifacts` | 汇总 zip、轮询信息 | 只汇总 |
 
 ## 依赖能力
 
@@ -77,10 +77,14 @@ _详见 `01-工作流/buyer_show.md` 人工描述区域_
 
 ## Hermes 调用建议
 
-⚠️ 需确认
+✅ 可自动调用
+
+无参数即按 workflow 默认行为直接执行，无需追问参数。
 
 ```bash
-# 推荐调用方式
+# 直接执行（按默认参数）
+python3 run.py workflow buyer_show
+# 安全预览（不写入/不发送）
 python3 run.py workflow buyer_show --dry-run
 ```
 
