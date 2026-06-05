@@ -2,8 +2,8 @@
 type: workflow
 status: active
 platform: jst
-updated: 2026-06-05
-source: auto-generated
+updated: 2026-06-03
+source: ai-updated
 workflow_id: jst_brush_reimburse_workorder
 ---
 
@@ -61,7 +61,7 @@ _详见 `01-工作流/jst_brush_reimburse_workorder.md` 人工描述区域_
 | `validate_amounts` | 计算本金/打款合计 | 只读 |
 | `preview_workorder` | 核验候选工单（Ops-Cli `execute=False` 只读查询） | 只读查询 |
 | `submit_workorder` | 提交报销工单（Ops-Cli `--execute`） | **跳过，不提交真实工单** |
-| `update_register` | 备份 + 写黄色标记行（ZIP/XML 补丁） | **跳过，登记表零改写** |
+| `update_register` | 备份 + 写黄色标记行（ZIP/XML 补丁，按颜色 FFFFFF00 定位/新建黄色填充，模板填充顺序变动也不失色） | **跳过，登记表零改写** |
 | `collect_artifacts` | 汇总结果、失败导出 | dry-run 不写任何文件 |
 
 ## 依赖能力
