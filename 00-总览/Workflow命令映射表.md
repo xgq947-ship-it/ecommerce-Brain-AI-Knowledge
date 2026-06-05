@@ -17,25 +17,25 @@ source: ai-updated
 | 中文任务名 | workflow_id | 所属平台 | 当前状态 | dry-run 命令 | 执行命令（真实） | Hermes 可自动 |
 |---|---|---|---|---|---|---|
 | AI知识库同步更新 | `ai_knowledge_base_update` | all | active | `python3 run.py workflow ai_knowledge_base_update --source-root ... --kb-root ...` | 提供 `updates.json` 后再次运行 | ✅ 可自动调用 |
-| 猫超账单整理 | `tmall_monthly_bill` | tmcs | active | `python3 run.py 猫超账单整理 --dry-run` | `python3 run.py 猫超账单整理` | ⚠️ 需确认 |
+| 猫超账单整理 | `tmall_monthly_bill` | tmcs | active | `python3 run.py 猫超账单整理 --dry-run` | `python3 run.py 猫超账单整理` | ✅ 可自动调用 |
 | 更新猫超商品列表 | `tmall_product_list` | tmcs | active | `python3 run.py 更新猫超商品列表 --dry-run` | `python3 run.py 更新猫超商品列表` | ✅ 可自动调用 |
 | 猫超物流履约监控 | `tmcs_fulfillment_watch` | tmcs | 已跑通 | `python3 run.py 猫超履约监控 --dry-run` | `python3 run.py 猫超履约监控 --notify` | ✅ 可自动调用 |
 | 猫超单品ROI测算 | `tmcs_sku_roi` | local | active | `python3 run.py 猫超单品ROI测算 --sku-code XXX --dry-run` | `python3 run.py 猫超单品ROI测算 --sku-code XXX` | ✅ 可自动调用 |
 | 猫超商品信息同步聚水潭 | `tmcs_sync_jst_shop_goods` | multi | active | `python3 run.py 猫超商品信息同步聚水潭 --item-ids XXX --dry-run` | `python3 run.py 猫超商品信息同步聚水潭 --item-ids XXX --import-jst` | ⚠️ 需确认 |
 | 猫超XP工单监控 | `tmcs_xp_workorder_watch` | tmcs | active | `python3 run.py 猫超工单监控 --dry-run` | `python3 run.py 猫超工单监控` | ✅ 可自动调用 |
-| 创建智多星全站推广计划 | `tmcs_zdx_fullsite_plan_create` | tmcs | active | `python3 run.py 创建智多星全站推广计划 --item-id XXX --daily-budget 100 --dry-run` | 需 `--execute --confirm-plan-name XXX` | ⚠️ 需确认 |
+| 创建智多星全站推广计划 | `tmcs_zdx_fullsite_plan_create` | tmcs | active | `python3 run.py 创建智多星全站推广计划 --item-id XXX --daily-budget 100 --dry-run` | 需 `--execute --confirm-plan-name XXX` | ✅ 可自动调用 |
 | 猫超优先推广自动建计划 | `tmcs_priority_promotion_plan_create` | tmcs | active | `python3 run.py 猫超优先推广自动建计划 --month 2026-05 --daily-budget 100 --dry-run` | `python3 run.py 猫超优先推广自动建计划 --month 2026-05 --daily-budget 100 --execute` | ⚠️ 需确认 |
 | 更新聚水潭商品资料 | `jst_product_sync` | jst | active | `python3 run.py 更新聚水潭资料 --dry-run` | `python3 run.py 更新聚水潭资料` | ✅ 可自动调用 |
-| 聚水潭刷单订单打标 | `jst_order_label` | jst | active | `python3 run.py 刷单订单插黄旗 --dry-run` | `python3 run.py workflow jst_order_label --execute` | ⚠️ 需确认 |
+| 聚水潭刷单订单打标 | `jst_order_label` | jst | active | `python3 run.py 刷单订单插黄旗 --dry-run` | `python3 run.py workflow jst_order_label --execute` | ✅ 可自动调用 |
 | 聚水潭刷单报销工单 | `jst_brush_reimburse_workorder` | jst | active | `python3 run.py 刷单报销登记 --dry-run` | `python3 run.py 刷单报销登记` | ✅ 可自动调用 |
-| 聚水潭发票工单 | `jst_order_invoice_workorder` | jst | active | `python3 run.py 聚水潭发票工单 --dry-run ...` | 需 `--execute` | ⚠️ 需确认 |
+| 聚水潭发票工单 | `jst_order_invoice_workorder` | jst | active | `python3 run.py 聚水潭发票工单 --dry-run ...` | 需 `--execute` | ✅ 可自动调用 |
 | 聚水潭揽收监控 | `jst_pickup_watch` | jst | active | `python3 run.py 聚水潭揽收监控 --dry-run` | `python3 run.py 聚水潭揽收监控 --notify` | ✅ 可自动调用 |
-| 按摩椅订单自动备注 | `jst_massage_chair_order_remark` | jst | active | `python3 run.py 按摩椅订单自动备注 --dry-run` | `python3 run.py 按摩椅订单自动备注 --execute` | ⚠️ 需确认 |
+| 按摩椅订单自动备注 | `jst_massage_chair_order_remark` | jst | active | `python3 run.py 按摩椅订单自动备注 --dry-run` | `python3 run.py 按摩椅订单自动备注 --execute` | ✅ 可自动调用 |
 | 猫超店铺商品销售分析 | `jst_tmcs_shop_product_sales_analysis` | jst | active | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --month 2026-05 --dry-run` | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --month 2026-05 --output output/编码.csv --execute` | ⚠️ 需确认 |
-| 刷单表格登记 | `append_brush_orders` | local/jst | active | `python3 run.py 刷单表格登记 --dry-run` | `python3 run.py 刷单表格登记` | ⚠️ 需确认 |
-| 买家秀自动化 | `buyer_show` | local | active | `python3 run.py buyer_show --buyer-show-path XXX --model XXX --dry-run` | 去掉 `--dry-run` | ⚠️ 需确认 |
+| 刷单表格登记 | `append_brush_orders` | local/jst | active | `python3 run.py 刷单表格登记 --dry-run` | `python3 run.py 刷单表格登记` | ✅ 可自动调用 |
+| 买家秀自动化 | `buyer_show` | local | active | `python3 run.py buyer_show --buyer-show-path XXX --model XXX --dry-run` | 去掉 `--dry-run` | ✅ 可自动调用 |
 | 更新公司网盘索引 | `company_nas_index` | local/nas | active | `python3 run.py 更新公司网盘索引 --dry-run` | `python3 run.py 更新公司网盘索引` | ✅ 可自动调用 |
-| 公司网盘下载产品 | `company_nas_listing` | local/nas | active | `python3 run.py 公司网盘下载产品 --brand XX --category XX --models XX --dry-run` | 去掉 `--dry-run` | ⚠️ 需确认 |
+| 公司网盘下载产品 | `company_nas_listing` | local/nas | active | `python3 run.py 公司网盘下载产品 --brand XX --category XX --models XX --dry-run` | 去掉 `--dry-run` | ✅ 可自动调用 |
 | 失败任务重试队列 | `retry_queue` | local | active | `python3 run.py 查看失败任务` | `python3 run.py 查看失败任务 <id> --execute` | ✅ 可自动调用 |
 
 ## 触发词扩展（补充）
