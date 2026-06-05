@@ -2,7 +2,7 @@
 type: workflow
 status: active
 platform: jst
-updated: 2026-06-03
+updated: 2026-06-05
 source: ai-updated
 workflow_id: jst_brush_reimburse_workorder
 ---
