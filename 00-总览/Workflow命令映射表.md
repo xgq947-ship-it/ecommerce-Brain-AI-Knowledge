@@ -27,7 +27,7 @@ source: ai-updated
 | 猫超优先推广自动建计划 | `tmcs_priority_promotion_plan_create` | tmcs | active | `python3 run.py 猫超优先推广自动建计划 --month 2026-05 --daily-budget 100 --dry-run` | `python3 run.py 猫超优先推广自动建计划 --month 2026-05 --daily-budget 100 --execute` | ⚠️ 需确认 |
 | 更新聚水潭商品资料 | `jst_product_sync` | jst | active | `python3 run.py 更新聚水潭资料 --dry-run` | `python3 run.py 更新聚水潭资料` | ✅ 可自动调用 |
 | 聚水潭刷单订单打标 | `jst_order_label` | jst | active | `python3 run.py 刷单订单插黄旗 --dry-run` | `python3 run.py workflow jst_order_label --execute` | ⚠️ 需确认 |
-| 聚水潭刷单报销工单 | `jst_brush_reimburse_workorder` | jst | active | `python3 run.py 刷单报销登记 --dry-run` | `python3 run.py 刷单报销登记` | ⚠️ 需确认 |
+| 聚水潭刷单报销工单 | `jst_brush_reimburse_workorder` | jst | active | `python3 run.py 刷单报销登记 --dry-run` | `python3 run.py 刷单报销登记` | ✅ 可自动调用 |
 | 聚水潭发票工单 | `jst_order_invoice_workorder` | jst | active | `python3 run.py 聚水潭发票工单 --dry-run ...` | 需 `--execute` | ⚠️ 需确认 |
 | 聚水潭揽收监控 | `jst_pickup_watch` | jst | active | `python3 run.py 聚水潭揽收监控 --dry-run` | `python3 run.py 聚水潭揽收监控 --notify` | ✅ 可自动调用 |
 | 按摩椅订单自动备注 | `jst_massage_chair_order_remark` | jst | active | `python3 run.py 按摩椅订单自动备注 --dry-run` | `python3 run.py 按摩椅订单自动备注 --execute` | ⚠️ 需确认 |
