@@ -37,12 +37,14 @@ source: ai-updated
 | 更新公司网盘索引 | `company_nas_index` | local/nas | active | `python3 run.py 更新公司网盘索引 --dry-run` | `python3 run.py 更新公司网盘索引` | ✅ 可自动调用 |
 | 公司网盘下载产品 | `company_nas_listing` | local/nas | active | `python3 run.py 公司网盘下载产品 --brand XX --category XX --models XX --dry-run` | 去掉 `--dry-run` | ✅ 可自动调用 |
 | 失败任务重试队列 | `retry_queue` | local | active | `python3 run.py 查看失败任务` | `python3 run.py 查看失败任务 <id> --execute` | ✅ 可自动调用 |
+| 买家秀文件整理 | `organize_buyer_show` | local | active | `python3 run.py workflow organize_buyer_show --path XXX --dry-run` | `python3 run.py 买家秀文件整理 --path XXX --execute` | ⚠️ 需确认 |
 
 ## 触发词扩展（补充）
 
 | 触发词 | workflow_id |
 |---|---|
 | 知识库同步、AI知识库、更新知识库 | `ai_knowledge_base_update` |
+| 买家秀文件整理、整理买家秀文件、买家秀整理、整理买家秀 | `organize_buyer_show` |
 | 猫超店铺商品销售分析、商品销售情况分析、聚水潭商品销售分析 | `jst_tmcs_shop_product_sales_analysis` |
 | 猫超优先推广自动建计划、猫超推广清单自动建计划、优先推广商品建计划、猫超智多星批量建计划 | `tmcs_priority_promotion_plan_create` |
 
@@ -53,5 +55,6 @@ source: ai-updated
 | `ai_knowledge_base_update` | 固定提示词、当前 AI 会话、`scripts/validate_ai_knowledge_base.py` |
 | `jst_tmcs_shop_product_sales_analysis` | `ops jst report product-profit export`、`csv_analyzer.py` |
 | `tmcs_priority_promotion_plan_create` | `tmcs_zdx_fullsite_plan_create`、`openpyxl`、优先推广清单、正在推广商品列表 |
+| `organize_buyer_show` | 纯本地文件操作（`shutil`/`os`），无平台依赖 |
 
 <!-- AUTO-GENERATED:END -->

@@ -48,6 +48,11 @@ source: ai-updated
 - `Ops-Cli/sessionhub/scene/chrome_cdp.py` → `surface_for_login(reason)`：切前台 + 抛错，是 9222 唯一允许主动弹窗的出口。
 - `Ops-Cli/src/ops_cli/platforms/jst/shared.py` → `surface_jst_login_if_needed(page)`：聚水潭通用登录检测。
 
+启动参数（`Ops-Cli/sessionhub/browser/start_chrome_9222.sh`）保证后台静默但不被冻结（避免看起来像"挂起"）：
+
+- 关闭 macOS App Nap：`defaults write com.google.Chrome NSAppSleepDisabled -bool YES`。
+- Chrome 反节流参数：`--disable-background-timer-throttling`、`--disable-backgrounding-occluded-windows`、`--disable-renderer-backgrounding`、`--disable-features=CalculateNativeWinOcclusion`，后台/被遮挡时也不冻结定时器与渲染进程，保持随用随响应。
+
 ## Session 恢复流程
 
 当平台 session 失效时自动触发：
