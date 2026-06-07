@@ -2,8 +2,8 @@
 type: workflow
 status: active
 platform: local
-updated: 2026-06-05
-source: auto-generated
+updated: 2026-06-07
+source: ai-updated
 workflow_id: buyer_show
 ---
 
@@ -25,7 +25,7 @@ local
 
 ## 触发方式（触发词）
 
-`buyer_show`, `买家秀自动化`, `买家秀打包`, `生成买家秀评价`, `评价图分组压缩`
+`buyer_show`、`买家秀自动化`、`买家秀打包`、`生成买家秀评价`、`评价图分组压缩`
 
 ```bash
 # dry-run（安全预览）
@@ -49,7 +49,15 @@ python3 run.py workflow buyer_show --buyer-show-path "/绝对路径/买家秀" -
 
 支持参数（透传给复用逻辑）：`--buyer-show-path`、`--model`、`--workbook`、`--groups`、`--batch`、`--images-per-group`、`--allow-total-shortage`、`--desktop`、`--reset-rotation`、`--rotation-key`、`--dry-run`。
 
-> `--buyer-show-path` 与 `--model` 为真实执行必填；无这两个参数时 dry-run 会安全跳过（仅作占位预览）。
+> `--buyer-show-path` 为唯一硬性必填项。`--model` 缺省时会**自动推断**（见下）；无 `--buyer-show-path` 时 dry-run 会安全跳过（仅作占位预览）。
+
+### 只给买家秀路径时：自动推断默认型号
+
+当只传 `--buyer-show-path`、不带 `--model` 时，`check_inputs` 会从刷单登记表自动定位**第一条「买家秀是否自动生成」为空（尚未生成）且订单编号有值的订单**，取该行「名称」整串作为型号（例如「【奥克斯】按摩靠垫AQA-24D-820(蓝色)」），再交给 `read_matches` 做子串匹配，即**只获取同一型号**（同名称/规格/颜色）的全部待处理订单，其余流程与显式指定 `--model` 完全一致。
+
+- 显式传了 `--model` 时不触发自动推断，以用户指定为准。
+- 登记表缺「买家秀是否自动生成」列、或没有任何为空的待处理订单时给出清晰报错（dry-run 下安全跳过）。
+- `check_inputs` 输出 `model`、`model_auto_detected` 便于核对推断结果。
 
 ## 业务目标
 
@@ -59,7 +67,7 @@ _详见 `01-工作流/buyer_show.md` 人工描述区域_
 
 | step | 作用 | dry-run 行为 |
 |------|------|--------------|
-| `check_inputs` | 解析参数、定位登记表、计算轮询 key | 缺参数/路径时安全跳过 |
+| `check_inputs` | 解析参数、定位登记表、计算轮询 key；缺 `--model` 时自动推断默认型号 | 缺参数/路径时安全跳过 |
 | `scan_buyer_show_sources` | 匹配型号订单、按日期分批（`read_matches`） | 只读 |
 | `select_groups` | 规划分组与轮询游标（`select_group_batches`） | 只读；分组不足时记 `can_execute=False` |
 | `build_zip_packages` | 打包买家秀 zip（`package_zip`/`verify_zip`） | **跳过，不打包、不复制图片** |
@@ -79,11 +87,13 @@ _详见 `01-工作流/buyer_show.md` 人工描述区域_
 
 ✅ 可自动调用
 
-无参数即按 workflow 默认行为直接执行，无需追问参数。
+只给 `--buyer-show-path` 也能跑：型号会自动从登记表推断，无需追问 `--model`。
 
 ```bash
 # 直接执行（按默认参数）
 python3 run.py workflow buyer_show
+# 只给路径，型号自动推断
+python3 run.py workflow buyer_show --buyer-show-path "/绝对路径/买家秀"
 # 安全预览（不写入/不发送）
 python3 run.py workflow buyer_show --dry-run
 ```

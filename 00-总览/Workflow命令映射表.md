@@ -38,6 +38,7 @@ source: ai-updated
 | 公司网盘下载产品 | `company_nas_listing` | local/nas | active | `python3 run.py 公司网盘下载产品 --brand XX --category XX --models XX --dry-run` | 去掉 `--dry-run` | ✅ 可自动调用 |
 | 失败任务重试队列 | `retry_queue` | local | active | `python3 run.py 查看失败任务` | `python3 run.py 查看失败任务 <id> --execute` | ✅ 可自动调用 |
 | 买家秀文件整理 | `organize_buyer_show` | local | active | `python3 run.py workflow organize_buyer_show --path XXX --dry-run` | `python3 run.py 买家秀文件整理 --path XXX --execute` | ⚠️ 需确认 |
+| 聚水潭订单物流查询 | `jst_order_logistics` | jst | active | `python3 run.py workflow jst_order_logistics --dry-run --order-id XXX` | `python3 run.py 物流查询 --order-id XXX --output 结果.json` | ✅ 可自动调用 |
 
 ## 触发词扩展（补充）
 
@@ -45,6 +46,7 @@ source: ai-updated
 |---|---|
 | 知识库同步、AI知识库、更新知识库 | `ai_knowledge_base_update` |
 | 买家秀文件整理、整理买家秀文件、买家秀整理、整理买家秀 | `organize_buyer_show` |
+| 物流查询、物流轨迹查询、订单物流查询、聚水潭物流查询、查询物流 | `jst_order_logistics` |
 | 猫超店铺商品销售分析、商品销售情况分析、聚水潭商品销售分析 | `jst_tmcs_shop_product_sales_analysis` |
 | 猫超优先推广自动建计划、猫超推广清单自动建计划、优先推广商品建计划、猫超智多星批量建计划 | `tmcs_priority_promotion_plan_create` |
 
