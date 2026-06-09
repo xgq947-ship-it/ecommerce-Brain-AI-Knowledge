@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-06-07
+updated: 2026-06-09
 source: auto-generated
 ---
 
@@ -63,4 +63,4 @@ AI Agent 进入本目录时，先读 `AGENTS.md` 和 `KNOWLEDGE_INDEX.md`，再�
 
 重复运行知识库更新时，只会更新 `<!-- AUTO-GENERATED:START -->` 和 `<!-- AUTO-GENERATED:END -->` 之间的内容，不会覆盖手动添加的内容。
 
-最后同步时间：2026-06-07
+最后同步时间：2026-06-09
