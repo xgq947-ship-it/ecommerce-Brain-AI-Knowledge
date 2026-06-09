@@ -1,9 +1,9 @@
 ---
-type: platform-capability
+type: platform
 status: active
 platform: jst
-updated: 2026-06-02
-source: auto-generated
+updated: 2026-06-09
+source: ai-updated
 ---
 
 # JST — 聚水潭平台能力
@@ -20,6 +20,22 @@ source: auto-generated
 - SessionHub 9222（长期 session 沉淀）
 - API 直调（部分命令通过已捕获 token 直接请求聚水潭 API）
 - Playwright（店铺商品导入等 UI 操作）
+
+## 店铺注册表（多店铺）
+
+店铺身份的单一数据源在 `Ops-Cli/src/ops_cli/platforms/jst/shops.py`，每个店铺一条记录绑定 `key / shop_id / shop_name`。各命令通过 `--shop <key>` 选择店铺；不传 `--shop` 走默认店铺，行为与历史一致。
+
+| key | shop_id | 店铺名 | 默认 |
+|---|---|---|---|
+| `qiming` | 12633507 | （猫超）福安市启明工贸有限公司（肖国清） | 是 |
+| `subor` | 14696833 | 苏泊尔迎众专卖店（曹林辉） | |
+| `aux` | 11574492 | 奥克斯索隆专卖店（肖国清） | |
+
+- `--shop` 取值支持 key / shop_id / 店铺名三种写法；传错给出可选清单报错。
+- 扩展新店铺：在 `shops.py` 的 `_BUILTIN_SHOPS` 增行，或配 `.env` 的 `JST_SHOPS`（JSON 数组），无需改命令代码。
+- 已接入 `--shop` 的命令：`order stats`、`profit yesterday`、`profit month`、`report product-profit export/learn`、`order reimburse`、`shop-goods import`。
+- 历史散落硬编码（`reimburse.SHOP_ID`、`report.DEFAULT_SHOP_NAME`、`stats` 的店铺过滤 ID）已统一由注册表派生。
+- 订单统计接口按 `shop_id` 过滤（店铺名只进响应元数据），`--shop` 会同步覆盖查询用的 `shop_id`。
 
 ## 全量命令列表
 
@@ -77,10 +93,14 @@ source: auto-generated
 
 | 命令 | 说明 |
 |---|---|
-| `ops --json jst order stats` | 订单统计 |
-| `ops --json jst profit yesterday` | 昨日利润 |
-| `ops --json jst profit month` | 本月利润 |
+| `ops --json jst order stats` | 订单统计（默认店铺） |
+| `ops --json jst order stats --shop subor --date today` | 指定店铺当日订单统计/营业额 |
+| `ops --json jst profit yesterday` | 昨日利润（默认店铺） |
+| `ops --json jst profit yesterday --shop aux` | 指定店铺昨日利润 |
+| `ops --json jst profit month --month 2026-05 --shop qiming` | 指定店铺月度利润 |
 | `ops --json jst profit learn` | 学习利润查询 scene |
+
+营业额口径：`order stats` 的「已付款金额」，剔除「代付款/已取消」状态和黄色旗帜订单。
 
 ### 发票工单
 
@@ -93,13 +113,14 @@ source: auto-generated
 
 | 命令 | 说明 |
 |---|---|
-| `ops --json jst order reimburse --outer-order-id ... --principal-total ... --payout-total ... --product-code ... --workbook-file ... --execute` | 提交报销工单 |
+| `ops --json jst order reimburse --outer-order-id ... --principal-total ... --payout-total ... --product-code ... --workbook-file ... --execute` | 提交报销工单（默认店铺） |
+| `ops --json jst order reimburse ... --shop aux --execute` | 指定店铺提交报销工单 |
 
 ### 店铺商品导入
 
 | 命令 | 说明 |
 |---|---|
-| `ops --json jst shop-goods import --file ... --shop-name "（猫超）启明工贸有限公司" --mode cover --output json` | 导入店铺商品 |
+| `ops --json jst shop-goods import --file ... --shop-name "（猫超）启明工贸有限公司" --mode cover --output json` | 导入店铺商品（`--shop <key>` 可替代 `--shop-name`） |
 | `ops --json jst browser learn --scene shop-goods-import` | 学习导入 scene |
 
 ### 订单查询
@@ -134,6 +155,8 @@ source: auto-generated
 JST_ORDER_STATS_STORE=（猫超）福安市启明工贸有限公司（肖国清）
 JST_PRODUCT_SOURCE_PATH=/Users/dasheng/Desktop/电商Brain/02-运营店铺/主数据/聚水潭商品资料（最新）.xlsx
 JST_PRODUCT_KEEP_BRANDS=奥克斯,苏泊尔
+# 可选：追加/覆盖店铺注册表（JSON 数组）
+JST_SHOPS=[{"key":"newshop","shop_id":"123","shop_name":"新店铺"}]
 ```
 
 ## 错误码
