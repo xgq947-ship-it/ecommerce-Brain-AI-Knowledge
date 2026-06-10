@@ -52,6 +52,11 @@ python3 run.py 猫超库存实时监测 --threshold 20 --dry-run
 
 无风险默认只记录运行结果，不发送通知。
 
+**实时性**：真实运行（非 dry-run）默认每次都从平台实时下载两份源数据（`jst product sync`
++ `tmcs inventory export`），不复用旧文件；缺登录态时大声报 AUTH_REQUIRED，绝不静默用旧数据。
+`--use-local-jst-file` / `--use-local-tmcs-stock-file` 仅供回放/测试。dry-run 绝不下载：
+聚水潭读现有主数据预览、猫超跳过。
+
 ## 执行流程（Steps）
 
 | Step | 说明 |
