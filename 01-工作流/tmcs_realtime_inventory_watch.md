@@ -107,3 +107,28 @@ python3 run.py workflow tmcs_realtime_inventory_watch --use-local-tmcs-stock-fil
 - 必须支持 `--dry-run`，危险操作用 `if not ctx.dry_run:` 守卫
 
 <!-- AUTO-GENERATED:END -->
+
+## 输入
+
+- `--brands`：聚水潭品牌筛选，默认 苏泊尔,奥克斯（空格或逗号分隔）。
+- `--warehouse-code`：猫超商家仓 code，默认 mc_aokesi_suolong。
+- `--threshold`：聚水潭实际库存低于此值才记录，默认 20。
+- `--maochao-goods-file`：表3 猫超商品列表本地文件，默认 `主数据/猫超商品列表导出 (最新）.xlsx`。
+- `--use-local-jst-file` / `--use-local-tmcs-stock-file`：回放/测试用，跳过实时下载。
+- `--output`：写出结果（.xlsx/.csv/.json），三列 SKU编码 / 聚水潭实际库存 / 猫超实际库存。
+- `--notify`：有记录时才通知（dry-run 不发送）；`--dry-run`：只预览不下载不发送。
+
+数据来源：真实运行默认实时下载（聚水潭 `jst product sync` + 猫超 `tmcs inventory export`）；
+猫超商品列表（判上架）用现有主数据，不自动刷新。
+
+## 已知问题
+
+- 猫超商品列表主数据若过期，「上架」判断会偏差；需要时手动 `python3 run.py 更新猫超商品列表` 刷新。
+- 一个聚水潭商品编码（=条码）可对应多个猫超 SKU，输出会按 SKU 逐条列出，属正常。
+- 聚水潭/猫超平台导出依赖 9222 登录态；登录态失效时报 AUTH_REQUIRED，不会静默用旧数据兜底。
+
+## 下次优化
+
+- 可考虑把猫超可售=0 的记录单列标注（当前按用户口径不剔除、混在一起）。
+- 可接入 `/schedule` 定时（如每日早晚各跑一次）自动出预警表。
+
