@@ -19,7 +19,7 @@ AI Agent 进入本目录时，先读 `AGENTS.md` 和 `KNOWLEDGE_INDEX.md`，再�
 ├── 00-总览/
 │   ├── 系统能力地图.md        ← 全系统能力概览（首先阅读）
 │   └── 自动化工作流总览.md    ← 所有 workflow 命令速查
-├── 01-工作流/                 ← 每个 workflow 独立文档（24 个，不含 demo）
+├── 01-工作流/                 ← 每个 workflow 独立文档（25 个，不含 demo）
 ├── 02-平台能力/               ← Ops-Cli 平台命令文档
 ├── 03-SOP/                    ← 操作规程（新增 workflow / 新增平台能力 / Codex 交付）
 ├── 04-项目文档/               ← 架构说明、规范
