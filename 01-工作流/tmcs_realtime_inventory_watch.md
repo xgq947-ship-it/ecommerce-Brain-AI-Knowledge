@@ -48,7 +48,7 @@ python3 run.py 猫超库存实时监测 --threshold 20 --dry-run
 2. 表1 聚水潭资料筛品牌（苏泊尔/奥克斯），剩余库存 = 实际库存 − 订单占有。
 3. 表4 中间表：表1.商品编码 = 表3.条码，得到 SKU编码 + 剩余库存。
 4. 表2 猫超库存明细按商家仓 code 筛选，猫超可售库存 = 专享 + 共享现货可售量。
-5. 记录口径：表4.SKU编码 = 表2.平台SKUID，**只看聚水潭实际库存 < threshold(默认20)**；不要求猫超可售>实际（单边为 0 仍保留）；但**聚水潭实际库存=0 且 猫超可售=0** 两边都无货则剔除。输出表三列：SKU编码 / 聚水潭实际库存 / 猫超实际库存(可售)。
+5. 记录口径：表4.SKU编码 = 表2.平台SKUID，**只看聚水潭实际库存 < threshold(默认20)**；不要求猫超可售>实际（单边为 0 仍保留）；但**聚水潭实际库存=0 且 猫超可售=0** 两边都无货则剔除。输出表四列：SKU编码 / 商品名称(取自猫超商品列表) / 聚水潭实际库存 / 猫超实际库存(可售)。
 
 无风险默认只记录运行结果，不发送通知。
 
@@ -115,7 +115,7 @@ python3 run.py workflow tmcs_realtime_inventory_watch --use-local-tmcs-stock-fil
 - `--threshold`：聚水潭实际库存低于此值才记录，默认 20。
 - `--maochao-goods-file`：表3 猫超商品列表本地文件，默认 `主数据/猫超商品列表导出 (最新）.xlsx`。
 - `--use-local-jst-file` / `--use-local-tmcs-stock-file`：回放/测试用，跳过实时下载。
-- `--output`：写出结果（.xlsx/.csv/.json），三列 SKU编码 / 聚水潭实际库存 / 猫超实际库存。
+- `--output`：写出结果（.xlsx/.csv/.json），四列 SKU编码 / 商品名称 / 聚水潭实际库存 / 猫超实际库存。
 - `--notify`：有记录时才通知（dry-run 不发送）；`--dry-run`：只预览不下载不发送。
 
 数据来源：真实运行默认实时下载（聚水潭 `jst product sync` + 猫超 `tmcs inventory export`）；
