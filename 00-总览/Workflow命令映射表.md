@@ -20,7 +20,7 @@ source: ai-updated
 | 猫超账单整理 | `tmall_monthly_bill` | tmcs | active | `python3 run.py 猫超账单整理 --dry-run` | `python3 run.py 猫超账单整理` | ✅ 可自动调用 |
 | 更新猫超商品列表 | `tmall_product_list` | tmcs | active | `python3 run.py 更新猫超商品列表 --dry-run` | `python3 run.py 更新猫超商品列表` | ✅ 可自动调用 |
 | 猫超物流履约监控 | `tmcs_fulfillment_watch` | tmcs | 已跑通 | `python3 run.py 猫超履约监控 --dry-run` | `python3 run.py 猫超履约监控 --notify` | ✅ 可自动调用 |
-| 猫超资金表生成 | `tmcs_fund_table_generate` | tmcs | active | `python3 run.py 猫超资金表生成 --month 2026-05 --dry-run` | `python3 run.py 猫超资金表生成 --month 2026-05` | ⚠️ 需确认 |
+| 猫超资金表生成 | `tmcs_fund_table_generate` | tmcs | active | `python3 run.py 猫超资金表生成 --month 2026-05 --dry-run` | `python3 run.py 猫超资金表生成 --month 2026-05` | ✅ 可自动调用 |
 | 猫超库存实时监测 | `tmcs_realtime_inventory_watch` | tmcs | 已跑通 | `python3 run.py 猫超库存实时监测 --dry-run` | `python3 run.py 猫超库存实时监测 --output <桌面路径>` | ✅ 可自动调用 |
 | 猫超营销端风险预警 | `tmcs_marketing_risk_warning` | tmcs | active | `python3 run.py 猫超营销风险预警 --dry-run` | `python3 run.py 猫超营销风险预警` | ✅ 可自动调用 |
 | 猫超单品ROI测算 | `tmcs_sku_roi` | local | active | `python3 run.py 猫超单品ROI测算 --sku-code XXX --dry-run` | `python3 run.py 猫超单品ROI测算 --sku-code XXX` | ✅ 可自动调用 |
