@@ -106,6 +106,15 @@ source: ai-updated
 - `exception_feedback_required`（履约异常单，>0 需反馈）
 - `weekly_warning_level`（周预警等级 A/B/C）
 
+### 资金表数据读取
+
+| 命令 | 说明 |
+|---|---|
+| `ops --json tmcs fund receivable-bill sum --month 2026-05 --screenshot-dir <dir>` | 读取页面展示的「商家开票含税总额」并求和，保存对账单/查询页截图 |
+| `ops --json tmcs fund promotion-balance sum --screenshot-dir <dir>` | 读取聚宝盆余额、智多星余额、万相台余额并求和，保存推广平台页截图 |
+
+实现方式：9222 + Playwright 读取页面渲染文本和全屏截图，不使用接口请求或抓包。dry-run 返回 simulated 数据和占位截图。
+
 ### 智多星推广
 
 | 命令 | 说明 |
