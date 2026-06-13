@@ -51,7 +51,9 @@ _详见 `01-工作流/jst_massage_chair_order_remark.md` 人工描述区域_
 
 ## 依赖能力
 
-_详见 `01-工作流/jst_massage_chair_order_remark.md` 人工描述区域_
+- `ops --json jst order query`
+- `ops --json jst order remark`
+- `config/paths.yaml` 的 `massage_chair_mapping_file`，默认 `主数据/按摩椅资料表.xlsx`
 
 ## 相关文件
 
@@ -75,6 +77,9 @@ python3 run.py workflow jst_massage_chair_order_remark --dry-run
 
 - 新增功能时在 `workflows/jst_massage_chair_order_remark/steps.py` 中添加新 step
 - 禁止在此 workflow 层直接请求平台 URL / Cookie / Token
+- 跨 step 状态已收口到 workflow-local typed state；新增状态字段先补 dataclass，不要散落 `ctx.state["key"]`
+- 聚水潭平台返回优先通过 `run_ops_command(...)` 的 `OpsCommandResult` 消费，不要在 step 内重复拆原始 JSON dict
+- 默认资料表必须使用 `massage_chair_mapping_file`，不要复用 `massage_title_library_file`（该键是上架标题库）
 - 必须支持 `--dry-run`，危险操作用 `if not ctx.dry_run:` 守卫
 - 执行备注出现部分失败时，不允许只写 `failed_count` 后返回成功；必须返回 failure_result，避免调度误判。
 

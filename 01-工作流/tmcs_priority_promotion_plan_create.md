@@ -96,7 +96,7 @@ python3 run.py workflow tmcs_priority_promotion_plan_create --month 2026-05 --da
 
 ## Codex
 
-真实创建动作继续复用 `tmcs_zdx_fullsite_plan_create`，不要在本 workflow 层直接写平台 URL、Cookie、Token、Selector；回写仅在创建成功后追加。
+真实创建动作继续复用 `tmcs_zdx_fullsite_plan_create`，不要在本 workflow 层直接写平台 URL、Cookie、Token、Selector；回写仅在创建成功后追加。跨 step 状态已收口到 workflow-local typed state，新增中间状态先补 dataclass 字段，不要散落 `ctx.state["key"]`。
 
 ## 已知问题
 

@@ -16,7 +16,7 @@ source: auto-generated
 |---|---|---|
 | 猫超商品列表 | `主数据/猫超商品列表导出 (最新）.xlsx` | 由 `tmall_product_list` workflow 更新 |
 | 聚水潭商品资料 | `主数据/聚水潭商品资料（最新）.xlsx` | 由 `jst_product_sync` workflow 更新 |
-| 按摩椅资料表 | `主数据/按摩椅资料表.xlsx` | 手动维护，供 `jst_massage_chair_order_remark` 使用 |
+| 按摩椅资料表 | `主数据/按摩椅资料表.xlsx` | 手动维护，配置键 `massage_chair_mapping_file`，供 `jst_massage_chair_order_remark` 使用 |
 
 ## 主数据更新流程
 
