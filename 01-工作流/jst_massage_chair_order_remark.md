@@ -2,7 +2,7 @@
 type: workflow
 status: active
 platform: jst
-updated: 2026-06-05
+updated: 2026-06-13
 source: auto-generated
 workflow_id: jst_massage_chair_order_remark
 ---
@@ -46,7 +46,7 @@ _详见 `01-工作流/jst_massage_chair_order_remark.md` 人工描述区域_
 | `fetch_orders` | 查询聚水潭订单 |
 | `load_massage_chair_mapping` | 读取按摩椅资料表 |
 | `build_remark_plan` | 生成备注计划 |
-| `apply_remarks` | 执行备注 |
+| `apply_remarks` | 执行备注；任一订单备注失败时 workflow 标记为 failed |
 | `collect_outputs` | 收集结果 |
 
 ## 依赖能力
@@ -76,5 +76,6 @@ python3 run.py workflow jst_massage_chair_order_remark --dry-run
 - 新增功能时在 `workflows/jst_massage_chair_order_remark/steps.py` 中添加新 step
 - 禁止在此 workflow 层直接请求平台 URL / Cookie / Token
 - 必须支持 `--dry-run`，危险操作用 `if not ctx.dry_run:` 守卫
+- 执行备注出现部分失败时，不允许只写 `failed_count` 后返回成功；必须返回 failure_result，避免调度误判。
 
 <!-- AUTO-GENERATED:END -->

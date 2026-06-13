@@ -2,7 +2,7 @@
 type: overview
 status: active
 platform: all
-updated: 2026-06-03
+updated: 2026-06-12
 source: ai-updated
 ---
 
@@ -34,7 +34,7 @@ source: ai-updated
 | 聚水潭发票工单 | `jst_order_invoice_workorder` | jst | active | `python3 run.py 聚水潭发票工单 --dry-run ...` | 需 `--execute` | ✅ 可自动调用 |
 | 聚水潭揽收监控 | `jst_pickup_watch` | jst | active | `python3 run.py 聚水潭揽收监控 --dry-run` | `python3 run.py 聚水潭揽收监控 --notify` | ✅ 可自动调用 |
 | 按摩椅订单自动备注 | `jst_massage_chair_order_remark` | jst | active | `python3 run.py 按摩椅订单自动备注 --dry-run` | `python3 run.py 按摩椅订单自动备注 --execute` | ✅ 可自动调用 |
-| 猫超店铺商品销售分析 | `jst_tmcs_shop_product_sales_analysis` | jst | active | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --month 2026-05 --dry-run` | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --month 2026-05 --output output/编码.csv --execute` | ⚠️ 需确认 |
+| 猫超店铺商品销售分析 | `jst_tmcs_shop_product_sales_analysis` | jst | active | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --month 2026-05 --dry-run` | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --month 2026-05 --execute` | ⚠️ 需确认 |
 | 刷单表格登记 | `append_brush_orders` | local/jst | active | `python3 run.py 刷单表格登记 --dry-run` | `python3 run.py 刷单表格登记` | ✅ 可自动调用 |
 | 买家秀自动化 | `buyer_show` | local | active | `python3 run.py buyer_show --buyer-show-path XXX --model XXX --dry-run` | 去掉 `--dry-run` | ✅ 可自动调用 |
 | 更新公司网盘索引 | `company_nas_index` | local/nas | active | `python3 run.py 更新公司网盘索引 --dry-run` | `python3 run.py 更新公司网盘索引` | ✅ 可自动调用 |

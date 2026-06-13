@@ -2,7 +2,7 @@
 type: workflow
 status: active
 platform: tmcs
-updated: 2026-06-03
+updated: 2026-06-13
 source: ai-updated
 workflow_id: tmcs_priority_promotion_plan_create
 ---
@@ -50,7 +50,7 @@ python3 run.py workflow tmcs_priority_promotion_plan_create --month 2026-05 --da
 | `create_zdx_plans` | dry-run 只预览 payload；execute 才逐个调用 `tmcs_zdx_fullsite_plan_create` |
 | `sync_active_promotion_list` | **真实创建成功后，把成功商品的店铺款式编码去重回写 `正在推广商品列表.xlsx`** |
 | `write_outputs` | 按需写 JSON / XLSX / CSV |
-| `collect_outputs` | 汇总成功、跳过和待创建列表 |
+| `collect_outputs` | 汇总成功、跳过和待创建列表；若存在子计划创建失败，最终 workflow 标记为 failed |
 
 ## 依赖能力
 
@@ -88,6 +88,7 @@ python3 run.py workflow tmcs_priority_promotion_plan_create --month 2026-05 --da
 - 默认 dry-run；没有 `--execute` 绝不真实创建。
 - dry-run 只输出预览（不直连平台、不调用真实创建、不写原始主数据）。
 - 只有 `--execute` 且计划真实创建成功，才会回写 `正在推广商品列表.xlsx`，且只追加、不修改推广清单。
+- 批量创建时允许先回写已成功创建的商品；但只要有任一子计划失败，最终 workflow 状态必须为 `failed`，避免自动化调度误判全成功。
 
 ## Hermes
 

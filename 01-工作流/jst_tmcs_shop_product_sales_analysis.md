@@ -2,7 +2,7 @@
 type: workflow
 status: active
 platform: jst
-updated: 2026-06-03
+updated: 2026-06-12
 source: ai-updated
 workflow_id: jst_tmcs_shop_product_sales_analysis
 ---
@@ -30,7 +30,7 @@ jst
 ```bash
 python3 run.py workflow jst_tmcs_shop_product_sales_analysis --month 2026-05 --dry-run
 python3 run.py 猫超店铺商品销售分析 --use-local-file /path/to/商品销售情况.csv --dry-run
-python3 run.py workflow jst_tmcs_shop_product_sales_analysis --month 2026-05 --output output/编码.csv --execute
+python3 run.py workflow jst_tmcs_shop_product_sales_analysis --month 2026-05 --execute
 ```
 
 ## 业务目标
@@ -41,7 +41,7 @@ python3 run.py workflow jst_tmcs_shop_product_sales_analysis --month 2026-05 --o
 
 | Step | 说明 |
 |---|---|
-| `check_inputs` | 解析月份（默认上个月）、门店（默认「（猫超）福安市启明工贸有限公司」）、输出路径、本地 CSV、dry-run/execute |
+| `check_inputs` | 解析月份（默认上个月）、门店（默认「（猫超）福安市启明工贸有限公司」）、输出路径、本地 CSV、dry-run/execute；未指定 `--output` 时默认输出到桌面 |
 | `fetch_sales_csv` | 本地 CSV 直读，或调用 `ops --json jst report product-profit export` 获取源文件 |
 | `analyze_sales_csv` | 调 `csv_analyzer.py` 生成店铺款式编码结果 |
 | `write_outputs` | 按需写出 CSV / JSON / XLSX 结果 |
@@ -49,7 +49,7 @@ python3 run.py workflow jst_tmcs_shop_product_sales_analysis --month 2026-05 --o
 
 ## 输出与清理规则
 
-- **不指定 `--output` 时默认生成 Excel**：`output/猫超店铺推广清单_<月份>.xlsx`（分档位推广清单）。
+- **不指定 `--output` 时默认生成 Excel 到桌面**：`<desktop_dir>/猫超店铺推广清单_<月份>.xlsx`（分档位推广清单，`desktop_dir` 来自 `config/paths.yaml`）。
 - **分析输出成功后，自动删除「我们下载的」原始 CSV**（`source=ops_export`）；`--use-local-file` 指定的本地文件**绝不删除**。删除记录在 `collect_artifacts.source_csv_deleted`，Artifact 里留 `deleted_after_analysis` 溯源标记。
 - dry-run 不写文件、不删除任何东西。
 - 指定 `--output` 时输出格式由后缀决定：`.xlsx` → 分档位推广清单（🏆优先 / ✅次级 / ⚠️过高预警 / 🛑建议暂停，含利润率/毛利率/销量/销售额/均价/退款率/当前推广/推广占比）；`.csv` → 单列 `店铺款式编码`；`.json` → 结构化结果（style_codes / categories / 计数）。

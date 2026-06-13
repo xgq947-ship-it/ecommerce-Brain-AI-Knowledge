@@ -2,7 +2,7 @@
 type: workflow
 status: active
 platform: local
-updated: 2026-06-05
+updated: 2026-06-13
 source: auto-generated
 workflow_id: retry_queue
 ---
@@ -53,6 +53,8 @@ python3 run.py workflow retry_queue <retry_id> --execute  # 真实重放
 
 支持参数（透传给复用逻辑）：位置 `retry_id`、`--all`、`--done`、`--execute`、`--dry-run`。
 
+重放失败语义：`replay_one` / `replay_all` 中任何子命令 `returncode != 0` 都必须让本 workflow 失败，并在 outputs 保留原始重放结果。
+
 ## 业务目标
 
 _详见 `01-工作流/retry_queue.md` 人工描述区域_
@@ -64,7 +66,7 @@ _详见 `01-工作流/retry_queue.md` 人工描述区域_
 | `check_inputs` | 解析参数、判定模式（view/replay_one/replay_all/done） | 只解析；强制 `execute=False` |
 | `load_retry_items` | 列出待重试项（`list_retries`） | 只读 |
 | `preview_retry` | 给出本次计划描述 | 只读 |
-| `execute_retry` | 重放或标记完成 | view 跳过；replay 走 dry-run；done 跳过 |
+| `execute_retry` | 重放或标记完成；任一重放子进程返回码非 0 时 workflow 标记为 failed | view 跳过；replay 走 dry-run；done 跳过 |
 | `collect_outputs` | 汇总结果 | 只汇总 |
 
 ## 依赖能力
