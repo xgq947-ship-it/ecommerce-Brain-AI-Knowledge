@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: tmcs
 updated: 2026-06-05
 source: auto-generated
 workflow_id: tmcs_xp_workorder_watch
+cn_name: "猫超XP工单监控"
+platform: "tmcs"
+hermes_auto: true
+dry_run_cmd: "python3 run.py 猫超工单监控 --dry-run"
+run_cmd: "python3 run.py 猫超工单监控"
+triggers: ["tmcs_xp_workorder_watch", "猫超工单监控", "XP工单监控", "猫超XP工单数量", "猫超工单数量"]
 ---
 
 # tmcs_xp_workorder_watch — 猫超 XP 工单监控

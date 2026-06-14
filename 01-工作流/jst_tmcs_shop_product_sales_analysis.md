@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: jst
 updated: 2026-06-12
 source: ai-updated
 workflow_id: jst_tmcs_shop_product_sales_analysis
+cn_name: "猫超店铺商品销售分析"
+platform: "jst"
+hermes_auto: false
+dry_run_cmd: "python3 run.py workflow jst_tmcs_shop_product_sales_analysis --month 2026-05 --dry-run"
+run_cmd: "python3 run.py workflow jst_tmcs_shop_product_sales_analysis --month 2026-05 --execute"
+triggers: ["jst_tmcs_shop_product_sales_analysis", "猫超店铺商品销售分析", "商品销售情况分析", "聚水潭商品销售分析"]
 ---
 
 # 猫超店铺商品销售分析

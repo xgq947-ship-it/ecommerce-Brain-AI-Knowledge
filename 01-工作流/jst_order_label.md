@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: jst
 updated: 2026-06-05
 source: auto-generated
 workflow_id: jst_order_label
+cn_name: "聚水潭刷单订单打标"
+platform: "jst"
+hermes_auto: true
+dry_run_cmd: "python3 run.py 刷单订单插黄旗 --dry-run"
+run_cmd: "python3 run.py workflow jst_order_label --execute"
+triggers: ["jst_order_label", "刷单订单插黄旗"]
 ---
 
 # jst_order_label — 刷单订单插黄旗

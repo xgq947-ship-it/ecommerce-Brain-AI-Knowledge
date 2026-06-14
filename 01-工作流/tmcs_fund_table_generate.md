@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: tmcs
 updated: 2026-06-12
 source: ai-updated
 workflow_id: tmcs_fund_table_generate
+cn_name: "猫超资金表生成"
+platform: "tmcs"
+hermes_auto: true
+dry_run_cmd: "python3 run.py 猫超资金表生成 --month 2026-05 --dry-run"
+run_cmd: "python3 run.py 猫超资金表生成 --month 2026-05"
+triggers: ["tmcs_fund_table_generate", "猫超资金表生成", "天猫超市资金表生成", "生成猫超资金表", "猫超公司资金表生成"]
 ---
 
 # tmcs_fund_table_generate — 猫超资金表生成

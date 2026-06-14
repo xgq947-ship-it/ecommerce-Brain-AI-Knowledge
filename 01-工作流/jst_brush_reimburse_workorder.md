@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: jst
 updated: 2026-06-05
 source: ai-updated
 workflow_id: jst_brush_reimburse_workorder
+cn_name: "聚水潭刷单报销工单"
+platform: "jst"
+hermes_auto: true
+dry_run_cmd: "python3 run.py 刷单报销登记 --dry-run"
+run_cmd: "python3 run.py 刷单报销登记"
+triggers: ["jst_brush_reimburse_workorder", "聚水潭刷单报销工单", "刷单报销登记", "运营特殊单报销打款"]
 ---
 
 # jst_brush_reimburse_workorder — 刷单报销工单

@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: tmcs
 updated: 2026-06-05
 source: auto-generated
 workflow_id: tmall_product_list
+cn_name: "更新猫超商品列表"
+platform: "tmcs"
+hermes_auto: true
+dry_run_cmd: "python3 run.py 更新猫超商品列表 --dry-run"
+run_cmd: "python3 run.py 更新猫超商品列表"
+triggers: ["tmall_product_list", "更新猫超商品列表"]
 ---
 
 # tmall_product_list — 猫超商品列表更新

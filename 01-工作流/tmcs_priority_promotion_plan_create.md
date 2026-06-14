@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: tmcs
 updated: 2026-06-13
 source: ai-updated
 workflow_id: tmcs_priority_promotion_plan_create
+cn_name: "猫超优先推广自动建计划"
+platform: "tmcs"
+hermes_auto: false
+dry_run_cmd: "python3 run.py 猫超优先推广自动建计划 --month 2026-05 --daily-budget 100 --dry-run"
+run_cmd: "python3 run.py 猫超优先推广自动建计划 --month 2026-05 --daily-budget 100 --execute"
+triggers: ["tmcs_priority_promotion_plan_create", "猫超优先推广自动建计划", "猫超推广清单自动建计划", "优先推广商品建计划", "猫超智多星批量建计划"]
 ---
 
 # 猫超优先推广自动建计划

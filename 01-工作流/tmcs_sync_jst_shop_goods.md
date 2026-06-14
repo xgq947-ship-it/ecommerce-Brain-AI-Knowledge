@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: tmcs
 updated: 2026-06-03
 source: ai-updated
 workflow_id: tmcs_sync_jst_shop_goods
+cn_name: "猫超商品信息同步聚水潭"
+platform: "multi"
+hermes_auto: false
+dry_run_cmd: "python3 run.py 猫超商品信息同步聚水潭 --item-ids XXX --dry-run"
+run_cmd: "python3 run.py 猫超商品信息同步聚水潭 --item-ids XXX --import-jst"
+triggers: ["tmcs_sync_jst_shop_goods", "猫超商品信息同步聚水潭"]
 ---
 
 # tmcs_sync_jst_shop_goods — 猫超商品信息同步聚水潭

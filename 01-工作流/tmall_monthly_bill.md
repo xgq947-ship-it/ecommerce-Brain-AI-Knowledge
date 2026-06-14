@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: tmcs
 updated: 2026-06-05
 source: auto-generated
 workflow_id: tmall_monthly_bill
+cn_name: "猫超账单整理"
+platform: "tmcs"
+hermes_auto: true
+dry_run_cmd: "python3 run.py 猫超账单整理 --dry-run"
+run_cmd: "python3 run.py 猫超账单整理"
+triggers: ["tmall_monthly_bill", "猫超账单整理"]
 ---
 
 # tmall_monthly_bill — 猫超月账单整理

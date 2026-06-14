@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: jst
 updated: 2026-06-13
 source: auto-generated
 workflow_id: jst_massage_chair_order_remark
+cn_name: "按摩椅订单自动备注"
+platform: "jst"
+hermes_auto: true
+dry_run_cmd: "python3 run.py 按摩椅订单自动备注 --dry-run"
+run_cmd: "python3 run.py 按摩椅订单自动备注 --execute"
+triggers: ["jst_massage_chair_order_remark", "按摩椅订单自动备注"]
 ---
 
 # jst_massage_chair_order_remark — 按摩椅订单自动备注

@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: jst
 updated: 2026-06-07
 source: ai-updated
 workflow_id: jst_order_logistics
+cn_name: "聚水潭订单物流查询"
+platform: "jst"
+hermes_auto: true
+dry_run_cmd: "python3 run.py workflow jst_order_logistics --dry-run --order-id XXX"
+run_cmd: "python3 run.py 物流查询 --order-id XXX --output 结果.json"
+triggers: ["jst_order_logistics", "物流查询", "物流轨迹查询", "订单物流查询", "聚水潭物流查询", "查询物流"]
 ---
 
 # 聚水潭订单物流查询

@@ -15,10 +15,13 @@ python3 run.py workflow ai_knowledge_base_update \
 - workflow 负责生成更新请求包、应用 `updates.json`、刷新版本、执行校验。
 - `scripts/sync_ai_knowledge_base.py` 只作为 legacy / fallback。
 - 只更新 AUTO-GENERATED 区域，人工区除非用户明确要求不改。
-- 新增 workflow 后必须新增 `01-工作流/<workflow_id>.md` 并更新所有总览索引。
+- **workflow 路由信息单源化（ADR-003）**：cn_name / platform / triggers / hermes_auto /
+  dry_run_cmd / run_cmd 的真相源是 `01-工作流/<id>.md` 的 frontmatter；全量派发表
+  `00-总览/Workflow命令映射表.md` 由 `scripts/gen_workflow_dispatch.py` 确定性生成，**不要手改其 AUTO 区**。
+- 新增 / 修改 workflow：改 `01-工作流/<id>.md` frontmatter → 跑生成器 → 跑校验。
 - 删除或废弃 workflow 时，优先归档到 `99-归档/`，不得静默保留 active 状态。
-- 总览表里的 Hermes 可自动调用分类必须以 `scripts/sync_ai_knowledge_base.py` 的 `HERMES_AUTO_SAFE` 白名单为唯一真相源。
-- 更新后必须运行 `python3 scripts/validate_ai_knowledge_base.py`。
+- Hermes「可自动调用」分类以 `scripts/sync_ai_knowledge_base.py` 的 `HERMES_AUTO_SAFE` 白名单为唯一真相源，frontmatter `hermes_auto` 须与之一致（校验器 `frontmatter_hermes` 闸门会拦）。
+- 更新后必须运行 `python3 scripts/gen_workflow_dispatch.py && python3 scripts/validate_ai_knowledge_base.py`。
 
 禁止：
 

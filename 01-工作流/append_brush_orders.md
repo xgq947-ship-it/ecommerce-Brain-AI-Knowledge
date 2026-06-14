@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: local/jst
 updated: 2026-06-05
 source: auto-generated
 workflow_id: append_brush_orders
+cn_name: "刷单表格登记"
+platform: "local/jst"
+hermes_auto: true
+dry_run_cmd: "python3 run.py 刷单表格登记 --dry-run"
+run_cmd: "python3 run.py 刷单表格登记"
+triggers: ["append_brush_orders", "刷单表格登记", "追加刷单登记", "登记刷单表格", "获取刷单数据源", "微信刷单表格登记"]
 ---
 
 # append_brush_orders — 刷单表格登记

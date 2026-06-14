@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: local
 updated: 2026-06-13
 source: auto-generated
 workflow_id: retry_queue
+cn_name: "失败任务重试队列"
+platform: "local"
+hermes_auto: true
+dry_run_cmd: "python3 run.py 查看失败任务"
+run_cmd: "python3 run.py 查看失败任务 <id> --execute"
+triggers: ["retry_queue", "查看失败任务", "查看重试队列", "重试失败任务", "重放失败任务"]
 ---
 
 # retry_queue — 失败任务重放

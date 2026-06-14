@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: tmcs
 updated: 2026-06-10
 source: auto-generated
 workflow_id: tmcs_realtime_inventory_watch
+cn_name: "猫超库存实时监测"
+platform: "tmcs"
+hermes_auto: true
+dry_run_cmd: "python3 run.py 猫超库存实时监测 --dry-run"
+run_cmd: "python3 run.py 猫超库存实时监测 --output <桌面路径>"
+triggers: ["tmcs_realtime_inventory_watch", "猫超库存实时监测", "库存实时监测", "猫超库存风险监测", "聚水潭猫超库存对比", "猫超可售库存预警"]
 ---
 
 # tmcs_realtime_inventory_watch — 猫超库存实时监测

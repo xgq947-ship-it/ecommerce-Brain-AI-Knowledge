@@ -2,14 +2,14 @@
 
 本文件是知识库统一索引。Agent 不确定读什么时，从这里开始。
 
-核心读取顺序：
+核心读取顺序与任务决策树以 **`00-总览/Hermes读取入口.md`** 为唯一权威来源（避免多处副本漂移）。先读它，按其中的顺序读取 00-总览 下的版本、能力地图、工作流总览、命令映射、当前状态。
 
-1. `00-总览/知识库版本.md`：当前版本、最后更新时间、workflow 数量、校验状态。
-2. `00-总览/Hermes读取入口.md`：跨 Agent 读取顺序和任务决策树。
-3. `00-总览/系统能力地图.md`：平台能力和业务能力总览。
-4. `00-总览/自动化工作流总览.md`：全部 workflow 速查。
-5. `00-总览/Workflow命令映射表.md`：中文需求到命令的映射。
-6. `00-总览/当前项目状态.md`：当前项目状态、最近变更、维护命令。
+## 项目上下文（速览）
+
+- 项目根：`/Users/dasheng/Desktop/电商Brain/02-运营店铺`；知识库：`/Users/dasheng/Desktop/电商Brain-AI-Knowledge`。
+- 分两层：`Ops-Cli/`（平台能力层，猫超/聚水潭/SessionHub/浏览器，统一 `ops --json` 输出）、`运营自动化工具/`（业务编排层，`run.py`/中文入口/workflow/Excel/主数据/运行记录）。
+- 核心规则：业务层只经 `ops --json ...` 调平台；workflow 不写平台 URL/Cookie/Token/Selector/Playwright/CDP；新增长期功能放 `运营自动化工具/workflows/<id>/`；有写入风险先 dry-run；改 workflow 后须更新知识库并过校验。
+- 主项目规范：`电商Brain/02-运营店铺/CLAUDE.md`、`运营自动化工具/AGENTS.md`。
 
 按任务继续读取：
 
@@ -25,7 +25,6 @@
 
 维护规则：
 
-- 结构规则见 `SYNC_RULES.md`。
-- 当前状态薄入口见 `CURRENT_STATE.md`。
-- workflow 薄入口见 `WORKFLOW_INDEX.md`。
-- 项目上下文薄入口见 `PROJECT_CONTEXT.md`。
+- 结构与同步规则见 `SYNC_RULES.md`。
+- workflow 路由单源化 + 派发表生成见 `08-决策记录/ADR003-工作流派发表单源生成决策.md`。
+- 当前状态详情见 `00-总览/当前项目状态.md`；版本与校验状态见 `00-总览/知识库版本.md`。

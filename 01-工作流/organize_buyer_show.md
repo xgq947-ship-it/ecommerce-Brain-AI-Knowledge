@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: local
 updated: 2026-06-06
 source: ai-updated
 workflow_id: organize_buyer_show
+cn_name: "买家秀文件整理"
+platform: "local"
+hermes_auto: false
+dry_run_cmd: "python3 run.py workflow organize_buyer_show --path XXX --dry-run"
+run_cmd: "python3 run.py 买家秀文件整理 --path XXX --execute"
+triggers: ["organize_buyer_show", "买家秀文件整理", "整理买家秀文件", "买家秀整理", "整理买家秀"]
 ---
 
 # 买家秀文件整理（删低质 + 去 SKU 层级平铺）

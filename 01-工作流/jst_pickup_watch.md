@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: jst
 updated: 2026-06-05
 source: auto-generated
 workflow_id: jst_pickup_watch
+cn_name: "聚水潭揽收监控"
+platform: "jst"
+hermes_auto: true
+dry_run_cmd: "python3 run.py 聚水潭揽收监控 --dry-run"
+run_cmd: "python3 run.py 聚水潭揽收监控 --notify"
+triggers: ["jst_pickup_watch", "聚水潭揽收监控", "聚水潭订单揽收监控", "订单揽收异常提醒"]
 ---
 
 # jst_pickup_watch — 聚水潭揽收监控

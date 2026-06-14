@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: tmcs
 updated: 2026-06-05
 source: auto-generated
 workflow_id: tmcs_fulfillment_watch
+cn_name: "猫超物流履约监控"
+platform: "tmcs"
+hermes_auto: true
+dry_run_cmd: "python3 run.py 猫超履约监控 --dry-run"
+run_cmd: "python3 run.py 猫超履约监控 --notify"
+triggers: ["tmcs_fulfillment_watch", "猫超履约监控", "天猫超市履约监控", "猫超物流履约", "猫超商家仓履约", "商家仓履约监控"]
 ---
 
 # tmcs_fulfillment_watch — 猫超物流履约监控

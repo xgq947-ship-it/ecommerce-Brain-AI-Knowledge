@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: jst
 updated: 2026-06-05
 source: auto-generated
 workflow_id: jst_order_invoice_workorder
+cn_name: "聚水潭发票工单"
+platform: "jst"
+hermes_auto: true
+dry_run_cmd: "python3 run.py 聚水潭发票工单 --dry-run ..."
+run_cmd: "需 `--execute"
+triggers: ["jst_order_invoice_workorder", "聚水潭发票工单", "发票工单", "jst发票工单"]
 ---
 
 # jst_order_invoice_workorder — 聚水潭发票工单

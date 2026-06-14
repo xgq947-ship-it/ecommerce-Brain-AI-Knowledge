@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: local/nas
 updated: 2026-06-05
 source: auto-generated
 workflow_id: company_nas_listing
+cn_name: "公司网盘下载产品"
+platform: "local/nas"
+hermes_auto: true
+dry_run_cmd: "python3 run.py 公司网盘下载产品 --brand XX --category XX --models XX --dry-run"
+run_cmd: "去掉 `--dry-run"
+triggers: ["company_nas_listing", "公司网盘下载产品", "NAS产品资料下载", "下载产品资料并生成上架数据"]
 ---
 
 # company_nas_listing — 公司网盘资料下载上架

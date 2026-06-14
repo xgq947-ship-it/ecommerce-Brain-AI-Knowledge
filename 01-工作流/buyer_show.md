@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: local
 updated: 2026-06-07
 source: ai-updated
 workflow_id: buyer_show
+cn_name: "买家秀自动化"
+platform: "local"
+hermes_auto: true
+dry_run_cmd: "python3 run.py buyer_show --buyer-show-path XXX --model XXX --dry-run"
+run_cmd: "去掉 `--dry-run"
+triggers: ["buyer_show", "买家秀自动化", "买家秀打包", "生成买家秀评价", "评价图分组压缩"]
 ---
 
 # buyer_show — 买家秀打包

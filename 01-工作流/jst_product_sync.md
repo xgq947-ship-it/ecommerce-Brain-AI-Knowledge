@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: jst
 updated: 2026-06-05
 source: auto-generated
 workflow_id: jst_product_sync
+cn_name: "更新聚水潭商品资料"
+platform: "jst"
+hermes_auto: true
+dry_run_cmd: "python3 run.py 更新聚水潭资料 --dry-run"
+run_cmd: "python3 run.py 更新聚水潭资料"
+triggers: ["jst_product_sync", "更新聚水潭资料"]
 ---
 
 # jst_product_sync — 聚水潭商品资料更新

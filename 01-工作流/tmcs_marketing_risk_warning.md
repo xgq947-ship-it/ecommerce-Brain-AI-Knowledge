@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: tmcs
 updated: 2026-06-10
 source: auto-generated
 workflow_id: tmcs_marketing_risk_warning
+cn_name: "猫超营销端风险预警"
+platform: "tmcs"
+hermes_auto: true
+dry_run_cmd: "python3 run.py 猫超营销风险预警 --dry-run"
+run_cmd: "python3 run.py 猫超营销风险预警"
+triggers: ["tmcs_marketing_risk_warning", "猫超营销风险预警", "天猫超市营销风险预警", "营销端风险预警", "猫超风险预警", "风险预警数值"]
 ---
 
 # tmcs_marketing_risk_warning — 猫超营销端风险预警数值读取

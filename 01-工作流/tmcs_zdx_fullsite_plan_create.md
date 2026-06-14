@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: tmcs
 updated: 2026-06-05
 source: auto-generated
 workflow_id: tmcs_zdx_fullsite_plan_create
+cn_name: "创建智多星全站推广计划"
+platform: "tmcs"
+hermes_auto: true
+dry_run_cmd: "python3 run.py 创建智多星全站推广计划 --item-id XXX --daily-budget 100 --dry-run"
+run_cmd: "需 `--execute --confirm-plan-name XXX"
+triggers: ["tmcs_zdx_fullsite_plan_create", "创建智多星全站推广计划", "智多星全站推广", "创建货品全站推", "货品全站推创建计划"]
 ---
 
 # tmcs_zdx_fullsite_plan_create — 智多星全站推广计划创建

@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: all
 updated: 2026-06-06
 source: ai-updated
 workflow_id: ai_knowledge_base_update
+cn_name: "AI知识库同步更新"
+platform: "all"
+hermes_auto: true
+dry_run_cmd: "python3 run.py workflow ai_knowledge_base_update --source-root ... --kb-root ..."
+run_cmd: "提供 `updates.json` 后再次运行"
+triggers: ["ai_knowledge_base_update", "AI知识库同步更新", "知识库同步更新", "更新AI Knowledge Base", "更新AI知识库", "知识库同步", "AI知识库", "更新知识库"]
 ---
 
 # AI知识库同步更新

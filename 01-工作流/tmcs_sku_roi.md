@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: local
 updated: 2026-06-05
 source: auto-generated
 workflow_id: tmcs_sku_roi
+cn_name: "猫超单品ROI测算"
+platform: "local"
+hermes_auto: true
+dry_run_cmd: "python3 run.py 猫超单品ROI测算 --sku-code XXX --dry-run"
+run_cmd: "python3 run.py 猫超单品ROI测算 --sku-code XXX"
+triggers: ["tmcs_sku_roi", "猫超单品ROI测算"]
 ---
 
 # tmcs_sku_roi — 猫超单品 ROI 测算

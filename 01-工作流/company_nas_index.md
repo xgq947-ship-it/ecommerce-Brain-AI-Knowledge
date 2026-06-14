@@ -1,10 +1,15 @@
 ---
 type: workflow
 status: active
-platform: local/nas
 updated: 2026-06-05
 source: auto-generated
 workflow_id: company_nas_index
+cn_name: "更新公司网盘索引"
+platform: "local/nas"
+hermes_auto: true
+dry_run_cmd: "python3 run.py 更新公司网盘索引 --dry-run"
+run_cmd: "python3 run.py 更新公司网盘索引"
+triggers: ["company_nas_index", "扫描公司网盘目录", "更新公司网盘索引", "建立NAS目录索引", "公司网盘目录层级记录", "搜索公司网盘文件"]
 ---
 
 # 更新公司网盘索引 (`company_nas_index`)
