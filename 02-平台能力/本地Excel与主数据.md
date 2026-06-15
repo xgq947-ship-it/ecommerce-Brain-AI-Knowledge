@@ -2,7 +2,7 @@
 type: platform-capability
 status: active
 platform: local
-updated: 2026-06-02
+updated: 2026-06-16
 source: auto-generated
 ---
 
@@ -52,9 +52,11 @@ python3 run.py workflow tmall_product_list
 
 | 配置 | 路径 | 说明 |
 |---|---|---|
-| 本机路径 | `运营自动化工具/config/paths.yaml` | 主数据和工作区绝对路径 |
+| 本机路径覆盖 | `运营自动化工具/config/paths.local.yaml` | 可选；路径默认由 `core/config_loader.py` 从仓库位置 + `Path.home()` 自动推导，仅 NAS 等无法推导的项需覆盖；与旧 `paths.yaml` 均 gitignore |
 | 揽收监控 | `运营自动化工具/config/pickup_watch.json` | 时效规则、仓库班次、通知配置 |
 | ROI 费率 | `运营自动化工具/config/tmcs_sku_roi.json` | 供货价系数、费率、利润率等 |
+
+> 路径配置：换机 / 他人 clone 默认零配置（主数据、刷单数据、`~/Desktop`、`~/Downloads`、微信目录均自动推导/探测）。首次可跑 `python3 run.py setup` 体检并生成 `paths.local.yaml`。
 
 ## 数据安全原则
 
