@@ -33,7 +33,7 @@ source: ai-updated
 | 聚水潭揽收监控 | `jst_pickup_watch` | jst | active | `python3 run.py 聚水潭揽收监控 --dry-run` | `python3 run.py 聚水潭揽收监控 --notify` | ✅ 可自动调用 |
 | 更新聚水潭商品资料 | `jst_product_sync` | jst | active | `python3 run.py 更新聚水潭资料 --dry-run` | `python3 run.py 更新聚水潭资料` | ✅ 可自动调用 |
 | 聚水潭短信验证码提交 | `jst_sms_verification_submit` | jst | active | `python3 run.py 聚水潭短信验证码提交 --code 1234 --dry-run` | `python3 run.py 聚水潭短信验证码提交 --code 1234 --execute` | ⚠️ 需确认 |
-| 猫超店铺商品销售分析 | `jst_tmcs_shop_product_sales_analysis` | jst | active | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --month 2026-05 --dry-run` | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --month 2026-05 --execute` | ⚠️ 需确认 |
+| 猫超店铺商品销售分析 | `jst_tmcs_shop_product_sales_analysis` | jst | active | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --days 7 --dry-run` | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --days 30 --execute` | ⚠️ 需确认 |
 | 买家秀文件整理 | `organize_buyer_show` | local | active | `python3 run.py workflow organize_buyer_show --path XXX --dry-run` | `python3 run.py 买家秀文件整理 --path XXX --execute` | ⚠️ 需确认 |
 | 失败任务重试队列 | `retry_queue` | local | active | `python3 run.py 查看失败任务` | `python3 run.py 查看失败任务 <id> --execute` | ✅ 可自动调用 |
 | 猫超账单整理 | `tmall_monthly_bill` | tmcs | active | `python3 run.py 猫超账单整理 --dry-run` | `python3 run.py 猫超账单整理` | ✅ 可自动调用 |
@@ -114,6 +114,8 @@ source: ai-updated
 | jst_tmcs_shop_product_sales_analysis | `jst_tmcs_shop_product_sales_analysis` |
 | 商品销售情况分析 | `jst_tmcs_shop_product_sales_analysis` |
 | 猫超店铺商品销售分析 | `jst_tmcs_shop_product_sales_analysis` |
+| 聚水潭商品利润分析 | `jst_tmcs_shop_product_sales_analysis` |
+| 聚水潭商品利润宝贝分析 | `jst_tmcs_shop_product_sales_analysis` |
 | 聚水潭商品销售分析 | `jst_tmcs_shop_product_sales_analysis` |
 | organize_buyer_show | `organize_buyer_show` |
 | 买家秀整理 | `organize_buyer_show` |
