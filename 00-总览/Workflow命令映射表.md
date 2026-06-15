@@ -16,7 +16,7 @@ source: ai-updated
 
 由 `scripts/gen_workflow_dispatch.py` 从各 workflow 文件 frontmatter 确定性生成，请勿手改本区。
 
-## 全量派发表（共 26 个）
+## 全量派发表（共 27 个）
 
 | 中文名 | workflow_id | 平台 | 状态 | dry-run 命令 | 真实执行 | Hermes |
 |---|---|---|---|---|---|---|
@@ -32,6 +32,7 @@ source: ai-updated
 | 聚水潭订单物流查询 | `jst_order_logistics` | jst | active | `python3 run.py workflow jst_order_logistics --dry-run --order-id XXX` | `python3 run.py 物流查询 --order-id XXX --output 结果.json` | ✅ 可自动调用 |
 | 聚水潭揽收监控 | `jst_pickup_watch` | jst | active | `python3 run.py 聚水潭揽收监控 --dry-run` | `python3 run.py 聚水潭揽收监控 --notify` | ✅ 可自动调用 |
 | 更新聚水潭商品资料 | `jst_product_sync` | jst | active | `python3 run.py 更新聚水潭资料 --dry-run` | `python3 run.py 更新聚水潭资料` | ✅ 可自动调用 |
+| 聚水潭短信验证码提交 | `jst_sms_verification_submit` | jst | active | `python3 run.py 聚水潭短信验证码提交 --code 1234 --dry-run` | `python3 run.py 聚水潭短信验证码提交 --code 1234 --execute` | ⚠️ 需确认 |
 | 猫超店铺商品销售分析 | `jst_tmcs_shop_product_sales_analysis` | jst | active | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --month 2026-05 --dry-run` | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --month 2026-05 --execute` | ⚠️ 需确认 |
 | 买家秀文件整理 | `organize_buyer_show` | local | active | `python3 run.py workflow organize_buyer_show --path XXX --dry-run` | `python3 run.py 买家秀文件整理 --path XXX --execute` | ⚠️ 需确认 |
 | 失败任务重试队列 | `retry_queue` | local | active | `python3 run.py 查看失败任务` | `python3 run.py 查看失败任务 <id> --execute` | ✅ 可自动调用 |
@@ -104,6 +105,12 @@ source: ai-updated
 | 订单揽收异常提醒 | `jst_pickup_watch` |
 | jst_product_sync | `jst_product_sync` |
 | 更新聚水潭资料 | `jst_product_sync` |
+| JST短信验证 | `jst_sms_verification_submit` |
+| JST验证码提交 | `jst_sms_verification_submit` |
+| jst_sms_verification_submit | `jst_sms_verification_submit` |
+| 聚水潭短信验证 | `jst_sms_verification_submit` |
+| 聚水潭短信验证码提交 | `jst_sms_verification_submit` |
+| 聚水潭验证码提交 | `jst_sms_verification_submit` |
 | jst_tmcs_shop_product_sales_analysis | `jst_tmcs_shop_product_sales_analysis` |
 | 商品销售情况分析 | `jst_tmcs_shop_product_sales_analysis` |
 | 猫超店铺商品销售分析 | `jst_tmcs_shop_product_sales_analysis` |
