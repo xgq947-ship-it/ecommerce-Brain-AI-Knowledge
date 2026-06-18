@@ -2,7 +2,7 @@
 type: platform
 status: active
 platform: jst
-updated: 2026-06-09
+updated: 2026-06-18
 source: ai-updated
 ---
 
@@ -12,8 +12,7 @@ source: ai-updated
 
 ## 定位
 
-`Ops-Cli/src/ops_cli/platforms/jst/` 封装全部聚水潭平台操作。
-业务层通过 `ops --json jst ...` 调用，不直接请求平台 API。
+`Ops-Cli/src/ops_cli/platforms/jst/` 封装全部聚水潭平台操作。业务层通过 `ops --json jst ...` 调用，不直接请求平台 API。
 
 ## 执行方式
 
@@ -95,12 +94,15 @@ source: ai-updated
 |---|---|
 | `ops --json jst order stats` | 订单统计（默认店铺） |
 | `ops --json jst order stats --shop subor --date today` | 指定店铺当日订单统计/营业额 |
-| `ops --json jst profit yesterday` | 昨日利润（默认店铺） |
-| `ops --json jst profit yesterday --shop aux` | 指定店铺昨日利润 |
-| `ops --json jst profit month --month 2026-05 --shop qiming` | 指定店铺月度利润 |
+| `ops --json jst profit yesterday` | 昨日利润（默认简版契约） |
+| `ops --json jst profit yesterday --detail` | 昨日利润完整明细，返回 `metrics`、`summary_data_keys`、`raw_data`、`raw_response` |
+| `ops --json jst profit yesterday --shop aux --detail` | 指定店铺昨日利润完整明细 |
+| `ops --json jst profit month --month 2026-06 --shop qiming --detail` | 指定店铺月度利润完整明细 |
 | `ops --json jst profit learn` | 学习利润查询 scene |
 
 营业额口径：`order stats` 的「已付款金额」，剔除「代付款/已取消」状态和黄色旗帜订单。
+
+利润口径：默认不带 `--detail` 时保持旧 JSON 契约；需要全部字段时显式带 `--detail`。长期自动化不要直接调用 `ops jst profit ...`，统一走 `jst_shop_profit_snapshot` workflow。
 
 ### 发票工单
 
@@ -155,7 +157,6 @@ source: ai-updated
 JST_ORDER_STATS_STORE=（猫超）福安市启明工贸有限公司（肖国清）
 JST_PRODUCT_SOURCE_PATH=/Users/dasheng/Desktop/电商Brain/02-运营店铺/主数据/聚水潭商品资料（最新）.xlsx
 JST_PRODUCT_KEEP_BRANDS=奥克斯,苏泊尔
-# 可选：追加/覆盖店铺注册表（JSON 数组）
 JST_SHOPS=[{"key":"newshop","shop_id":"123","shop_name":"新店铺"}]
 ```
 
