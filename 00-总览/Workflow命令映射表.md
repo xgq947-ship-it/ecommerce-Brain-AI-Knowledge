@@ -16,7 +16,7 @@ source: ai-updated
 
 由 `scripts/gen_workflow_dispatch.py` 从各 workflow 文件 frontmatter 确定性生成，请勿手改本区。
 
-## 全量派发表（共 28 个）
+## 全量派发表（共 29 个）
 
 | 中文名 | workflow_id | 平台 | 状态 | dry-run 命令 | 真实执行 | Hermes |
 |---|---|---|---|---|---|---|
@@ -37,6 +37,7 @@ source: ai-updated
 | 猫超店铺商品销售分析 | `jst_tmcs_shop_product_sales_analysis` | jst | active | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --days 7 --dry-run` | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --days 30 --execute` | ⚠️ 需确认 |
 | 买家秀文件整理 | `organize_buyer_show` | local | active | `python3 run.py workflow organize_buyer_show --path XXX --dry-run` | `python3 run.py 买家秀文件整理 --path XXX --execute` | ⚠️ 需确认 |
 | 失败任务重试队列 | `retry_queue` | local | active | `python3 run.py 查看失败任务` | `python3 run.py 查看失败任务 <id> --execute` | ✅ 可自动调用 |
+| 营业额查询 | `revenue_query` | jst | active | `python3 run.py workflow revenue_query --dry-run` | `python3 run.py workflow revenue_query` | ✅ 可自动调用 |
 | 猫超账单整理 | `tmall_monthly_bill` | tmcs | active | `python3 run.py 猫超账单整理 --dry-run` | `python3 run.py 猫超账单整理` | ✅ 可自动调用 |
 | 更新猫超商品列表 | `tmall_product_list` | tmcs | active | `python3 run.py 更新猫超商品列表 --dry-run` | `python3 run.py 更新猫超商品列表` | ✅ 可自动调用 |
 | 猫超物流履约监控 | `tmcs_fulfillment_watch` | tmcs | active | `python3 run.py 猫超履约监控 --dry-run` | `python3 run.py 猫超履约监控 --notify` | ✅ 可自动调用 |
@@ -135,6 +136,15 @@ source: ai-updated
 | 查看重试队列 | `retry_queue` |
 | 重放失败任务 | `retry_queue` |
 | 重试失败任务 | `retry_queue` |
+| revenue_query | `revenue_query` |
+| 今日营业额 | `revenue_query` |
+| 今日营业额查询 | `revenue_query` |
+| 天猫超市今日营业额 | `revenue_query` |
+| 天猫超市营业额 | `revenue_query` |
+| 猫超今日营业额 | `revenue_query` |
+| 猫超今日销售额 | `revenue_query` |
+| 猫超营业额 | `revenue_query` |
+| 营业额查询 | `revenue_query` |
 | tmall_monthly_bill | `tmall_monthly_bill` |
 | 猫超账单整理 | `tmall_monthly_bill` |
 | tmall_product_list | `tmall_product_list` |

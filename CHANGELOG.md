@@ -2,6 +2,12 @@
 
 > 知识库变更摘要，最新在上。workflow 完整清单以 `00-总览/当前项目状态.md` 为准。
 
+## 2026-06-18
+
+- 新增 `revenue_query` 通用营业额查询 workflow，默认查询今天、默认店铺 `qiming`，支持 `--date` 与 `--shop` 切换。
+- `revenue_query` 已纳入 Hermes 可自动调用白名单，小时销售自动化统一调用 workflow，不再直接拼 `ops jst order stats ...`。
+- 修复并记录 `jst order stats --date today` 的日期替换链路，避免继续使用 learn 阶段模板里的硬编码日期。
+
 ## 2026-06-14
 
 - **架构（ADR-003）：workflow 路由信息单源化 + 派发表确定性生成。**
