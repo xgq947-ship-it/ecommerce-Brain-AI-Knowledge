@@ -9,7 +9,7 @@ platform: jst
 hermes_auto: true
 dry_run_cmd: "python3 run.py workflow jst_shop_profit_snapshot --dry-run"
 run_cmd: "python3 run.py workflow jst_shop_profit_snapshot"
-triggers: ["jst_shop_profit_snapshot", "聚水潭店铺利润快照", "店铺利润快照", "猫超日利润", "猫超月利润", "利润快照", "日利润飞书"]
+triggers: ["jst_shop_profit_snapshot", "聚水潭店铺利润快照", "店铺利润快照", "猫超日利润", "猫超月利润", "利润快照", "日利润飞书", "本月利润", "店铺利润", "月利润", "本月营业额", "月营业额", "月度营业额", "本月店铺营业额", "本月营销费用", "本月财务费用", "本月财务", "月度财务"]
 ---
 
 # 聚水潭店铺利润快照
@@ -30,7 +30,9 @@ jst
 
 ## 触发方式（触发词）
 
-`jst_shop_profit_snapshot`、`聚水潭店铺利润快照`、`店铺利润快照`、`猫超日利润`、`猫超月利润`、`利润快照`、`日利润飞书`
+`jst_shop_profit_snapshot`、`聚水潭店铺利润快照`、`店铺利润快照`、`猫超日利润`、`猫超月利润`、`利润快照`、`日利润飞书`、`本月利润`、`店铺利润`、`月利润`、`本月营业额`、`月营业额`、`月度营业额`、`本月店铺营业额`、`本月营销费用`、`本月财务费用`、`本月财务`、`月度财务`
+
+> 月度店铺财务（利润 / 营业额 / 营销费用 / 财务费用 等）都走本 workflow；按天营业额走 `revenue_query`。
 
 ```bash
 python3 run.py workflow jst_shop_profit_snapshot --dry-run
