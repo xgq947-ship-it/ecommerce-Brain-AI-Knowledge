@@ -1,7 +1,7 @@
 ---
 type: workflow
 status: active
-updated: 2026-06-05
+updated: 2026-06-20
 source: auto-generated
 workflow_id: tmcs_xp_workorder_watch
 cn_name: "猫超XP工单监控"

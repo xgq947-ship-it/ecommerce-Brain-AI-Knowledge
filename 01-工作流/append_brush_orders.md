@@ -1,7 +1,7 @@
 ---
 type: workflow
 status: active
-updated: 2026-06-05
+updated: 2026-06-20
 source: auto-generated
 workflow_id: append_brush_orders
 cn_name: "刷单表格登记"
@@ -64,7 +64,7 @@ _详见 `01-工作流/append_brush_orders.md` 人工描述区域_
 | `check_inputs` | 解析参数、`configure_paths` 配置路径 | 只配置 |
 | `load_source_orders` | 检查源表目录是否已有 xlsx | 只读 |
 | `validate_orders` | 校验聚水潭商品资料 / 刷手商品表存在 | 只读 |
-| `append_to_register` | **wrapper** 调 `legacy.run()` 完成识别/去重/追加 | 只预览，不写登记表 |
+| `append_to_register` | 整体编排同包 `appender.run()` 完成识别/去重/追加 | 只预览，不写登记表 |
 | `collect_artifacts` | 汇总追加结果、最新订单号文件 | 只汇总 |
 
 ## 依赖能力

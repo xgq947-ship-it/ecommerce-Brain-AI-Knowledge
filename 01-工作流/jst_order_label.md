@@ -1,7 +1,7 @@
 ---
 type: workflow
 status: active
-updated: 2026-06-05
+updated: 2026-06-20
 source: auto-generated
 workflow_id: jst_order_label
 cn_name: "聚水潭刷单订单打标"

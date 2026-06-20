@@ -1,7 +1,7 @@
 ---
 type: workflow
 status: active
-updated: 2026-06-05
+updated: 2026-06-20
 source: auto-generated
 workflow_id: company_nas_index
 cn_name: "更新公司网盘索引"

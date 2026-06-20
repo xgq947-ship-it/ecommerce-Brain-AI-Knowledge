@@ -1,7 +1,7 @@
 ---
 type: workflow
 status: active
-updated: 2026-06-05
+updated: 2026-06-20
 source: auto-generated
 workflow_id: tmall_product_list
 cn_name: "更新猫超商品列表"
@@ -66,7 +66,7 @@ _详见 `01-工作流/tmall_product_list.md` 人工描述区域_
 | `check_local_source` | 检查本地导入表是否存在 | 只读 |
 | `download_tmcs_products` | 经 Ops-Cli 同步猫超商品（`tmcs product sync`） | 透传 `--dry-run`，仅预览 |
 | `validate_products` | 汇报同步摘要 | 只读 |
-| `update_master_data` | 写主表/最新表 | **跳过：Ops-Cli `--dry-run` 不写主表** |
+| `update_master_data` | 写主表/最新表（含上下架状态回写） | **跳过：Ops-Cli `--dry-run` 不写主表** |
 | `collect_artifacts` | 汇总产物 | 只汇总 |
 
 ## 依赖能力

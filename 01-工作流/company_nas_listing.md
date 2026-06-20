@@ -1,7 +1,7 @@
 ---
 type: workflow
 status: active
-updated: 2026-06-05
+updated: 2026-06-20
 source: auto-generated
 workflow_id: company_nas_listing
 cn_name: "公司网盘下载产品"
@@ -68,7 +68,7 @@ _详见 `01-工作流/company_nas_listing.md` 人工描述区域_
 | `parse_listing_request` | 解析型号规格（`load_models`） | 只解析 |
 | `search_nas_index` | 挂载 NAS + 索引定位源目录 + 选材计数（索引加速 / 实时回退） | 只读预览 |
 | `copy_product_assets` | 复制素材到目标目录（`copy_product`） | **跳过：不复制/移动任何文件** |
-| `build_listing_data` | 匹配聚水潭 + 生成上架数据 Excel | **跳过：不生成/覆盖 Excel** |
+| `build_listing_data` | 匹配聚水潭 + 生成上架数据 Excel（「天猫搜索标题」按类目+品牌从标题库随机取） | **跳过：不生成/覆盖 Excel** |
 | `collect_artifacts` | 校验产出、收尾卸载 NAS | 卸载 + 汇总 |
 
 ## 依赖能力
