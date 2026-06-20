@@ -1,7 +1,7 @@
 ---
 type: workflow
 status: active
-updated: 2026-06-19
+updated: 2026-06-20
 source: ai-updated
 workflow_id: jst_shop_profit_snapshot
 cn_name: "聚水潭店铺利润快照"
@@ -50,16 +50,16 @@ python3 run.py workflow jst_shop_profit_snapshot --output /tmp/jst_profit_snapsh
 
 workflow 会要求 Ops-Cli 使用 `--detail` 拉取完整结构，并在快照里保留 `metrics`、`summary_data_keys`、`raw_data`、`raw_response`，供后续接口或自动化读取全部字段。
 
-数据源是聚水潭「经营利润多维度报表」，因此 outputs 与快照里的 `financial_summary` 已按科目编码精确匹配挑出店铺关键财务科目（销售收入、毛利额、营销费用 `660101`、平台费用 `660102`、管理费用 `6603`、财务费用 `6604`、快递费用 `6605`、经营利润 等，父子科目不串扰）；`--metrics 名称1,名称2` 可按名称包含匹配从全部指标里挑任意科目（含叶子项），结果放在 `selected_metrics`。
+数据源是聚水潭「经营利润多维度报表」，因此 outputs 与快照里的 `financial_summary` 已按科目编码精确匹配挑出店铺关键财务科目（销售收入、毛利额、营销费用 `660101`、平台费用 `660102`、管理费用 `6603`、财务费用 `6604`、快递费用 `6605`、经营利润 等，父子科目不串扰）；`--metrics 名称1,名称2` 可按名称包含匹配从全部指标里挑任意科目（含叶子项），结果放在 `selected_metrics`（KPI 命中项带 `kind=kpi`）。outputs 与快照还默认输出 `kpi_summary`（毛利率/退款率/单量/客单价/单均件数/商品件数/倍率/件均成本，不含「退货后/ByReturn」系列）；传 `--full` 时 outputs 额外带完整 37 条 `metrics`。`raw_data`/`raw_response`（约 433KB）只存快照文件、不进 outputs。
 
 ## 执行流程
 
 | Step | 说明 | dry-run 行为 |
 |---|---|---|
-| `check_inputs` | 解析 `--month / --shop / --output / --metrics / --dry-run`，确定昨日或月度查询 | 只解析 |
+| `check_inputs` | 解析 `--month / --shop / --output / --metrics / --full / --dry-run`，确定昨日或月度查询 | 只解析 |
 | `fetch_profit_detail` | 调用 `clients.ops_cli_client.run_ops_json` 执行 `ops --json jst profit yesterday/month --detail`；失败返回 `failure_result` | 不调用 Ops-Cli，只返回计划命令 |
-| `write_snapshot` | 写出 JSON 快照（含 `financial_summary`）到 `runtime/artifacts/jst_shop_profit_snapshot/` 或指定 `--output` | 不写文件，只返回计划路径 |
-| `collect_outputs` | 返回 period、date/month、store、profit、metric_count、`financial_summary`、（传 `--metrics` 时）`selected_metrics`、output_path | 返回计划结果 |
+| `write_snapshot` | 写出 JSON 快照（含 `financial_summary` / `kpi_summary`）到 `runtime/artifacts/jst_shop_profit_snapshot/` 或指定 `--output` | 不写文件，只返回计划路径 |
+| `collect_outputs` | 返回 period、date/month、store、profit、metric_count、`financial_summary`、`kpi_summary`、（传 `--full` 时）完整 `metrics`、（传 `--metrics` 时）`selected_metrics`、output_path | 返回计划结果 |
 
 ## 依赖能力
 
@@ -82,7 +82,8 @@ workflow 会要求 Ops-Cli 使用 `--detail` 拉取完整结构，并在快照�
 - `--month YYYY-MM`：查询月度利润；不传则查询昨日利润。
 - `--shop <key>`：指定店铺；不传走 Ops-Cli 默认店铺。
 - `--output <path.json>`：指定快照输出路径。
-- `--metrics 名称1,名称2`：按名称包含匹配，从全部指标里挑任意科目（含叶子项，如 `万相台`），结果放在 `selected_metrics`。
+- `--metrics 名称1,名称2`：按名称包含匹配，从**全部利润科目与 KPI**里挑任意项（含叶子项，如 `万相台`、`毛利率`、`客单价`），结果放在 `selected_metrics`。
+- `--full`：outputs 额外带完整 37 条利润科目 `metrics`（默认只给摘要）。
 - `--dry-run`：只返回计划，不访问平台、不写文件。
 
 ## 输出
@@ -95,8 +96,9 @@ JSON 快照与 outputs 包含：
 - `profit`
 - `metric_field`
 - `financial_summary`：店铺关键财务科目摘要（label / value / percent / source_name）
-- `selected_metrics`：传 `--metrics` 时按名称挑出的指标
-- `metrics`
+- `kpi_summary`：运营 KPI（毛利率/退款率/单量/客单价/单均件数/商品件数/倍率/件均成本；label / key / value）
+- `selected_metrics`：传 `--metrics` 时从利润科目+KPI 挑出的项
+- `metrics`：完整 37 条利润科目（outputs 仅在 `--full` 时带；快照文件始终包含）
 - `summary_data_keys`
 - `raw_data`
 - `raw_response`
