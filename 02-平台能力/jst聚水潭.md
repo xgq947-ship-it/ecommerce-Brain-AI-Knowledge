@@ -131,6 +131,16 @@ source: ai-updated
 |---|---|
 | `ops --json jst order query` | 查询订单（按摩椅 workflow 使用） |
 
+### 订单换货 / 补发
+
+| 命令 | 说明 |
+|---|---|
+| `ops --json jst order exchange-resend preview --order-no 订单号 --mode resend --dry-run` | 解析订单、判断补发资格，输出 `final_payload`，不提交 |
+| `ops --json jst order exchange-resend learn --order-no 订单号 --mode resend --dry-run` | 学习换货 / 补发页面路径，不提交 |
+| `ops --json jst order exchange-resend submit --order-no 订单号 --mode resend --execute --confirm-order-no 订单号` | 真实补发提交，必须二次确认订单号 |
+
+当前 confirmed 模板支持 `resend` 补发原订单商品。未传商品编码时，平台层默认从订单明细取原商品编码；换货 `exchange` 仍需独立学习并固化模板。聚水潭返回二次确认提示时不会默认强制重复创建。
+
 ## SessionHub 恢复机制
 
 与 TMCS 相同：scene 失效时自动拉起 9222，等待手动登录后自动恢复。

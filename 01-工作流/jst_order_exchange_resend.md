@@ -36,7 +36,7 @@ jst
 # dry-run（安全预览）
 python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode resend --dry-run
 
-# learn-only（9222 Chrome 学习页面路径，不提交）
+# learn-only（学习页面路径，不提交）
 python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode resend --learn-only --dry-run
 
 # execute（真实提交，必须二次确认订单号）
@@ -45,7 +45,7 @@ python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode re
 
 ## 业务目标
 
-按订单发起聚水潭换货 / 补发流程。workflow 负责参数校验、资格校验、dry-run 保护和结果汇总；JST 页面探索、9222 Chrome、Selector、Cookie、Token、URL、Playwright、CDP 和提交请求全部留在 Ops-Cli 平台层。
+按订单发起聚水潭换货 / 补发流程。workflow 负责参数校验、资格校验、dry-run 保护和结果汇总；平台交互和提交请求全部留在 Ops-Cli 平台层。
 
 ## 执行流程（Steps）
 
@@ -60,14 +60,16 @@ python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode re
 
 ## 真实提交行为
 
-Ops-Cli 只有在 `data/jst/order_exchange_resend_template.json` 存在且 `confirmed=true` 时才会真实提交。模板包含 `method`、`url`、`post_data_template`、`field_map`、`eligible_status`，由平台层用 `final_payload` 渲染内部订单 ID、线上订单号、SKU、数量、原因和备注后请求 JST。模板缺失时 submit 在输出 `final_payload` 后返回 `submitted=false` 与 `pending_confirmation`，不执行不可逆提交。
+Ops-Cli 只有在 `data/jst/order_exchange_resend_template.json` 存在且 `confirmed=true` 时才会真实提交。当前已确认 `resend` 补发原订单商品路径；未传 `--sku-code` 时，Ops-Cli 会从订单明细取原商品编码写入 `final_payload.sku_code`，再按 confirmed 模板提交。模板缺失、订单状态不在 `eligible_status`、模式不受模板支持时，submit 会停止，不执行不可逆提交。
+
+`exchange` 换货仍需单独学习并固化模板，不能复用补发模板。若聚水潭返回“已补发过，是否继续”这类二次确认提示，Ops-Cli 不会默认强制重复创建，会按失败返回给 workflow。
 
 ## 安全边界
 
 - workflow 层只通过 `clients/ops_cli_client.py` 调 `ops --json`，不保存平台细节。
 - `--execute` 必须和 `--confirm-order-no` 同时使用，且确认订单号必须等于订单号。
 - 找不到订单、状态不允许、商品不匹配时停止。
-- 不修改订单金额、收货地址、账号密码、cookie、token、session，不绕过验证码，不无限重试。
+- 不修改订单金额、收货地址、账号密码，不绕过验证码，不无限重试。
 
 ## 依赖能力
 
@@ -90,7 +92,7 @@ Ops-Cli 只有在 `data/jst/order_exchange_resend_template.json` 存在且 `conf
 ## Codex 开发建议
 
 - 新增页面学习或请求字段只改 Ops-Cli 平台层。
-- workflow / tasks 禁止出现 JST URL、Cookie、Token、Selector、Playwright、CDP。
+- workflow / tasks 禁止保存或感知平台请求细节。
 - 新增真实提交能力必须补 Ops-Cli mock 测试，并保留无模板 pending_confirmation 护栏。
 
 <!-- AUTO-GENERATED:END -->
