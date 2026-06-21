@@ -1,9 +1,9 @@
 ---
 type: platform
 status: active
-platform: jst
-updated: 2026-06-18
+updated: 2026-06-21
 source: ai-updated
+platform: jst
 ---
 
 # JST — 聚水潭平台能力
@@ -136,10 +136,12 @@ source: ai-updated
 | 命令 | 说明 |
 |---|---|
 | `ops --json jst order exchange-resend preview --order-no 订单号 --mode resend --dry-run` | 解析订单、判断补发资格，输出 `final_payload`，不提交 |
-| `ops --json jst order exchange-resend learn --order-no 订单号 --mode resend --dry-run` | 学习换货 / 补发页面路径，不提交 |
+| `ops --json jst order exchange-resend preview --order-no 订单号 --mode exchange --dry-run` | 解析订单、判断换货资格，输出 `final_payload`，不提交 |
+| `ops --json jst order exchange-resend learn --order-no 订单号 --mode resend --dry-run` | 学习补发页面路径，不提交 |
+| `ops --json jst order exchange-resend learn --order-no 订单号 --mode exchange --dry-run` | 真实进入换货创建链路并生成草稿行预览，不保存换货单 |
 | `ops --json jst order exchange-resend submit --order-no 订单号 --mode resend --execute --confirm-order-no 订单号` | 真实补发提交，必须二次确认订单号 |
 
-当前 confirmed 模板支持 `resend` 补发原订单商品。未传商品编码时，平台层默认从订单明细取原商品编码；换货 `exchange` 仍需独立学习并固化模板。聚水潭返回二次确认提示时不会默认强制重复创建。
+当前 confirmed 模板支持 `resend` 补发原订单商品。未传商品编码时，平台层默认从订单明细取原商品编码。`exchange` 已能学习真实换货创建链路并生成退货行 / 换货行草稿预览；没有 confirmed exchange 模板时，submit 会停在 `pending_confirmation`，不会创建换货单。聚水潭返回二次确认提示时不会默认强制重复创建。
 
 ## SessionHub 恢复机制
 
