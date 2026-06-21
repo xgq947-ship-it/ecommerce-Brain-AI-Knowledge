@@ -43,9 +43,10 @@ _详见 `01-工作流/tmall_price_monitor.md` 人工描述区域_
 
 | step | 说明 |
 |---|---|
-| `check_inputs` | 解析参数、读取控价表、汇总待检商品及控价 |
-| `fetch_realtime_prices` | 调 `ops tmall price get` 单次抓取全部商品实时价格 |
-| `compare_prices` | 按 `item_id` 对齐返回行，做控价对比、差价、状态判定 |
+| `check_inputs` | 解析商品ID输入（单个/批量/CSV） |
+| `resolve_control_prices` | 读猫超+聚水潭，匹配淘系控价（输出文件路径、各商品匹配状态、控价） |
+| `fetch_realtime_prices` | 只对匹配到控价的商品调 `ops tmall price get` 抓实时价 |
+| `compare_prices` | 控价对比、差价、状态判定 |
 | `write_outputs` | 写出 Excel 与 JSON，记录 Artifact |
 | `collect_outputs` | 汇总最终结果 |
 
