@@ -1,7 +1,7 @@
 ---
 type: workflow
 status: active
-updated: 2026-06-20
+updated: 2026-06-21
 source: auto-generated
 workflow_id: tmcs_zdx_fullsite_plan_create
 cn_name: "创建智多星全站推广计划"

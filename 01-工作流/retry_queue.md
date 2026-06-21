@@ -1,7 +1,7 @@
 ---
 type: workflow
 status: active
-updated: 2026-06-20
+updated: 2026-06-21
 source: auto-generated
 workflow_id: retry_queue
 cn_name: "失败任务重试队列"

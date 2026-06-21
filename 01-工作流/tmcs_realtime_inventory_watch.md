@@ -1,7 +1,7 @@
 ---
 type: workflow
 status: active
-updated: 2026-06-20
+updated: 2026-06-21
 source: auto-generated
 workflow_id: tmcs_realtime_inventory_watch
 cn_name: "猫超库存实时监测"

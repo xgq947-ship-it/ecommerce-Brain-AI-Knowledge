@@ -1,7 +1,7 @@
 ---
 type: workflow
 status: active
-updated: 2026-06-20
+updated: 2026-06-21
 source: auto-generated
 workflow_id: jst_massage_chair_order_remark
 cn_name: "按摩椅订单自动备注"
