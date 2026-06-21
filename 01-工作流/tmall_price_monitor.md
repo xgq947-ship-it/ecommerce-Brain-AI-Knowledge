@@ -5,7 +5,7 @@ platform: local
 updated: 2026-06-21
 source: auto-generated
 workflow_id: tmall_price_monitor
-hermes_auto: false
+hermes_auto: true
 ---
 
 # 天猫商品价格监控 (`tmall_price_monitor`)
@@ -61,10 +61,14 @@ _详见 `01-工作流/tmall_price_monitor.md` 人工描述区域_
 
 ## Hermes 调用建议
 
-⚠️ 需确认
+✅ 可自动调用
+
+无参数即按 workflow 默认行为直接执行，无需追问参数。
 
 ```bash
-# 推荐调用方式
+# 直接执行（按默认参数）
+python3 run.py workflow tmall_price_monitor
+# 安全预览（不写入/不发送）
 python3 run.py workflow tmall_price_monitor --dry-run
 ```
 
