@@ -61,7 +61,7 @@ python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode re
 
 ## 真实提交行为
 
-Ops-Cli 只有在 `data/jst/order_exchange_resend_template.json` 存在且 `confirmed=true` 时才会真实提交。当前已确认 `resend` 补发原订单商品路径；未传 `--sku-code` 时，Ops-Cli 会从订单明细取原商品编码写入 `final_payload.sku_code`，再按 confirmed 模板提交。模板缺失、订单状态不在 `eligible_status`、模式不受模板支持时，submit 会停止，不执行不可逆提交。
+Ops-Cli 只有在 `data/jst/order_exchange_resend_template.json` 存在且 `confirmed=true` 时才会真实提交。当前已确认 `resend` 路径是**整单补发**（按原订单全部明细原样补发，`CreateReissueOrderAllItem` 只用内部订单 ID）。`final_payload.sku_code` 仅作信息展示，不参与提交渲染；resend 模式显式传 `--sku-code` 或 `--qty != 1` 会被 submit 直接拒绝（preview 给出同样 warnings），避免「以为按 SKU 部分补发、实际整单补发」的误操作。模板缺失、订单状态不在 `eligible_status`、模式不受模板支持时，submit 会停止，不执行不可逆提交。
 
 `exchange` 换货已支持真实页面链路学习；未传 `--sku-code` 时默认以原订单商品作为换货商品。learn-only 会生成退货行 / 换货行草稿预览，但不会保存换货单。当前没有 confirmed exchange 模板时，`submit --mode exchange --execute` 只返回 `pending_confirmation`，不会复用补发模板误提交。若聚水潭返回“已补发过，是否继续”这类二次确认提示，Ops-Cli 不会默认强制重复创建，会按失败返回给 workflow。
 
