@@ -40,7 +40,7 @@ source: ai-updated
 | 失败任务重试队列 | `retry_queue` | local | active | `python3 run.py 查看失败任务` | `python3 run.py 查看失败任务 <id> --execute` | ✅ 可自动调用 |
 | 营业额查询 | `revenue_query` | jst | active | `python3 run.py workflow revenue_query --dry-run` | `python3 run.py workflow revenue_query` | ✅ 可自动调用 |
 | 猫超账单整理 | `tmall_monthly_bill` | tmcs | active | `python3 run.py 猫超账单整理 --dry-run` | `python3 run.py 猫超账单整理` | ✅ 可自动调用 |
-|  | `tmall_price_monitor` | local | active |  |  | ✅ 可自动调用 |
+| 天猫商品价格监控 | `tmall_price_monitor` | tmcs | active | `python3 run.py 天猫商品价格监控 --item-id 1006136614102 --dry-run` | `python3 run.py 天猫商品价格监控 --item-id 1006136614102` | ✅ 可自动调用 |
 | 更新猫超商品列表 | `tmall_product_list` | tmcs | active | `python3 run.py 更新猫超商品列表 --dry-run` | `python3 run.py 更新猫超商品列表` | ✅ 可自动调用 |
 | 猫超物流履约监控 | `tmcs_fulfillment_watch` | tmcs | active | `python3 run.py 猫超履约监控 --dry-run` | `python3 run.py 猫超履约监控 --notify` | ✅ 可自动调用 |
 | 猫超资金表生成 | `tmcs_fund_table_generate` | tmcs | active | `python3 run.py 猫超资金表生成 --month 2026-05 --dry-run` | `python3 run.py 猫超资金表生成 --month 2026-05` | ✅ 可自动调用 |
@@ -167,6 +167,11 @@ source: ai-updated
 | 营业额查询 | `revenue_query` |
 | tmall_monthly_bill | `tmall_monthly_bill` |
 | 猫超账单整理 | `tmall_monthly_bill` |
+| tmall_price_monitor | `tmall_price_monitor` |
+| 商品控价监控 | `tmall_price_monitor` |
+| 天猫价格监控 | `tmall_price_monitor` |
+| 天猫商品价格监控 | `tmall_price_monitor` |
+| 天猫控价监控 | `tmall_price_monitor` |
 | tmall_product_list | `tmall_product_list` |
 | 更新猫超商品列表 | `tmall_product_list` |
 | tmcs_fulfillment_watch | `tmcs_fulfillment_watch` |
