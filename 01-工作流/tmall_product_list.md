@@ -1,7 +1,7 @@
 ---
 type: workflow
 status: active
-updated: 2026-06-21
+updated: 2026-06-22
 source: auto-generated
 workflow_id: tmall_product_list
 cn_name: "更新猫超商品列表"

@@ -1,7 +1,7 @@
 ---
 type: workflow
 status: active
-updated: 2026-06-21
+updated: 2026-06-22
 source: auto-generated
 workflow_id: tmall_monthly_bill
 cn_name: "猫超账单整理"

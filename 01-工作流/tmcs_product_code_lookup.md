@@ -2,7 +2,7 @@
 type: workflow
 status: active
 platform: local
-updated: 2026-06-21
+updated: 2026-06-22
 source: auto-generated
 workflow_id: tmcs_product_code_lookup
 hermes_auto: false
