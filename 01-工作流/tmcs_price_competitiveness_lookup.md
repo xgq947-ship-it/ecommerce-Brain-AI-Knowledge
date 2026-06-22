@@ -43,10 +43,10 @@ _详见 `01-工作流/tmcs_price_competitiveness_lookup.md` 人工描述区域_
 
 | Step | 说明 |
 |---|---|
-| `check_inputs` | 校验商品编码 |
-| `query_price_competitiveness` | 调用 Ops-Cli 查询价格竞争力 |
-| `evaluate_exists` | 判断存在 / 不存在 |
-| `collect_outputs` | 汇总结果 |
+| `check_inputs` | 校验商品编码（单个 / 批量） |
+| `load_list` | 加载整张列表（当天缓存优先） |
+| `match_codes` | 逐个精确匹配商品编码 |
+| `collect_outputs` | 汇总存在 / 不存在 |
 
 ## 依赖能力
 
