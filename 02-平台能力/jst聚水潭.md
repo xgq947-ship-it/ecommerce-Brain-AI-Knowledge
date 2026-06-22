@@ -1,7 +1,7 @@
 ---
 type: platform
 status: active
-updated: 2026-06-21
+updated: 2026-06-22
 source: ai-updated
 platform: jst
 ---
@@ -69,6 +69,13 @@ platform: jst
 | 命令 | 说明 |
 |---|---|
 | `ops --json jst order remark --order-id 123456 --remark-text "备注" --execute` | 写卖家备注 |
+
+### 订单异常转正常
+
+| 命令 | 说明 |
+|---|---|
+| `ops --json jst order normalize --order-id 123456` | 预览（无 `--execute`，只按订单号解析唯一 o_id，不写） |
+| `ops --json jst order normalize --order-id 123456 --execute` | 转正常单（聚水潭「转正常单」/ UnQuestions，清除异常标记；只清异常、不改金额/收货等） |
 
 ### 订单物流
 
