@@ -5,6 +5,7 @@ platform: local
 updated: 2026-06-22
 source: auto-generated
 workflow_id: tmcs_price_competitiveness_lookup
+cn_name: "猫超价格竞争力查询"
 hermes_auto: false
 ---
 
