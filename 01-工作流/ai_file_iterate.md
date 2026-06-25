@@ -30,7 +30,11 @@ AI 文件迭代优化
 
 ## 业务目标
 
-两个 AI（Claude / Codex）轮流打磨同一份文件：第 1 轮 Claude 改、第 2 轮 Codex 改、交替……直到收敛（前后相似度≥0.985 或 AI 打印 `OPTIMIZE_CONVERGED`）或到达最大轮数。产出 `<原名>.final.<ext>`，原文件不动。
+两个 AI（Claude / Codex）轮流打磨同一份文件：第 1 轮 Claude 改、第 2 轮 Codex 改、交替……直到收敛或到达最大轮数。产出 `<原名>.final.<ext>`，原文件不动。
+
+## 收敛判定（为什么不会“2 轮就停”）
+
+一轮判收敛提前停，必须**文件确实稳定下来**——本轮前后相似度 ≥ `convergence_ratio`（默认 0.985，即改动 <1.5%）。AI 在输出里打印的 `OPTIMIZE_CONVERGED` / `已收敛` 标记**只在本轮改动已很小（相似度 ≥ `marker_min_ratio`，默认 0.95）时才采信**；只要文件还在实质打磨（相似度 < 0.95），即使 AI 自报“已收敛”也不算数，继续下一轮。这避免了第二个 AI 一边大改一边自报收敛、刚跑一个来回就停。可在 `config/ai_iterate.json` 调 `convergence_ratio` / `marker_min_ratio` / `max_rounds`。
 
 ## 触发方式（触发词）
 
@@ -51,6 +55,10 @@ python3 run.py 文件优化 --check-agents   # 体检两个 AI 能否被调用
 | `check_inputs` | 解析 `--request/--target/--goal/--max-rounds`，定位目标文件与优化标准 |
 | `iterate` | 两个 AI 轮流打磨（dry-run 下只离线校验、不调 AI、不写文件）；产出成品并记 Artifact |
 | `collect_outputs` | 汇总成品路径、轮数、停止原因 |
+
+## NotchFlow 进度显示
+
+迭代很慢（每轮上限 40 分钟），除了 run.py 在首尾推的 `running / success`，本 workflow 还会**逐轮**上报 NotchFlow：每轮开始推「第 X/N 轮 · agent 打磨中…」，每轮结束推「第 X/N 轮 · agent 已修改/已收敛/本轮失败」，进度条按 `轮次/上限` 推进。NotchFlow App 没开时上报自身静默 no-op；dry-run / check-agents 不进迭代，无逐轮上报。
 
 ## dry-run 行为
 
@@ -83,6 +91,7 @@ python3 run.py 文件优化 --request "<用户原话，含文件路径>"
 ## Codex 开发建议
 
 - 迭代核心在 `workflows/ai_file_iterate/engine.py`；新增能力优先扩展 engine 或 steps。
+- 收敛判定在 `run_round`（相似度 vs `convergence_ratio`/`marker_min_ratio`）；逐轮进度走 `on_progress` 回调 → `core.notchflow_reporter`。
 - 禁止在此 workflow 写平台 URL / Cookie / Token。
 - 危险动作（真实调用付费 AI、写文件）必须在 dry-run 下用 `if not ctx.dry_run:` 守卫。
 
