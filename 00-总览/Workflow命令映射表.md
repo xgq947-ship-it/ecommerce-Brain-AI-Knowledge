@@ -16,10 +16,11 @@ source: ai-updated
 
 由 `scripts/gen_workflow_dispatch.py` 从各 workflow 文件 frontmatter 确定性生成，请勿手改本区。
 
-## 全量派发表（共 33 个）
+## 全量派发表（共 34 个）
 
 | 中文名 | workflow_id | 平台 | 状态 | dry-run 命令 | 真实执行 | Hermes |
 |---|---|---|---|---|---|---|
+| AI 文件迭代优化 | `ai_file_iterate` | local | active | `python3 run.py workflow ai_file_iterate --dry-run` | `python3 run.py 文件优化 --request \"优化这个文件 <路径>\` | ✅ 可自动调用 |
 | AI知识库同步更新 | `ai_knowledge_base_update` | all | active | `python3 run.py workflow ai_knowledge_base_update --source-root ... --kb-root ...` | 提供 updates.json 后再次运行 | ✅ 可自动调用 |
 | 刷单表格登记 | `append_brush_orders` | local/jst | active | `python3 run.py 刷单表格登记 --dry-run` | `python3 run.py 刷单表格登记` | ✅ 可自动调用 |
 | 买家秀自动化 | `buyer_show` | local | active | `python3 run.py buyer_show --buyer-show-path XXX --model XXX --dry-run` | 去掉 --dry-run | ✅ 可自动调用 |
@@ -58,6 +59,14 @@ source: ai-updated
 
 | 触发词 | workflow_id |
 |---|---|
+| AI互改 | `ai_file_iterate` |
+| AI迭代优化 | `ai_file_iterate` |
+| ai_file_iterate | `ai_file_iterate` |
+| 优化文件 | `ai_file_iterate` |
+| 双AI优化 | `ai_file_iterate` |
+| 打磨文件 | `ai_file_iterate` |
+| 文件优化 | `ai_file_iterate` |
+| 润色文件 | `ai_file_iterate` |
 | AI知识库 | `ai_knowledge_base_update` |
 | AI知识库同步更新 | `ai_knowledge_base_update` |
 | ai_knowledge_base_update | `ai_knowledge_base_update` |
