@@ -1,14 +1,14 @@
 ---
 type: workflow
 status: active
-updated: 2026-06-26
+updated: 2026-06-27
 source: ai-updated
 workflow_id: jst_order_exchange_resend
 cn_name: "聚水潭订单换货补发"
 platform: jst
-hermes_auto: false
-dry_run_cmd: "python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode resend --dry-run"
-run_cmd: "python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode resend --execute --confirm-order-no 订单号"
+hermes_auto: true
+dry_run_cmd: "python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode exchange --sku-code 商品编码 --dry-run"
+run_cmd: "python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode exchange --sku-code 商品编码 --execute --confirm-order-no 订单号"
 triggers: ["jst_order_exchange_resend", "聚水潭订单换货补发", "聚水潭补发", "聚水潭换货", "订单补发", "订单换货"]
 ---
 
@@ -34,7 +34,7 @@ jst
 
 ```bash
 # dry-run（安全预览）
-python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode resend --dry-run
+python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode exchange --sku-code 商品编码 --dry-run
 
 # learn-only（学习页面路径，不提交）
 python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode resend --learn-only --dry-run
@@ -42,6 +42,7 @@ python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode ex
 
 # execute（真实提交，必须二次确认订单号）
 python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode resend --execute --confirm-order-no 订单号
+python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode exchange --sku-code 商品编码 --execute --confirm-order-no 订单号
 ```
 
 ## 业务目标
@@ -61,9 +62,9 @@ python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode re
 
 ## 真实提交行为
 
-Ops-Cli 只有在 `data/jst/order_exchange_resend_template.json` 存在且 `confirmed=true` 时才会真实提交。当前已确认 `resend` 路径是**整单补发**（按原订单全部明细原样补发，`CreateReissueOrderAllItem` 只用内部订单 ID）。`final_payload.sku_code` 仅作信息展示，不参与提交渲染；resend 模式显式传 `--sku-code` 或 `--qty != 1` 会被 submit 直接拒绝（preview 给出同样 warnings），避免「以为按 SKU 部分补发、实际整单补发」的误操作。模板缺失、订单状态不在 `eligible_status`、模式不受模板支持时，submit 会停止，不执行不可逆提交。
+`resend` 补发只有在 `data/jst/order_exchange_resend_template.json` 存在且 `confirmed=true` 时才会真实提交。当前已确认 `resend` 路径是**整单补发**（按原订单全部明细原样补发，`CreateReissueOrderAllItem` 只用内部订单 ID）。`final_payload.sku_code` 仅作信息展示，不参与提交渲染；resend 模式显式传 `--sku-code` 或 `--qty != 1` 会被 submit 直接拒绝（preview 给出同样 warnings），避免「以为按 SKU 部分补发、实际整单补发」的误操作。模板缺失、订单状态不在 `eligible_status`、模式不受模板支持时，submit 会停止，不执行不可逆提交。
 
-`exchange` 换货已支持真实页面链路学习；`--sku-code` 表示换入目标商品，退回商品默认取原订单商品；未传 `--sku-code` 时默认以原订单商品作为换货商品。真实路径是订单列表商品行的 `换货` 按钮：打开「请选择换货商品」后，先清空默认带入的「款式编码」，再按「商品编码」搜索换入目标并选中。商品选择器底部「确定」会触发聚水潭 `ChangeBatchItem`，属于真实改订单动作；learn-only 只会搜索并选中目标商品，不点击「确定」。换货默认允许订单状态：`已发货`、`未发货`、`已付款待审核`、`异常`；旧 confirmed template 即使只写了 `已发货`，Ops-Cli 也会合并这组默认换货状态后再判断资格。当前没有 confirmed exchange browser flow 时，`submit --mode exchange --execute` 只返回 `pending_confirmation`，不会复用补发模板误提交，也不会自动点击「确定」。若聚水潭返回“已补发过，是否继续”这类二次确认提示，Ops-Cli 不会默认强制重复创建，会按失败返回给 workflow。
+`exchange` 换货已支持真实页面链路执行；`--sku-code` 表示换入目标商品，退回商品默认取原订单商品；未传 `--sku-code` 时默认以原订单商品作为换货商品。真实路径是订单列表商品行的 `换货` 按钮：打开「请选择换货商品」后，先清空默认带入的「款式编码」，再按「商品编码」搜索换入目标并选中。商品选择器底部「确定」会触发聚水潭 `ChangeBatchItem`，属于真实改订单动作；learn-only 只会搜索并选中目标商品，不点击「确定」。`submit --mode exchange --execute` 会在 `--confirm-order-no` 与 `--order-no` 一致后直接走浏览器流，允许 Hermes 自动点击「确定」，并等待订单行商品编码变为目标编码。换货默认允许订单状态：`已发货`、`未发货`、`已付款待审核`、`异常`；旧 confirmed template 即使只写了 `已发货`，Ops-Cli 也会合并这组默认换货状态后再判断资格。若聚水潭返回“已补发过，是否继续”这类二次确认提示，Ops-Cli 不会默认强制重复创建，会按失败返回给 workflow。
 
 ## 安全边界
 
@@ -88,12 +89,12 @@ Ops-Cli 只有在 `data/jst/order_exchange_resend_template.json` 存在且 `conf
 
 ## Hermes 调用建议
 
-⚠️ 需确认。该 workflow 可 dry-run 预览；真实 execute 涉及不可逆售后提交，必须人工确认测试订单和 confirmed template。
+✅ 可自动调用。Hermes 在用户明确给出订单号和换入商品编码时可直接执行换货；执行命令必须同时带 `--execute` 和同订单号的 `--confirm-order-no`，允许自动点击商品选择器「确定」。
 
 ## Codex 开发建议
 
 - 新增页面学习或请求字段只改 Ops-Cli 平台层。
 - workflow / tasks 禁止保存或感知平台请求细节。
-- 新增真实提交能力必须补 Ops-Cli mock 测试，并保留无模板 pending_confirmation 护栏。
+- 新增真实提交能力必须补 Ops-Cli mock 测试；换货走 `ChangeBatchItem` 浏览器流，补发仍保留无模板 pending_confirmation 护栏。
 
 <!-- AUTO-GENERATED:END -->
