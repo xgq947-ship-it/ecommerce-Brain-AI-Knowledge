@@ -2,7 +2,7 @@
 type: workflow
 status: active
 platform: local
-updated: 2026-06-22
+updated: 2026-06-27
 source: auto-generated
 workflow_id: tmcs_product_code_lookup
 cn_name: "猫超商品编码查询"

@@ -1,7 +1,7 @@
 ---
 type: workflow
 status: active
-updated: 2026-06-22
+updated: 2026-06-27
 source: auto-generated
 workflow_id: jst_sms_verification_submit
 cn_name: "聚水潭短信验证码提交"

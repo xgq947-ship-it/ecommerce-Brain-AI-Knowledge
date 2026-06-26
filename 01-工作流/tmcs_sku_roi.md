@@ -1,7 +1,7 @@
 ---
 type: workflow
 status: active
-updated: 2026-06-22
+updated: 2026-06-27
 source: auto-generated
 workflow_id: tmcs_sku_roi
 cn_name: "猫超单品ROI测算"
