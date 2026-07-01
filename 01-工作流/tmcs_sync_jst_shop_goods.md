@@ -1,15 +1,15 @@
 ---
 type: workflow
 status: active
-updated: 2026-06-03
+updated: 2026-07-01
 source: ai-updated
 workflow_id: tmcs_sync_jst_shop_goods
 cn_name: "猫超商品信息同步聚水潭"
 platform: "multi"
 hermes_auto: false
-dry_run_cmd: "python3 run.py 猫超商品信息同步聚水潭 --item-ids XXX --dry-run"
-run_cmd: "python3 run.py 猫超商品信息同步聚水潭 --item-ids XXX --import-jst"
-triggers: ["tmcs_sync_jst_shop_goods", "猫超商品信息同步聚水潭"]
+dry_run_cmd: "python3 run.py 猫超商品同步聚水潭 --item-ids XXX --dry-run"
+run_cmd: "python3 run.py 猫超商品同步聚水潭 --item-ids XXX --import-jst --import-mode cover"
+triggers: ["tmcs_sync_jst_shop_goods", "聚水潭商品信息同步猫超", "猫超商品信息同步聚水潭", "平台商品ID同步聚水潭", "猫超商品同步聚水潭", "猫超推广商品同步聚水潭", "猫超推广商品信息同步聚水潭", "猫超开推广商品同步聚水潭", "推广商品同步聚水潭"]
 ---
 
 # tmcs_sync_jst_shop_goods — 猫超商品信息同步聚水潭
@@ -30,7 +30,9 @@ multi
 
 ## 触发方式（触发词）
 
-`tmcs_sync_jst_shop_goods`、`聚水潭商品信息同步猫超`、`猫超商品信息同步聚水潭`、`平台商品ID同步聚水潭`、`猫超商品同步聚水潭`
+日常同步：`tmcs_sync_jst_shop_goods`、`聚水潭商品信息同步猫超`、`猫超商品信息同步聚水潭`、`平台商品ID同步聚水潭`、`猫超商品同步聚水潭`
+
+推广同步：`猫超推广商品同步聚水潭`、`猫超推广商品信息同步聚水潭`、`猫超开推广商品同步聚水潭`、`推广商品同步聚水潭`
 
 ```bash
 # dry-run（安全预览）
@@ -38,20 +40,22 @@ python3 run.py workflow tmcs_sync_jst_shop_goods --dry-run
 python3 run.py workflow tmcs_sync_jst_shop_goods --item-ids 1052305450766 --dry-run
 ```
 
-旧命令（不变，走 `tasks/tmcs_sync_jst_shop_goods/main.py` → skill）：
+中文入口：
 
 ```bash
-python3 run.py 聚水潭商品信息同步猫超 --item-ids 1052305450766
-python3 run.py 聚水潭商品信息同步猫超 --item-ids 1052305450766 --import-jst --import-mode cover
+python3 run.py 猫超商品同步聚水潭 --item-ids 1052305450766
+python3 run.py 猫超商品同步聚水潭 --item-ids 1052305450766 --import-jst --import-mode cover
+python3 run.py 猫超推广商品同步聚水潭 --item-ids 1052305450766
+python3 run.py 猫超推广商品同步聚水潭 --item-ids 1052305450766 --import-jst --import-mode cover
 ```
 
-> 旧 skill **不支持 `--dry-run`**（传了会被 argparse 拒绝，迁移前的行为，未改动）。
+> `猫超推广商品同步聚水潭` 是薄 wrapper，自动转发到 `tmcs_sync_jst_shop_goods --sync-mode promotion`。
 
-支持参数：`--item-ids`、`--input-file`、`--warehouse-code`、`--shop-name`、`--import-mode {ignore,cover}`、`--import-jst`、`--dry-run`。
+支持参数：`--item-ids`、`--input-file`、`--warehouse-code`、`--shop-name`、`--sync-mode {normal,promotion}`、`--import-mode {ignore,cover}`、`--import-jst`、`--dry-run`。
 
 ## 业务目标
 
-按商品ID查询猫超库存，生成聚水潭店铺商品导入 Excel，并可显式导入聚水潭；同时在桌面同步生成「猫超商品对应关系导入表」。
+按商品ID查询猫超库存，生成聚水潭店铺商品导入 Excel，并可显式导入聚水潭；同时在桌面同步生成「猫超商品对应关系导入表」。日常同步默认把 `线上款式编码 / 平台店铺款式编码` 固定写 `2211424511313`；推广同步使用猫超返回的 `platform_item_id` 保留原推广商品款式编码。
 
 ## 执行流程（Steps）
 
@@ -67,6 +71,10 @@ python3 run.py 聚水潭商品信息同步猫超 --item-ids 1052305450766 --impo
 ## 产物
 
 - 聚水潭导入 Excel：`role=import`（成功表）、`role=failed`（失败表，若有），`platform=jst`，落 skill `output/`。
+- 聚水潭导入表字段规则：
+  - 日常同步（默认 `--sync-mode normal`）：`线上款式编码 = 平台店铺款式编码 = 2211424511313`。
+  - 推广同步（`--sync-mode promotion` 或中文触发词 `猫超推广商品同步聚水潭`）：`线上款式编码 = 平台店铺款式编码 = platform_item_id`。
+  - 其他字段保持原规则：`线上商品编码 = merchant_goods_code`、`平台店铺商品编码 = supplier_goods_id`、`原始商品编码 = merchant_goods_code`、`商品标识 = Retail`，`线上国标码 / 线上商品名称 / 线上颜色规格` 留空。
 - **猫超商品对应关系导入表**：`role=correspondence`，落**桌面**（`desktop_dir`），固定文件名 `猫超商品对应关系导入表.xlsx`（每次覆盖）。列对齐用户模板：`平台店铺款式编码 / 平台店铺商品编码 / 线上商品名称 / 线上颜色规格 / 线上款式编码 / 线上商品编码 / 对应商品编码`。
   - `对应商品编码` = `线上商品编码` 经**条码规则**得出：归一化（去 `.0`、转大写）后到《聚水潭商品资料（最新）.xlsx》的「商品编码」池做精确 / 唯一模糊（互为子串）匹配；命中取聚水潭编码，多义/未命中保留归一化原值（与「更新猫超商品列表」的【条码】一致）。
   - `线上商品名称 / 线上颜色规格` 当前猫超库存接口未返回，留空。
@@ -91,14 +99,17 @@ python3 run.py 聚水潭商品信息同步猫超 --item-ids 1052305450766 --impo
 
 - `运营自动化工具/workflows/tmcs_sync_jst_shop_goods/`
 - `运营自动化工具/tasks/tmcs_sync_jst_shop_goods/task.yaml`
+- `运营自动化工具/tasks/tmcs_promotion_sync_jst_shop_goods/task.yaml`
+- `运营自动化工具/tasks/tmcs_promotion_sync_jst_shop_goods/main.py`
 
 ## Hermes 调用建议
 
-先 dry-run 确认商品ID与仓库；真正写聚水潭前确认 `--import-jst` 与 `--import-mode`。
+日常同步优先使用 `猫超商品同步聚水潭`；推广商品同步使用 `猫超推广商品同步聚水潭`，不要再额外手写 `--sync-mode promotion`。真正写聚水潭前确认 `--import-jst` 与 `--import-mode`。
 
 ## Codex 开发建议
 
 - 新增功能在 `workflows/tmcs_sync_jst_shop_goods/steps.py` 加 step。
+- 新增中文触发词在 `tasks/<name>/task.yaml` 声明；推广入口只做 wrapper，业务逻辑仍在同一个 workflow 内。
 - 禁止在 workflow 层直接请求平台 URL / Cookie / Token；平台动作走 `clients/ops_cli_client.py`。
 - 复用 skill 的 `input_loader / excel_builder / cli_client / config`，不重写业务算法。
 - 必须支持 `--dry-run`，危险操作用 `if not ctx.dry_run:` 守卫。

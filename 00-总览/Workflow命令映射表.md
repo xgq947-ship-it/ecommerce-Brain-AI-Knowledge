@@ -51,7 +51,7 @@ source: ai-updated
 | 猫超商品编码查询 | `tmcs_product_code_lookup` | local | active |  |  | ⚠️ 需确认 |
 | 猫超库存实时监测 | `tmcs_realtime_inventory_watch` | tmcs | active | `python3 run.py 猫超库存实时监测 --dry-run` | `python3 run.py 猫超库存实时监测 --output <桌面路径>` | ✅ 可自动调用 |
 | 猫超单品ROI测算 | `tmcs_sku_roi` | local | active | `python3 run.py 猫超单品ROI测算 --sku-code XXX --dry-run` | `python3 run.py 猫超单品ROI测算 --sku-code XXX` | ✅ 可自动调用 |
-| 猫超商品信息同步聚水潭 | `tmcs_sync_jst_shop_goods` | multi | active | `python3 run.py 猫超商品信息同步聚水潭 --item-ids XXX --dry-run` | `python3 run.py 猫超商品信息同步聚水潭 --item-ids XXX --import-jst` | ⚠️ 需确认 |
+| 猫超商品信息同步聚水潭 | `tmcs_sync_jst_shop_goods` | multi | active | `python3 run.py 猫超商品同步聚水潭 --item-ids XXX --dry-run` | `python3 run.py 猫超商品同步聚水潭 --item-ids XXX --import-jst --import-mode cover` | ⚠️ 需确认 |
 | 猫超XP工单监控 | `tmcs_xp_workorder_watch` | tmcs | active | `python3 run.py 猫超工单监控 --dry-run` | `python3 run.py 猫超工单监控` | ✅ 可自动调用 |
 | 创建智多星全站推广计划 | `tmcs_zdx_fullsite_plan_create` | tmcs | active | `python3 run.py 创建智多星全站推广计划 --item-id XXX --daily-budget 100 --dry-run` | 需 --execute --confirm-plan-name XXX | ✅ 可自动调用 |
 
@@ -215,7 +215,14 @@ source: ai-updated
 | tmcs_sku_roi | `tmcs_sku_roi` |
 | 猫超单品ROI测算 | `tmcs_sku_roi` |
 | tmcs_sync_jst_shop_goods | `tmcs_sync_jst_shop_goods` |
+| 平台商品ID同步聚水潭 | `tmcs_sync_jst_shop_goods` |
+| 推广商品同步聚水潭 | `tmcs_sync_jst_shop_goods` |
 | 猫超商品信息同步聚水潭 | `tmcs_sync_jst_shop_goods` |
+| 猫超商品同步聚水潭 | `tmcs_sync_jst_shop_goods` |
+| 猫超开推广商品同步聚水潭 | `tmcs_sync_jst_shop_goods` |
+| 猫超推广商品信息同步聚水潭 | `tmcs_sync_jst_shop_goods` |
+| 猫超推广商品同步聚水潭 | `tmcs_sync_jst_shop_goods` |
+| 聚水潭商品信息同步猫超 | `tmcs_sync_jst_shop_goods` |
 | XP工单监控 | `tmcs_xp_workorder_watch` |
 | tmcs_xp_workorder_watch | `tmcs_xp_workorder_watch` |
 | 猫超XP工单数量 | `tmcs_xp_workorder_watch` |
