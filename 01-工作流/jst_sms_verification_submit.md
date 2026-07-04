@@ -6,7 +6,7 @@ source: auto-generated
 workflow_id: jst_sms_verification_submit
 cn_name: "聚水潭短信验证码提交"
 platform: "jst"
-hermes_auto: false
+hermes_auto: true
 dry_run_cmd: "python3 run.py 聚水潭短信验证码提交 --code 1234 --dry-run"
 run_cmd: "python3 run.py 聚水潭短信验证码提交 --code 1234 --execute"
 triggers: ["jst_sms_verification_submit", "聚水潭短信验证码提交", "聚水潭验证码提交", "JST验证码提交", "JST短信验证", "聚水潭短信验证"]

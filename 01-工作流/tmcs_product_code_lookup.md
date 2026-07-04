@@ -6,7 +6,7 @@ updated: 2026-07-04
 source: auto-generated
 workflow_id: tmcs_product_code_lookup
 cn_name: "猫超商品编码查询"
-hermes_auto: false
+hermes_auto: true
 ---
 
 # 猫超商品编码查询 (`tmcs_product_code_lookup`)

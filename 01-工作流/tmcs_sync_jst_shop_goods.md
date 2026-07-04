@@ -6,7 +6,7 @@ source: ai-updated
 workflow_id: tmcs_sync_jst_shop_goods
 cn_name: "猫超商品信息同步聚水潭"
 platform: "multi"
-hermes_auto: false
+hermes_auto: true
 dry_run_cmd: "python3 run.py 猫超商品同步聚水潭 --item-ids XXX --dry-run"
 run_cmd: "python3 run.py 猫超商品同步聚水潭 --item-ids XXX --import-jst --import-mode cover"
 triggers: ["tmcs_sync_jst_shop_goods", "聚水潭商品信息同步猫超", "猫超商品信息同步聚水潭", "平台商品ID同步聚水潭", "猫超商品同步聚水潭", "猫超推广商品同步聚水潭", "猫超推广商品信息同步聚水潭", "猫超开推广商品同步聚水潭", "推广商品同步聚水潭"]

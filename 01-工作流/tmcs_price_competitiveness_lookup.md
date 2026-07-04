@@ -6,7 +6,7 @@ updated: 2026-07-04
 source: auto-generated
 workflow_id: tmcs_price_competitiveness_lookup
 cn_name: "猫超价格竞争力查询"
-hermes_auto: false
+hermes_auto: true
 ---
 
 # 猫超价格竞争力查询 (`tmcs_price_competitiveness_lookup`)

@@ -35,8 +35,8 @@ source: ai-updated
 | 聚水潭揽收监控 | `jst_pickup_watch` | jst | active | `python3 run.py 聚水潭揽收监控 --dry-run` | `python3 run.py 聚水潭揽收监控 --notify` | ✅ 可自动调用 |
 | 更新聚水潭商品资料 | `jst_product_sync` | jst | active | `python3 run.py 更新聚水潭资料 --dry-run` | `python3 run.py 更新聚水潭资料` | ✅ 可自动调用 |
 | 聚水潭店铺利润快照 | `jst_shop_profit_snapshot` | jst | active | `python3 run.py workflow jst_shop_profit_snapshot --dry-run` | `python3 run.py workflow jst_shop_profit_snapshot` | ✅ 可自动调用 |
-| 聚水潭短信验证码提交 | `jst_sms_verification_submit` | jst | active | `python3 run.py 聚水潭短信验证码提交 --code 1234 --dry-run` | `python3 run.py 聚水潭短信验证码提交 --code 1234 --execute` | ⚠️ 需确认 |
-| 猫超店铺商品销售分析 | `jst_tmcs_shop_product_sales_analysis` | jst | active | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --days 7 --dry-run` | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --days 30 --execute` | ⚠️ 需确认 |
+| 聚水潭短信验证码提交 | `jst_sms_verification_submit` | jst | active | `python3 run.py 聚水潭短信验证码提交 --code 1234 --dry-run` | `python3 run.py 聚水潭短信验证码提交 --code 1234 --execute` | ✅ 可自动调用 |
+| 猫超店铺商品销售分析 | `jst_tmcs_shop_product_sales_analysis` | jst | active | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --days 7 --dry-run` | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --days 30 --execute` | ✅ 可自动调用 |
 | 买家秀文件整理 | `organize_buyer_show` | local | active | `python3 run.py workflow organize_buyer_show --path XXX --dry-run` | `python3 run.py 买家秀文件整理 --path XXX --execute` | ⚠️ 需确认 |
 | 失败任务重试队列 | `retry_queue` | local | active | `python3 run.py 查看失败任务` | `python3 run.py 查看失败任务 <id> --execute` | ✅ 可自动调用 |
 | 营业额查询 | `revenue_query` | jst | active | `python3 run.py workflow revenue_query --dry-run` | `python3 run.py workflow revenue_query` | ✅ 可自动调用 |
@@ -47,12 +47,12 @@ source: ai-updated
 | 猫超资金表生成 | `tmcs_fund_table_generate` | tmcs | active | `python3 run.py 猫超资金表生成 --month 2026-05 --dry-run` | `python3 run.py 猫超资金表生成 --month 2026-05` | ✅ 可自动调用 |
 | 猫超商品库存修改 | `tmcs_inventory_adjust` | tmcs | active | `python3 run.py 猫超库存修改 --action increase --sku-adjust 6247519890565:50 --dry-run` | `python3 run.py 猫超库存修改 --action increase --sku-adjust 6247519890565:50 --execute` | ✅ 可自动调用 |
 | 猫超营销端风险预警 | `tmcs_marketing_risk_warning` | tmcs | active | `python3 run.py 猫超营销风险预警 --dry-run` | `python3 run.py 猫超营销风险预警` | ✅ 可自动调用 |
-| 猫超价格竞争力查询 | `tmcs_price_competitiveness_lookup` | local | active |  |  | ⚠️ 需确认 |
+| 猫超价格竞争力查询 | `tmcs_price_competitiveness_lookup` | local | active |  |  | ✅ 可自动调用 |
 | 猫超优先推广自动建计划 | `tmcs_priority_promotion_plan_create` | tmcs | active | `python3 run.py 猫超优先推广自动建计划 --month 2026-05 --daily-budget 100 --dry-run` | `python3 run.py 猫超优先推广自动建计划 --month 2026-05 --daily-budget 100 --execute` | ⚠️ 需确认 |
-| 猫超商品编码查询 | `tmcs_product_code_lookup` | local | active |  |  | ⚠️ 需确认 |
+| 猫超商品编码查询 | `tmcs_product_code_lookup` | local | active |  |  | ✅ 可自动调用 |
 | 猫超库存实时监测 | `tmcs_realtime_inventory_watch` | tmcs | active | `python3 run.py 猫超库存实时监测 --dry-run` | `python3 run.py 猫超库存实时监测 --output <桌面路径>` | ✅ 可自动调用 |
 | 猫超单品ROI测算 | `tmcs_sku_roi` | local | active | `python3 run.py 猫超单品ROI测算 --sku-code XXX --dry-run` | `python3 run.py 猫超单品ROI测算 --sku-code XXX` | ✅ 可自动调用 |
-| 猫超商品信息同步聚水潭 | `tmcs_sync_jst_shop_goods` | multi | active | `python3 run.py 猫超商品同步聚水潭 --item-ids XXX --dry-run` | `python3 run.py 猫超商品同步聚水潭 --item-ids XXX --import-jst --import-mode cover` | ⚠️ 需确认 |
+| 猫超商品信息同步聚水潭 | `tmcs_sync_jst_shop_goods` | multi | active | `python3 run.py 猫超商品同步聚水潭 --item-ids XXX --dry-run` | `python3 run.py 猫超商品同步聚水潭 --item-ids XXX --import-jst --import-mode cover` | ✅ 可自动调用 |
 | 猫超XP工单监控 | `tmcs_xp_workorder_watch` | tmcs | active | `python3 run.py 猫超工单监控 --dry-run` | `python3 run.py 猫超工单监控` | ✅ 可自动调用 |
 | 创建智多星全站推广计划 | `tmcs_zdx_fullsite_plan_create` | tmcs | active | `python3 run.py 创建智多星全站推广计划 --item-id XXX --daily-budget 100 --dry-run` | 需 --execute --confirm-plan-name XXX | ✅ 可自动调用 |
 
