@@ -74,8 +74,8 @@ workflow 会要求 Ops-Cli 使用 `--detail` 拉取完整结构，并在快照�
 - `运营自动化工具/tasks/jst_shop_profit_snapshot.yaml`
 - `运营自动化工具/tests/test_jst_shop_profit_snapshot_workflow.py`
 - `Ops-Cli/src/ops_cli/platforms/jst/profit.py`
-- `Ops-Cli/scripts/send_daily_profit_feishu.py`
-- `Ops-Cli/scripts/send_monthly_profit_feishu.py`
+- `运营自动化工具/scripts/send_daily_profit_feishu.py`
+- `运营自动化工具/scripts/send_monthly_profit_feishu.py`
 
 ## 输入
 

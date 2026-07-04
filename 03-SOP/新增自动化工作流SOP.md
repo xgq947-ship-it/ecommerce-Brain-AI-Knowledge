@@ -89,18 +89,13 @@ def build_workflow() -> Workflow:
 
 ```yaml
 name: "旧中文任务名"
+workflow: "<workflow_id>"        # run.py 进程内直连该 workflow，无 wrapper 脚本
+# workflow_args: ["--flag", "value"]   # 可选：固定注入的前置参数
 aliases:
   - "触发词1"
   - "触发词2"
 fuzzy_keywords:
   - "模糊匹配词"
-entrypoint: "tasks/<name>.py:run"
-```
-
-或让旧任务作为 workflow wrapper：
-
-```yaml
-entrypoint: "run.py workflow <workflow_id>"
 ```
 
 ## 步骤六：测试（必须全部通过）

@@ -64,7 +64,7 @@ python3 run.py workflow jst_order_logistics --order-id 12345 --output 结果.jso
 
 - `运营自动化工具/workflows/jst_order_logistics/`
 - `运营自动化工具/tasks/jst_order_logistics.yaml`
-- `运营自动化工具/tasks/jst_order_logistics.py`
+- `运营自动化工具/tasks/jst_order_logistics.yaml`
 
 ## 输入
 

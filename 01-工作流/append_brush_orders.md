@@ -1,7 +1,7 @@
 ---
 type: workflow
 status: active
-updated: 2026-06-27
+updated: 2026-07-04
 source: auto-generated
 workflow_id: append_brush_orders
 cn_name: "刷单表格登记"

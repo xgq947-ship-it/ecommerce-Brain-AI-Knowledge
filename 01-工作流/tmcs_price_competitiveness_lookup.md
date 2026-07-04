@@ -2,7 +2,7 @@
 type: workflow
 status: active
 platform: local
-updated: 2026-06-27
+updated: 2026-07-04
 source: auto-generated
 workflow_id: tmcs_price_competitiveness_lookup
 cn_name: "猫超价格竞争力查询"

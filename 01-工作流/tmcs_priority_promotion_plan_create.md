@@ -69,7 +69,7 @@ python3 run.py workflow tmcs_priority_promotion_plan_create --month 2026-05 --da
 
 - `运营自动化工具/workflows/tmcs_priority_promotion_plan_create/`
 - `运营自动化工具/tasks/tmcs_priority_promotion_plan_create.yaml`
-- `运营自动化工具/tasks/tmcs_priority_promotion_plan_create.py`
+- `运营自动化工具/tasks/tmcs_priority_promotion_plan_create.yaml`
 
 ## 输入
 

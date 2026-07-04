@@ -66,7 +66,7 @@ python3 run.py workflow ai_knowledge_base_update \
 ## 相关文件
 
 - `运营自动化工具/workflows/ai_knowledge_base_update/`
-- `运营自动化工具/tasks/ai_knowledge_base_update.py`
+- `运营自动化工具/tasks/ai_knowledge_base_update.yaml`
 - `运营自动化工具/tasks/ai_knowledge_base_update.yaml`
 - `运营自动化工具/runtime/ai_knowledge_base_update/`
 

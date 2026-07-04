@@ -64,7 +64,7 @@ python3 run.py 今日营业额查询
 ## 相关文件
 
 - `运营自动化工具/workflows/revenue_query/`
-- `运营自动化工具/tasks/revenue_query.py`
+- `运营自动化工具/tasks/revenue_query.yaml`
 - `运营自动化工具/tasks/revenue_query.yaml`
 - `运营自动化工具/tests/test_revenue_query_workflow.py`
 - `Ops-Cli/src/ops_cli/platforms/jst/stats.py`

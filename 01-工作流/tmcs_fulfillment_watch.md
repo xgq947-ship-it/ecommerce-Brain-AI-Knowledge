@@ -1,7 +1,7 @@
 ---
 type: workflow
 status: active
-updated: 2026-06-27
+updated: 2026-07-04
 source: auto-generated
 workflow_id: tmcs_fulfillment_watch
 cn_name: "猫超物流履约监控"

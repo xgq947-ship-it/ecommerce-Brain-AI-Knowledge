@@ -37,7 +37,7 @@ jst
 python3 run.py workflow jst_brush_reimburse_workorder --dry-run
 ```
 
-旧命令（不变，走 `tasks/jst_brush_reimburse_workorder.py`）：
+旧命令（不变，经 task.yaml 直连 workflow）：
 
 ```bash
 python3 run.py 刷单报销登记 --dry-run

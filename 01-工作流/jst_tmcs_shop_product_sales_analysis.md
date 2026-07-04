@@ -72,7 +72,7 @@ python3 run.py workflow jst_tmcs_shop_product_sales_analysis --month 2026-05 --e
 
 - `运营自动化工具/workflows/jst_tmcs_shop_product_sales_analysis/`
 - `运营自动化工具/tasks/jst_tmcs_shop_product_sales_analysis/task.yaml`
-- `运营自动化工具/tasks/jst_tmcs_shop_product_sales_analysis/main.py`
+- `运营自动化工具/tasks/jst_tmcs_shop_product_sales_analysis/task.yaml`
 
 ## 输入
 

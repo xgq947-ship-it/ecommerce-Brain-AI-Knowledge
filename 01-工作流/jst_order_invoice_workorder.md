@@ -1,7 +1,7 @@
 ---
 type: workflow
 status: active
-updated: 2026-06-27
+updated: 2026-07-04
 source: auto-generated
 workflow_id: jst_order_invoice_workorder
 cn_name: "聚水潭发票工单"

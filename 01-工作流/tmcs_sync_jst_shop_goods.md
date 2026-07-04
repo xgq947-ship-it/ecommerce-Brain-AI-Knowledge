@@ -100,7 +100,7 @@ python3 run.py 猫超推广商品同步聚水潭 --item-ids 1052305450766 --impo
 - `运营自动化工具/workflows/tmcs_sync_jst_shop_goods/`
 - `运营自动化工具/tasks/tmcs_sync_jst_shop_goods/task.yaml`
 - `运营自动化工具/tasks/tmcs_promotion_sync_jst_shop_goods/task.yaml`
-- `运营自动化工具/tasks/tmcs_promotion_sync_jst_shop_goods/main.py`
+- `运营自动化工具/tasks/tmcs_promotion_sync_jst_shop_goods/task.yaml`
 
 ## Hermes 调用建议
 

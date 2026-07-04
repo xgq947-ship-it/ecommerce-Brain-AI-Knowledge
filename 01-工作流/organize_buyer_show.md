@@ -39,7 +39,7 @@ python3 run.py workflow organize_buyer_show --path "/绝对路径/买家秀" --d
 # 真正执行（删除不可逆，必须显式 --execute）
 python3 run.py workflow organize_buyer_show --path "/绝对路径/买家秀" --execute
 
-# 旧中文命令（走 tasks/organize_buyer_show.py 薄 wrapper）
+# 旧中文命令（经 task.yaml 直连 workflow）
 python3 run.py 买家秀文件整理 --path "/绝对路径/买家秀" --execute
 ```
 
@@ -77,7 +77,7 @@ python3 run.py 买家秀文件整理 --path "/绝对路径/买家秀" --execute
 ## 相关文件
 
 - `运营自动化工具/workflows/organize_buyer_show/`
-- `运营自动化工具/tasks/organize_buyer_show.py`
+- `运营自动化工具/tasks/organize_buyer_show.yaml`
 - `运营自动化工具/tasks/organize_buyer_show.yaml`
 
 ## 输入

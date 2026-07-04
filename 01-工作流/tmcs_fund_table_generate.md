@@ -81,7 +81,7 @@ python3 run.py 猫超资金表生成 --month 2026-05 --reserve-balance 123.45 --
 
 - `运营自动化工具/workflows/tmcs_fund_table_generate/`
 - `运营自动化工具/tasks/tmcs_fund_table_generate.yaml`
-- `运营自动化工具/tasks/tmcs_fund_table_generate.py`
+- `运营自动化工具/tasks/tmcs_fund_table_generate.yaml`
 - `Ops-Cli/src/ops_cli/platforms/tmcs/fund.py`
 
 ## Hermes 调用建议

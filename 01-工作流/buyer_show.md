@@ -37,7 +37,7 @@ local
 python3 run.py workflow buyer_show --dry-run
 ```
 
-旧命令（不变，走 `tasks/buyer_show.py`）：
+旧命令（不变，经 task.yaml 直连 workflow）：
 
 ```bash
 python3 run.py buyer_show --buyer-show-path "/绝对路径/买家秀" --model "AQA-12D-838" --dry-run
