@@ -45,7 +45,7 @@ source: ai-updated
 | 更新猫超商品列表 | `tmall_product_list` | tmcs | active | `python3 run.py 更新猫超商品列表 --dry-run` | `python3 run.py 更新猫超商品列表` | ✅ 可自动调用 |
 | 猫超物流履约监控 | `tmcs_fulfillment_watch` | tmcs | active | `python3 run.py 猫超履约监控 --dry-run` | `python3 run.py 猫超履约监控 --notify` | ✅ 可自动调用 |
 | 猫超资金表生成 | `tmcs_fund_table_generate` | tmcs | active | `python3 run.py 猫超资金表生成 --month 2026-05 --dry-run` | `python3 run.py 猫超资金表生成 --month 2026-05` | ✅ 可自动调用 |
-| 猫超商品库存修改 | `tmcs_inventory_adjust` | tmcs | active | `python3 run.py 猫超库存修改 --action increase --sku-adjust 6247519890565:50 --dry-run` | `python3 run.py 猫超库存修改 --action increase --sku-adjust 6247519890565:50 --execute` | ⚠️ 需确认 |
+| 猫超商品库存修改 | `tmcs_inventory_adjust` | tmcs | active | `python3 run.py 猫超库存修改 --action increase --sku-adjust 6247519890565:50 --dry-run` | `python3 run.py 猫超库存修改 --action increase --sku-adjust 6247519890565:50 --execute` | ✅ 可自动调用 |
 | 猫超营销端风险预警 | `tmcs_marketing_risk_warning` | tmcs | active | `python3 run.py 猫超营销风险预警 --dry-run` | `python3 run.py 猫超营销风险预警` | ✅ 可自动调用 |
 | 猫超价格竞争力查询 | `tmcs_price_competitiveness_lookup` | local | active |  |  | ⚠️ 需确认 |
 | 猫超优先推广自动建计划 | `tmcs_priority_promotion_plan_create` | tmcs | active | `python3 run.py 猫超优先推广自动建计划 --month 2026-05 --daily-budget 100 --dry-run` | `python3 run.py 猫超优先推广自动建计划 --month 2026-05 --daily-budget 100 --execute` | ⚠️ 需确认 |

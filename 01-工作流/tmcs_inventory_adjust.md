@@ -6,7 +6,7 @@ updated: 2026-07-04
 source: auto-generated
 workflow_id: tmcs_inventory_adjust
 cn_name: "猫超商品库存修改"
-hermes_auto: false
+hermes_auto: true
 dry_run_cmd: "python3 run.py 猫超库存修改 --action increase --sku-adjust 6247519890565:50 --dry-run"
 run_cmd: "python3 run.py 猫超库存修改 --action increase --sku-adjust 6247519890565:50 --execute"
 triggers: ["tmcs_inventory_adjust", "猫超库存修改", "猫超库存调整", "猫超商品库存调整", "天猫超市库存修改", "天猫超市库存调整"]
