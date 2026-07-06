@@ -29,7 +29,7 @@ source: ai-updated
 | 聚水潭刷单报销工单 | `jst_brush_reimburse_workorder` | jst | active | `python3 run.py 刷单报销登记 --dry-run` | `python3 run.py 刷单报销登记` | ✅ 可自动调用 |
 | 按摩椅订单自动备注 | `jst_massage_chair_order_remark` | jst | active | `python3 run.py 按摩椅订单自动备注 --dry-run` | `python3 run.py 按摩椅订单自动备注 --execute` | ✅ 可自动调用 |
 | 聚水潭订单换货补发 | `jst_order_exchange_resend` | jst | active | `python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode exchange --sku-code 商品编码 --dry-run` | `python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode exchange --sku-code 商品编码 --execute --confirm-order-no 订单号` | ✅ 可自动调用 |
-| 聚水潭发票工单 | `jst_order_invoice_workorder` | jst | active | `python3 run.py 聚水潭发票工单 --dry-run ...` | 需 --execute | ✅ 可自动调用 |
+| 聚水潭发票工单 | `jst_order_invoice_workorder` | jst | active | `python3 run.py workflow jst_order_invoice_workorder --dry-run --outer-order-id <订单号> --title <抬头> --tax-no <税号> --address <注册地址> --phone <注册电话> --bank <开户行> --bank-account <账号> --amount <金额>` | `python3 run.py workflow jst_order_invoice_workorder --outer-order-id <订单号> --title <抬头> --tax-no <税号> --address <注册地址> --phone <注册电话> --bank <开户行> --bank-account <账号> --amount <金额> --execute` | ✅ 可自动调用 |
 | 聚水潭刷单订单打标 | `jst_order_label` | jst | active | `python3 run.py 刷单订单插黄旗 --dry-run` | `python3 run.py workflow jst_order_label --execute` | ✅ 可自动调用 |
 | 聚水潭订单物流查询 | `jst_order_logistics` | jst | active | `python3 run.py workflow jst_order_logistics --dry-run --order-id XXX` | `python3 run.py 物流查询 --order-id XXX --output 结果.json` | ✅ 可自动调用 |
 | 聚水潭揽收监控 | `jst_pickup_watch` | jst | active | `python3 run.py 聚水潭揽收监控 --dry-run` | `python3 run.py 聚水潭揽收监控 --notify` | ✅ 可自动调用 |
