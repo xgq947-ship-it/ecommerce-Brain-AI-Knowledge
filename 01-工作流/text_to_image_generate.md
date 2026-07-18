@@ -82,6 +82,7 @@ python3 run.py 生图 \
 - `--aspect-ratio`：`16:9 / 4:3 / 1:1 / 3:4 / 9:16`
 - `--count`：`1 / 2 / 3 / 4`
 - `--model`：默认 `Nano Banana 2`
+- `--reference-image`：本地参考图路径，可传 0~N 张（可重复）
 - `--output-dir`
 - `--timeout-minutes`
 - `--execute`
