@@ -16,7 +16,7 @@ source: ai-updated
 
 由 `scripts/gen_workflow_dispatch.py` 从各 workflow 文件 frontmatter 确定性生成，请勿手改本区。
 
-## 全量派发表（共 35 个）
+## 全量派发表（共 36 个）
 
 | 中文名 | workflow_id | 平台 | 状态 | dry-run 命令 | 真实执行 | Hermes |
 |---|---|---|---|---|---|---|
@@ -26,6 +26,7 @@ source: ai-updated
 | 买家秀自动化 | `buyer_show` | local | active | `python3 run.py buyer_show --buyer-show-path XXX --model XXX --dry-run` | 去掉 --dry-run | ✅ 可自动调用 |
 | 更新公司网盘索引 | `company_nas_index` | local/nas | active | `python3 run.py 更新公司网盘索引 --dry-run` | `python3 run.py 更新公司网盘索引` | ✅ 可自动调用 |
 | 公司网盘下载产品 | `company_nas_listing` | local/nas | active | `python3 run.py 公司网盘下载产品 --brand XX --category XX --models XX --dry-run` | 去掉 --dry-run | ✅ 可自动调用 |
+| Google视频生成 | `google_flow_video_generate` | google_flow | active | `python3 run.py Google视频生成 --prompt \"镜头缓慢推进\" --first-frame /path/to/image.png --duration 10 --aspect-ratio 9:16 --model \"Omni Flash\" --dry-run` | 需明确传入 --execute，真实生成会消耗 Google Flow credits | ⚠️ 需确认 |
 | 聚水潭刷单报销工单 | `jst_brush_reimburse_workorder` | jst | active | `python3 run.py 刷单报销登记 --dry-run` | `python3 run.py 刷单报销登记` | ✅ 可自动调用 |
 | 按摩椅订单自动备注 | `jst_massage_chair_order_remark` | jst | active | `python3 run.py 按摩椅订单自动备注 --dry-run` | `python3 run.py 按摩椅订单自动备注 --execute` | ✅ 可自动调用 |
 | 聚水潭订单换货补发 | `jst_order_exchange_resend` | jst | active | `python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode exchange --sku-code 商品编码 --dry-run` | `python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode exchange --sku-code 商品编码 --execute --confirm-order-no 订单号` | ✅ 可自动调用 |
@@ -97,6 +98,11 @@ source: ai-updated
 | company_nas_listing | `company_nas_listing` |
 | 下载产品资料并生成上架数据 | `company_nas_listing` |
 | 公司网盘下载产品 | `company_nas_listing` |
+| Flow视频生成 | `google_flow_video_generate` |
+| Google Flow视频生成 | `google_flow_video_generate` |
+| Google视频生成 | `google_flow_video_generate` |
+| google_flow_video_generate | `google_flow_video_generate` |
+| 首帧生成视频 | `google_flow_video_generate` |
 | jst_brush_reimburse_workorder | `jst_brush_reimburse_workorder` |
 | 刷单报销登记 | `jst_brush_reimburse_workorder` |
 | 聚水潭刷单报销工单 | `jst_brush_reimburse_workorder` |
