@@ -50,15 +50,23 @@ python3 run.py Google视频生成 \
 
 ## 业务目标
 
-能力级图生视频 workflow：接收提示词、首帧图片、时长、画幅和模型，通过 `--provider`
+能力级图生视频 workflow：接收提示词、图片、时长、画幅和模型，通过 `--provider`
 选择底层模型（默认 google-flow），调用 Ops-Cli image-to-video 页面能力生成视频，并登记
 视频与结果截图产物。
+
+### 输入模式（二选一）
+
+- **首帧 Frames**：`--first-frame <path>`，单张首帧（Google Flow 视频 Frames 子模式）。
+- **多参考图 Ingredients**：`--reference-image <path>`（可重复），喂多张参考图合成视频
+  （Google Flow 视频 Ingredients 子模式，composer 逐张 Add to Prompt）。传了
+  `--reference-image` 即走 Ingredients，此时**不接受** `--first-frame`（二者互斥）；两者至少给其一。
+  前端 TwitCanva Omni Flash 节点连 1 张图走首帧、连 ≥2 张自动走 Ingredients。
 
 ## 执行流程
 
 | Step | 说明 |
 |---|---|
-| `check_inputs` | 校验 provider、提示词、首帧路径、时长、比例、模型和安全开关 |
+| `check_inputs` | 校验 provider、提示词、输入模式（首帧 XOR 多参考图）、时长、比例、模型和安全开关 |
 | `prepare_output_dir` | 仅在 `--execute` 时创建输出目录 |
 | `generate_video` | 仅在 `--execute` 时调用 `ops --json image-to-video <provider> generate` |
 | `collect_artifacts` | 登记视频、结果截图并透出视频链接 |
