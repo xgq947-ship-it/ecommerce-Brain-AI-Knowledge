@@ -111,6 +111,7 @@ python3 run.py 即梦视频生成 \
 - `--prompt`
 - `--first-frame`（仅 google-flow）
 - `--reference-image`（可重复；即梦最多 12 个）
+- `--reference-name`（仅即梦，可重复，与 `--reference-image` 一一对应；即页面素材名 = 提示词里 @ 的名字）
 - `--duration`：google-flow `4 / 6 / 8 / 10`；即梦 `1-15`
 - `--aspect-ratio`：google-flow `9:16 / 16:9`；即梦 `21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16`
 - `--resolution`：仅即梦，`720P / 1080P / 4K`
@@ -147,6 +148,12 @@ python3 run.py 即梦视频生成 \
 - 真实执行依赖浏览器会话已登录对应 provider 站点；页面结构变化时需在 Ops-Cli 更新页面能力。
 - 即梦「生成中」占位卡片里挂着一个真实的 loading 动画 mp4，等待循环必须排掉
   （`vlabstatic.com` / `/static/`），否则会秒判成功并下载一段动画。已修复并有回归测试。
+- **参考素材命名 = 提示词里 @ 的名字**：即梦页面用**上传文件名**当素材标签（实测上传
+  `房间.png` → 编辑器 @ 候选就叫「房间」）。`--reference-name` 与 `--reference-image`
+  一一对应，provider 按名字重命名后逐个上传，提交前打开 @ 浮层核对「名字 + 顺序」，
+  不一致报 `REFERENCE_NAME_MISMATCH` 并中止（不消耗积分）。不传则回落 `图片1/图片2/…`。
+  ai画布把节点面板上显示的素材名（素材库名或 参考图N）原样传下来，所以画布上看到什么名字，
+  提示词里就 @ 什么名字。
 - **即梦 `--count > 1` 尚未真实验证**：只跑通过 `--count 1`。结果列表是虚拟滚动
   （`record-virtual-list`），等待循环要求 N 条新结果**同时**在 DOM 里；若虚拟化把早出的
   结果卸载掉，多条任务可能空等到 `GENERATION_TIMEOUT`。依赖多条产出前先实测一次。
