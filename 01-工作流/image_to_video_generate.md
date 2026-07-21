@@ -147,6 +147,12 @@ python3 run.py 即梦视频生成 \
 - 真实执行依赖浏览器会话已登录对应 provider 站点；页面结构变化时需在 Ops-Cli 更新页面能力。
 - 即梦「生成中」占位卡片里挂着一个真实的 loading 动画 mp4，等待循环必须排掉
   （`vlabstatic.com` / `/static/`），否则会秒判成功并下载一段动画。已修复并有回归测试。
+- **即梦 `--count > 1` 尚未真实验证**：只跑通过 `--count 1`。结果列表是虚拟滚动
+  （`record-virtual-list`），等待循环要求 N 条新结果**同时**在 DOM 里；若虚拟化把早出的
+  结果卸载掉，多条任务可能空等到 `GENERATION_TIMEOUT`。依赖多条产出前先实测一次。
+- 即梦若以**登录弹窗**（URL 不跳转）形式掉登录，`_ensure_composer` 会报
+  `EDITOR_NOT_READY` 而不是 `AUTH_REQUIRED`——方向是安全的（宁可判冷启动也不误报掉登录，
+  见 google-flow 早高峰误判先例），但文案会误导；只有 URL 跳到 login/passport 才判 AUTH_REQUIRED。
 - 即梦非 VIP 通道高峰期排队可达数小时（实测 7010/283042 位、预计 4 小时以上），
   因此默认模型走 VIP 通道；超时报错会带上排队位次，任务已提交、结果可在即梦历史会话取回。
 
