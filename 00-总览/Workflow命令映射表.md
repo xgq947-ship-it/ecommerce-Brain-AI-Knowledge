@@ -26,7 +26,7 @@ source: ai-updated
 | 买家秀自动化 | `buyer_show` | local | active | `python3 run.py buyer_show --buyer-show-path XXX --model XXX --dry-run` | 去掉 --dry-run | ✅ 可自动调用 |
 | 更新公司网盘索引 | `company_nas_index` | local/nas | active | `python3 run.py 更新公司网盘索引 --dry-run` | `python3 run.py 更新公司网盘索引` | ✅ 可自动调用 |
 | 公司网盘下载产品 | `company_nas_listing` | local/nas | active | `python3 run.py 公司网盘下载产品 --brand XX --category XX --models XX --dry-run` | 去掉 --dry-run | ✅ 可自动调用 |
-| Google视频生成 | `image_to_video_generate` | google_flow | active | `python3 run.py Google视频生成 --prompt \"镜头缓慢推进\" --first-frame /path/to/image.png --duration 10 --aspect-ratio 9:16 --model \"Omni Flash\" --dry-run` | 需明确传入 --execute，真实生成会消耗额度 | ⚠️ 需确认 |
+| Google视频生成 / 即梦视频生成 | `image_to_video_generate` | google_flow, jimeng | active | `python3 run.py Google视频生成 --prompt \"镜头缓慢推进\" --first-frame /path/to/image.png --duration 10 --aspect-ratio 9:16 --model \"Omni Flash\" --dry-run` | 需明确传入 --execute，真实生成会消耗额度 | ⚠️ 需确认 |
 | 聚水潭刷单报销工单 | `jst_brush_reimburse_workorder` | jst | active | `python3 run.py 刷单报销登记 --dry-run` | `python3 run.py 刷单报销登记` | ✅ 可自动调用 |
 | 按摩椅订单自动备注 | `jst_massage_chair_order_remark` | jst | active | `python3 run.py 按摩椅订单自动备注 --dry-run` | `python3 run.py 按摩椅订单自动备注 --execute` | ✅ 可自动调用 |
 | 聚水潭订单换货补发 | `jst_order_exchange_resend` | jst | active | `python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode exchange --sku-code 商品编码 --dry-run` | `python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode exchange --sku-code 商品编码 --execute --confirm-order-no 订单号` | ✅ 可自动调用 |
@@ -102,8 +102,13 @@ source: ai-updated
 | Flow视频生成 | `image_to_video_generate` |
 | Google Flow视频生成 | `image_to_video_generate` |
 | Google视频生成 | `image_to_video_generate` |
+| Seedance视频生成 | `image_to_video_generate` |
 | google_flow_video_generate | `image_to_video_generate` |
 | image_to_video_generate | `image_to_video_generate` |
+| jimeng_video_generate | `image_to_video_generate` |
+| 剪映即梦视频生成 | `image_to_video_generate` |
+| 即梦生成视频 | `image_to_video_generate` |
+| 即梦视频生成 | `image_to_video_generate` |
 | 首帧生成视频 | `image_to_video_generate` |
 | jst_brush_reimburse_workorder | `jst_brush_reimburse_workorder` |
 | 刷单报销登记 | `jst_brush_reimburse_workorder` |

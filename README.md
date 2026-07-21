@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-07-20
+updated: 2026-07-21
 source: auto-generated
 ---
 
@@ -74,4 +74,4 @@ python3 scripts/gen_workflow_dispatch.py        # 重新生成派发表
 python3 scripts/validate_ai_knowledge_base.py   # 校验（含新鲜度 + 分类闸门）
 ```
 
-最后同步时间：2026-07-20
+最后同步时间：2026-07-21
