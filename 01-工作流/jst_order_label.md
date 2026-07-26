@@ -37,14 +37,14 @@ jst
 python3 run.py workflow jst_order_label --dry-run
 ```
 
-旧命令（不变，走 `tasks/jst_order_label/main.py`）：
+中文兼容入口（`tasks/jst_order_label/task.yaml` 直接映射本 workflow）：
 
 ```bash
 python3 run.py 刷单订单插黄旗 --dry-run --limit 1
 python3 run.py 刷单订单插黄旗 --order-id ORDER001
 ```
 
-新 workflow 入口：
+workflow 入口：
 
 ```bash
 python3 run.py workflow jst_order_label --dry-run

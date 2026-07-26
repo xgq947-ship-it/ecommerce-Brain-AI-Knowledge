@@ -49,7 +49,7 @@ python3 run.py 猫超推广商品同步聚水潭 --item-ids 1052305450766
 python3 run.py 猫超推广商品同步聚水潭 --item-ids 1052305450766 --import-jst --import-mode cover
 ```
 
-> `猫超推广商品同步聚水潭` 是薄 wrapper，自动转发到 `tmcs_sync_jst_shop_goods --sync-mode promotion`。
+> `猫超推广商品同步聚水潭` 由 `task.yaml` 注入 `--sync-mode promotion`，直接执行同一个 workflow。
 
 支持参数：`--item-ids`、`--input-file`、`--warehouse-code`、`--shop-name`、`--sync-mode {normal,promotion}`、`--import-mode {ignore,cover}`、`--import-jst`、`--dry-run`。
 
@@ -92,7 +92,7 @@ python3 run.py 猫超推广商品同步聚水潭 --item-ids 1052305450766 --impo
 
 - `ops --json tmcs stock query`（猫超一盘货库存查询，只读）
 - `ops --json jst shop-goods import`（聚水潭店铺商品导入）
-- skill `input_loader / excel_builder / cli_client / config`
+- workflow 同包模块 `input_loader / excel_builder / cli_client / sync_config`
 - 《聚水潭商品资料（最新）.xlsx》（`config/paths.yaml` 的 `jst_product_file`，供对应表条码匹配）
 
 ## 相关文件
@@ -109,9 +109,9 @@ python3 run.py 猫超推广商品同步聚水潭 --item-ids 1052305450766 --impo
 ## Codex 开发建议
 
 - 新增功能在 `workflows/tmcs_sync_jst_shop_goods/steps.py` 加 step。
-- 新增中文触发词在 `tasks/<name>/task.yaml` 声明；推广入口只做 wrapper，业务逻辑仍在同一个 workflow 内。
+- 新增中文触发词在 `tasks/<name>/task.yaml` 声明；固定差异用 `workflow_args` 注入，业务逻辑仍在同一个 workflow 内。
 - 禁止在 workflow 层直接请求平台 URL / Cookie / Token；平台动作走 `clients/ops_cli_client.py`。
-- 复用 skill 的 `input_loader / excel_builder / cli_client / config`，不重写业务算法。
+- 复用 workflow 同包的 `input_loader / excel_builder / cli_client / sync_config`，不重写业务算法。
 - 必须支持 `--dry-run`，危险操作用 `if not ctx.dry_run:` 守卫。
 
 <!-- AUTO-GENERATED:END -->

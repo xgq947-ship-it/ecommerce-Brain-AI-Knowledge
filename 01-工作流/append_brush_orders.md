@@ -37,14 +37,14 @@ local/jst
 python3 run.py workflow append_brush_orders --dry-run
 ```
 
-旧命令（不变，走 `tasks/append_brush_orders.py`）：
+中文兼容入口（`tasks/append_brush_orders.yaml` 直接映射本 workflow）：
 
 ```bash
 python3 run.py 刷单表格登记 --dry-run
 python3 run.py 刷单表格登记 昨天的
 ```
 
-新 workflow 入口：
+workflow 入口：
 
 ```bash
 python3 run.py workflow append_brush_orders --dry-run

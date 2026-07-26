@@ -37,7 +37,7 @@ local/nas
 python3 run.py workflow company_nas_index --dry-run
 ```
 
-旧命令（不变，走 `tasks/company_nas_index.py`）：
+中文兼容入口（`tasks/company_nas_index.yaml` 直接映射本 workflow）：
 
 ```bash
 python3 run.py 更新公司网盘索引 --dry-run
@@ -45,7 +45,7 @@ python3 run.py 更新公司网盘索引                # 真实写索引
 python3 run.py 更新公司网盘索引 奥克斯          # 搜索关键词
 ```
 
-新 workflow 入口：
+workflow 入口：
 
 ```bash
 python3 run.py workflow company_nas_index --dry-run

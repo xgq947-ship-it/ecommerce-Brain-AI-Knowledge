@@ -42,7 +42,7 @@ python3 run.py workflow jst_shop_profit_snapshot --month 2026-06 --metrics 营�
 python3 run.py workflow jst_shop_profit_snapshot --output /tmp/jst_profit_snapshot.json
 ```
 
-旧中文入口（薄 wrapper）：`python3 run.py 聚水潭店铺利润快照 --month 2026-06`
+中文兼容入口（`tasks/jst_shop_profit_snapshot.yaml` 直接映射本 workflow）：`python3 run.py 聚水潭店铺利润快照 --month 2026-06`
 
 ## 业务目标
 

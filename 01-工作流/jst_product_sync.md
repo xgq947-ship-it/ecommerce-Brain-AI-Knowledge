@@ -37,7 +37,7 @@ jst
 python3 run.py workflow jst_product_sync --dry-run
 ```
 
-旧命令（不变，走 `tasks/jst_product_sync/main.py`）：
+中文兼容入口（`tasks/jst_product_sync/task.yaml` 直接映射本 workflow）：
 
 ```bash
 python3 run.py 更新聚水潭资料 --dry-run
@@ -45,7 +45,7 @@ python3 run.py 更新聚水潭资料 --dry-run --use-local-only
 python3 run.py 更新聚水潭资料 --keep-brands 奥克斯 苏泊尔
 ```
 
-新 workflow 入口：
+workflow 入口：
 
 ```bash
 python3 run.py workflow jst_product_sync --dry-run

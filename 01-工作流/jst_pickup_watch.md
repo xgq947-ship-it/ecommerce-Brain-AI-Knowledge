@@ -37,7 +37,7 @@ jst
 python3 run.py workflow jst_pickup_watch --dry-run
 ```
 
-旧命令（不变，走 `tasks/jst_pickup_watch.py`）：
+中文兼容入口（`tasks/jst_pickup_watch.yaml` 直接映射本 workflow）：
 
 ```bash
 python3 run.py 聚水潭揽收监控 --dry-run
@@ -45,7 +45,7 @@ python3 run.py 聚水潭揽收监控 --hours 48 --dry-run
 python3 run.py 聚水潭揽收监控 --notify
 ```
 
-新 workflow 入口：
+workflow 入口：
 
 ```bash
 python3 run.py workflow jst_pickup_watch --dry-run

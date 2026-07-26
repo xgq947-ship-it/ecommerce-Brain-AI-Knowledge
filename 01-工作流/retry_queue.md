@@ -37,7 +37,7 @@ local
 python3 run.py workflow retry_queue --dry-run
 ```
 
-旧命令（不变，走 `tasks/retry_queue.py`）：
+中文兼容入口（`tasks/retry_queue.yaml` 直接映射本 workflow）：
 
 ```bash
 python3 run.py 查看失败任务
@@ -47,7 +47,7 @@ python3 run.py 查看失败任务 <retry_id> --done
 python3 run.py 查看失败任务 <retry_id> --execute
 ```
 
-新 workflow 入口：
+workflow 入口：
 
 ```bash
 python3 run.py workflow retry_queue --dry-run            # 仅查看队列

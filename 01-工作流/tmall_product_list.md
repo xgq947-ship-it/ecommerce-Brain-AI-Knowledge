@@ -37,14 +37,14 @@ tmcs
 python3 run.py workflow tmall_product_list --dry-run
 ```
 
-旧命令（不变，走 `tasks/tmall_product_list/main.py`）：
+中文兼容入口（`tasks/tmall_product_list/task.yaml` 直接映射本 workflow）：
 
 ```bash
 python3 run.py 更新猫超商品列表 --dry-run
 python3 run.py 更新猫超商品列表 --dry-run --skip-auto-download
 ```
 
-新 workflow 入口：
+workflow 入口：
 
 ```bash
 python3 run.py workflow tmall_product_list --dry-run

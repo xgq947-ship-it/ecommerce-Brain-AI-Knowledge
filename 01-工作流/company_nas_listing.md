@@ -37,14 +37,14 @@ local/nas
 python3 run.py workflow company_nas_listing --dry-run
 ```
 
-旧命令（不变，走 `tasks/company_nas_listing.py`）：
+中文兼容入口（`tasks/company_nas_listing.yaml` 直接映射本 workflow）：
 
 ```bash
 python3 run.py "从公司网盘下载奥克斯足疗机AQA-JT-RFY06" --dry-run
 python3 run.py company_nas_listing --brand 奥克斯 --category 足疗机 --models AQA-JT-RFY06 --dry-run
 ```
 
-新 workflow 入口：
+workflow 入口：
 
 ```bash
 python3 run.py workflow company_nas_listing --dry-run

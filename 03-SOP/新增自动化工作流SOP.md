@@ -33,7 +33,8 @@ source: auto-generated
 运营自动化工具/workflows/<workflow_id>/
   __init__.py       ← 空文件（Python 包标记）
   workflow.py       ← 导出 build_workflow() -> Workflow
-  steps.py          ← step handler，复用 tasks/ 成熟函数
+  steps.py          ← step handler，编排同包业务模块
+  <domain>.py       ← 纯业务逻辑模块（可选）
   README.md         ← 步骤、dry-run 行为、产物、边界说明
 ```
 
@@ -80,15 +81,15 @@ def build_workflow() -> Workflow:
 | 真实下载平台文件 | 透传 `--dry-run` 给 ops |
 | 真实上传/导入聚水潭 | 不调用 `--execute` |
 | 真实写 Excel 主数据 | `if not ctx.dry_run:` 守卫 |
-| 真实发送微信/飞书通知 | `send_notification(content, dry_run=ctx.dry_run)` |
+| 真实发送微信/飞书通知 | workflow 只输出通知预览，由外层 watchdog 投递 |
 | 真实修改平台订单/商品 | 不传 `--execute` |
 
-## 步骤五：旧中文入口（可选）
+## 步骤五：中文兼容入口（可选）
 
 在 `tasks/<name>.yaml` 声明：
 
 ```yaml
-name: "旧中文任务名"
+name: "中文任务名"
 workflow: "<workflow_id>"        # run.py 进程内直连该 workflow，无 wrapper 脚本
 # workflow_args: ["--flag", "value"]   # 可选：固定注入的前置参数
 aliases:
@@ -135,6 +136,7 @@ python3 -m pytest -q
 - ❌ 不新增散落的一次性脚本
 - ❌ 不绕过 WorkflowRunner 直接执行
 - ❌ 不在 `run.py` 或 `core/` 写业务逻辑
+- ❌ 不在 `tasks/` 新增 Python 业务脚本或 wrapper
 - ❌ workflow 层不写平台 URL/Cookie/Token/Playwright/CDP
 - ❌ 不用 `requests/httpx` 直接请求平台
 
