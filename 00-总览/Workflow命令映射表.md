@@ -16,7 +16,7 @@ source: ai-updated
 
 由 `scripts/gen_workflow_dispatch.py` 从各 workflow 文件 frontmatter 确定性生成，请勿手改本区。
 
-## 全量派发表（共 35 个）
+## 全量派发表（共 36 个）
 
 | 中文名 | workflow_id | 平台 | 状态 | dry-run 命令 | 真实执行 | Hermes |
 |---|---|---|---|---|---|---|
@@ -38,6 +38,7 @@ source: ai-updated
 | 聚水潭短信验证码提交 | `jst_sms_verification_submit` | jst | active | `python3 run.py 聚水潭短信验证码提交 --code 1234 --dry-run` | `python3 run.py 聚水潭短信验证码提交 --code 1234 --execute` | ✅ 可自动调用 |
 | 聚水潭商品维度利润查询 | `jst_tmcs_shop_product_sales_analysis` | jst | active | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --shop worui --date YYYY-MM-DD --product-code 商品编码 --dry-run` | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --shop worui --date YYYY-MM-DD --product-code 商品编码 --execute` | ✅ 可自动调用 |
 | 买家秀文件整理 | `organize_buyer_show` | local | active | `python3 run.py workflow organize_buyer_show --path XXX --dry-run` | `python3 run.py 买家秀文件整理 --path XXX --execute` | ⚠️ 需确认 |
+| 拼多多每日趋势与降价建议 | `pdd_daily_trend_recommendation` | pdd | active | `python3 run.py 拼多多每日降价建议 --simulate-rising --dry-run` | `python3 run.py 拼多多每日降价建议 --notify` | ✅ 可自动调用 |
 | 失败任务重试队列 | `retry_queue` | local | active | `python3 run.py 查看失败任务` | `python3 run.py 查看失败任务 <id> --execute` | ✅ 可自动调用 |
 | 营业额查询 | `revenue_query` | jst | active | `python3 run.py workflow revenue_query --dry-run` | `python3 run.py workflow revenue_query` | ✅ 可自动调用 |
 | 猫超账单整理 | `tmall_monthly_bill` | tmcs | active | `python3 run.py 猫超账单整理 --dry-run` | `python3 run.py 猫超账单整理` | ✅ 可自动调用 |
@@ -164,6 +165,12 @@ source: ai-updated
 | 买家秀文件整理 | `organize_buyer_show` |
 | 整理买家秀 | `organize_buyer_show` |
 | 整理买家秀文件 | `organize_buyer_show` |
+| pdd_daily_trend_recommendation | `pdd_daily_trend_recommendation` |
+| 拼多多推广日报 | `pdd_daily_trend_recommendation` |
+| 拼多多推广趋势建议 | `pdd_daily_trend_recommendation` |
+| 拼多多每日调价建议 | `pdd_daily_trend_recommendation` |
+| 拼多多每日趋势 | `pdd_daily_trend_recommendation` |
+| 拼多多每日降价建议 | `pdd_daily_trend_recommendation` |
 | retry_queue | `retry_queue` |
 | 查看失败任务 | `retry_queue` |
 | 查看重试队列 | `retry_queue` |
