@@ -16,7 +16,7 @@ source: ai-updated
 
 由 `scripts/gen_workflow_dispatch.py` 从各 workflow 文件 frontmatter 确定性生成，请勿手改本区。
 
-## 全量派发表（共 37 个）
+## 全量派发表（共 35 个）
 
 | 中文名 | workflow_id | 平台 | 状态 | dry-run 命令 | 真实执行 | Hermes |
 |---|---|---|---|---|---|---|
@@ -26,7 +26,6 @@ source: ai-updated
 | 买家秀自动化 | `buyer_show` | local | active | `python3 run.py buyer_show --buyer-show-path XXX --model XXX --dry-run` | 去掉 --dry-run | ✅ 可自动调用 |
 | 更新公司网盘索引 | `company_nas_index` | local/nas | active | `python3 run.py 更新公司网盘索引 --dry-run` | `python3 run.py 更新公司网盘索引` | ✅ 可自动调用 |
 | 公司网盘下载产品 | `company_nas_listing` | local/nas | active | `python3 run.py workflow company_nas_listing --path 苏泊尔/按摩靠垫/K4 --dry-run` | 去掉 --dry-run | ✅ 可自动调用 |
-| Google视频生成 / 即梦视频生成 | `image_to_video_generate` | google_flow, jimeng | active | `python3 run.py Google视频生成 --prompt \"镜头缓慢推进\" --first-frame /path/to/image.png --duration 10 --aspect-ratio 9:16 --model \"Omni Flash\" --dry-run` | 需明确传入 --execute，真实生成会消耗额度 | ⚠️ 需确认 |
 | 聚水潭刷单报销工单 | `jst_brush_reimburse_workorder` | jst | active | `python3 run.py 刷单报销登记 --dry-run` | `python3 run.py 刷单报销登记` | ✅ 可自动调用 |
 | 按摩椅订单自动备注 | `jst_massage_chair_order_remark` | jst | active | `python3 run.py 按摩椅订单自动备注 --dry-run` | `python3 run.py 按摩椅订单自动备注 --execute` | ✅ 可自动调用 |
 | 聚水潭订单换货补发 | `jst_order_exchange_resend` | jst | active | `python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode exchange --sku-code 商品编码 --dry-run` | `python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode exchange --sku-code 商品编码 --execute --confirm-order-no 订单号` | ✅ 可自动调用 |
@@ -41,7 +40,6 @@ source: ai-updated
 | 买家秀文件整理 | `organize_buyer_show` | local | active | `python3 run.py workflow organize_buyer_show --path XXX --dry-run` | `python3 run.py 买家秀文件整理 --path XXX --execute` | ⚠️ 需确认 |
 | 失败任务重试队列 | `retry_queue` | local | active | `python3 run.py 查看失败任务` | `python3 run.py 查看失败任务 <id> --execute` | ✅ 可自动调用 |
 | 营业额查询 | `revenue_query` | jst | active | `python3 run.py workflow revenue_query --dry-run` | `python3 run.py workflow revenue_query` | ✅ 可自动调用 |
-| 生图 | `text_to_image_generate` | google_flow | active | `python3 run.py 生图 --prompt \"红裙站在红毯上，电影级打光\" --aspect-ratio 9:16 --count 4 --dry-run` | 需明确传入 --execute，真实生成会消耗额度 | ⚠️ 需确认 |
 | 猫超账单整理 | `tmall_monthly_bill` | tmcs | active | `python3 run.py 猫超账单整理 --dry-run` | `python3 run.py 猫超账单整理` | ✅ 可自动调用 |
 | 天猫商品价格监控 | `tmall_price_monitor` | tmcs | active | `python3 run.py 天猫商品价格监控 --item-id 1006136614102 --dry-run` | `python3 run.py 天猫商品价格监控 --item-id 1006136614102` | ✅ 可自动调用 |
 | 更新猫超商品列表 | `tmall_product_list` | tmcs | active | `python3 run.py 更新猫超商品列表 --dry-run` | `python3 run.py 更新猫超商品列表` | ✅ 可自动调用 |
@@ -99,17 +97,6 @@ source: ai-updated
 | company_nas_listing | `company_nas_listing` |
 | 下载产品资料并生成上架数据 | `company_nas_listing` |
 | 公司网盘下载产品 | `company_nas_listing` |
-| Flow视频生成 | `image_to_video_generate` |
-| Google Flow视频生成 | `image_to_video_generate` |
-| Google视频生成 | `image_to_video_generate` |
-| Seedance视频生成 | `image_to_video_generate` |
-| google_flow_video_generate | `image_to_video_generate` |
-| image_to_video_generate | `image_to_video_generate` |
-| jimeng_video_generate | `image_to_video_generate` |
-| 剪映即梦视频生成 | `image_to_video_generate` |
-| 即梦生成视频 | `image_to_video_generate` |
-| 即梦视频生成 | `image_to_video_generate` |
-| 首帧生成视频 | `image_to_video_generate` |
 | jst_brush_reimburse_workorder | `jst_brush_reimburse_workorder` |
 | 刷单报销登记 | `jst_brush_reimburse_workorder` |
 | 聚水潭刷单报销工单 | `jst_brush_reimburse_workorder` |
@@ -166,9 +153,11 @@ source: ai-updated
 | 聚水潭验证码提交 | `jst_sms_verification_submit` |
 | jst_tmcs_shop_product_sales_analysis | `jst_tmcs_shop_product_sales_analysis` |
 | 猫超商品销售情况分析 | `jst_tmcs_shop_product_sales_analysis` |
+| 猫超店铺商品利润导出 | `jst_tmcs_shop_product_sales_analysis` |
 | 猫超店铺商品销售分析 | `jst_tmcs_shop_product_sales_analysis` |
 | 聚水潭商品利润分析 | `jst_tmcs_shop_product_sales_analysis` |
 | 聚水潭商品利润导出 | `jst_tmcs_shop_product_sales_analysis` |
+| 聚水潭商品利润查询 | `jst_tmcs_shop_product_sales_analysis` |
 | 聚水潭商品销售分析 | `jst_tmcs_shop_product_sales_analysis` |
 | organize_buyer_show | `organize_buyer_show` |
 | 买家秀整理 | `organize_buyer_show` |
@@ -189,12 +178,6 @@ source: ai-updated
 | 猫超今日销售额 | `revenue_query` |
 | 猫超营业额 | `revenue_query` |
 | 营业额查询 | `revenue_query` |
-| Flow生图 | `text_to_image_generate` |
-| Google生图 | `text_to_image_generate` |
-| Nano生图 | `text_to_image_generate` |
-| text_to_image_generate | `text_to_image_generate` |
-| 文生图 | `text_to_image_generate` |
-| 生图 | `text_to_image_generate` |
 | tmall_monthly_bill | `tmall_monthly_bill` |
 | 猫超账单整理 | `tmall_monthly_bill` |
 | tmall_price_monitor | `tmall_price_monitor` |
