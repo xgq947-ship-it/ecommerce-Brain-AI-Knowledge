@@ -17,8 +17,8 @@ platform: jst
 ## 执行方式
 
 - SessionHub 9222（长期 session 沉淀）
-- API 直调（部分命令通过已捕获 token 直接请求聚水潭 API）
-- Playwright（店铺商品导入等 UI 操作）
+- HTTP 直调（商品利润等能力复用有效 SessionHub Cookie 请求真实接口）
+- Playwright（店铺商品导入，以及接口漂移时显式 learn）
 
 ## 店铺注册表（多店铺）
 
@@ -29,6 +29,7 @@ platform: jst
 | `qiming` | 12633507 | （猫超）福安市启明工贸有限公司（肖国清） | 是 |
 | `subor` | 14696833 | 苏泊尔迎众专卖店（曹林辉） | |
 | `aux` | 11574492 | 奥克斯索隆专卖店（肖国清） | |
+| `worui` | 21705173 | （拼多多）沃瑞健康按摩器专营店（国清） | |
 
 - `--shop` 取值支持 key / shop_id / 店铺名三种写法；传错给出可选清单报错。
 - 扩展新店铺：在 `shops.py` 的 `_BUILTIN_SHOPS` 增行，或配 `.env` 的 `JST_SHOPS`（JSON 数组），无需改命令代码。
@@ -110,6 +111,18 @@ platform: jst
 营业额口径：`order stats` 的「已付款金额」，剔除「代付款/已取消」状态和黄色旗帜订单。
 
 利润口径：默认不带 `--detail` 时保持旧 JSON 契约；需要全部字段时显式带 `--detail`。长期自动化不要直接调用 `ops jst profit ...`，统一走 `jst_shop_profit_snapshot` workflow。
+
+### 商品维度利润报表
+
+| 命令 | 说明 |
+|---|---|
+| `ops --json jst report product-profit export --shop worui --date 2026-08-21 --product-code SUAMKZKBK401 --dry-run` | 单日预览，不请求、不导出 |
+| `ops --json jst report product-profit export --shop worui --date 2026-08-21 --product-code SUAMKZKBK401 --execute` | 单日真实 HTTP 查询、创建导出任务并下载 CSV |
+| `ops --json jst report product-profit export --shop worui --week 2026-W34 --product-code SUAMKZKBK401 --execute` | ISO 周（周一至周日） |
+| `ops --json jst report product-profit export --shop worui --month 2026-08 --product-code SUAMKZKBK401 --execute` | 自然月 |
+| `ops --json jst report product-profit learn --force` | 显式浏览器学习查询/导出模板；正式 export 不操作页面 |
+
+固定口径：绩效模式、订单发货时间、以进仓时间统计、费用方案「通用」、任意商品编码「包含」、按店铺款式编码聚合，导出「末级利润表项目」。`--product-code` 可重复；时间还支持 `--start-date/--end-date` 自定义闭区间。正式执行依次请求查询接口、导出接口和返回的下载 URL，统一返回 `transport=http`、`source=http_api`。
 
 ### 发票工单
 

@@ -25,7 +25,7 @@ source: ai-updated
 | 刷单表格登记 | `append_brush_orders` | local/jst | active | `python3 run.py 刷单表格登记 --dry-run` | `python3 run.py 刷单表格登记` | ✅ 可自动调用 |
 | 买家秀自动化 | `buyer_show` | local | active | `python3 run.py buyer_show --buyer-show-path XXX --model XXX --dry-run` | 去掉 --dry-run | ✅ 可自动调用 |
 | 更新公司网盘索引 | `company_nas_index` | local/nas | active | `python3 run.py 更新公司网盘索引 --dry-run` | `python3 run.py 更新公司网盘索引` | ✅ 可自动调用 |
-| 公司网盘下载产品 | `company_nas_listing` | local/nas | active | `python3 run.py 公司网盘下载产品 --brand XX --category XX --models XX --dry-run` | 去掉 --dry-run | ✅ 可自动调用 |
+| 公司网盘下载产品 | `company_nas_listing` | local/nas | active | `python3 run.py workflow company_nas_listing --path 苏泊尔/按摩靠垫/K4 --dry-run` | 去掉 --dry-run | ✅ 可自动调用 |
 | Google视频生成 / 即梦视频生成 | `image_to_video_generate` | google_flow, jimeng | active | `python3 run.py Google视频生成 --prompt \"镜头缓慢推进\" --first-frame /path/to/image.png --duration 10 --aspect-ratio 9:16 --model \"Omni Flash\" --dry-run` | 需明确传入 --execute，真实生成会消耗额度 | ⚠️ 需确认 |
 | 聚水潭刷单报销工单 | `jst_brush_reimburse_workorder` | jst | active | `python3 run.py 刷单报销登记 --dry-run` | `python3 run.py 刷单报销登记` | ✅ 可自动调用 |
 | 按摩椅订单自动备注 | `jst_massage_chair_order_remark` | jst | active | `python3 run.py 按摩椅订单自动备注 --dry-run` | `python3 run.py 按摩椅订单自动备注 --execute` | ✅ 可自动调用 |
@@ -37,7 +37,7 @@ source: ai-updated
 | 更新聚水潭商品资料 | `jst_product_sync` | jst | active | `python3 run.py 更新聚水潭资料 --dry-run` | `python3 run.py 更新聚水潭资料` | ✅ 可自动调用 |
 | 聚水潭店铺利润快照 | `jst_shop_profit_snapshot` | jst | active | `python3 run.py workflow jst_shop_profit_snapshot --dry-run` | `python3 run.py workflow jst_shop_profit_snapshot` | ✅ 可自动调用 |
 | 聚水潭短信验证码提交 | `jst_sms_verification_submit` | jst | active | `python3 run.py 聚水潭短信验证码提交 --code 1234 --dry-run` | `python3 run.py 聚水潭短信验证码提交 --code 1234 --execute` | ✅ 可自动调用 |
-| 猫超店铺商品销售分析 | `jst_tmcs_shop_product_sales_analysis` | jst | active | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --days 7 --dry-run` | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --days 30 --execute` | ✅ 可自动调用 |
+| 聚水潭商品维度利润查询 | `jst_tmcs_shop_product_sales_analysis` | jst | active | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --shop worui --date YYYY-MM-DD --product-code 商品编码 --dry-run` | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --shop worui --date YYYY-MM-DD --product-code 商品编码 --execute` | ✅ 可自动调用 |
 | 买家秀文件整理 | `organize_buyer_show` | local | active | `python3 run.py workflow organize_buyer_show --path XXX --dry-run` | `python3 run.py 买家秀文件整理 --path XXX --execute` | ⚠️ 需确认 |
 | 失败任务重试队列 | `retry_queue` | local | active | `python3 run.py 查看失败任务` | `python3 run.py 查看失败任务 <id> --execute` | ✅ 可自动调用 |
 | 营业额查询 | `revenue_query` | jst | active | `python3 run.py workflow revenue_query --dry-run` | `python3 run.py workflow revenue_query` | ✅ 可自动调用 |
@@ -165,10 +165,10 @@ source: ai-updated
 | 聚水潭短信验证码提交 | `jst_sms_verification_submit` |
 | 聚水潭验证码提交 | `jst_sms_verification_submit` |
 | jst_tmcs_shop_product_sales_analysis | `jst_tmcs_shop_product_sales_analysis` |
-| 商品销售情况分析 | `jst_tmcs_shop_product_sales_analysis` |
+| 猫超商品销售情况分析 | `jst_tmcs_shop_product_sales_analysis` |
 | 猫超店铺商品销售分析 | `jst_tmcs_shop_product_sales_analysis` |
 | 聚水潭商品利润分析 | `jst_tmcs_shop_product_sales_analysis` |
-| 聚水潭商品利润宝贝分析 | `jst_tmcs_shop_product_sales_analysis` |
+| 聚水潭商品利润导出 | `jst_tmcs_shop_product_sales_analysis` |
 | 聚水潭商品销售分析 | `jst_tmcs_shop_product_sales_analysis` |
 | organize_buyer_show | `organize_buyer_show` |
 | 买家秀整理 | `organize_buyer_show` |

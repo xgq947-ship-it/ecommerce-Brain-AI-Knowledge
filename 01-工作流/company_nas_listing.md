@@ -1,13 +1,13 @@
 ---
 type: workflow
 status: active
-updated: 2026-07-04
+updated: 2026-08-20
 source: auto-generated
 workflow_id: company_nas_listing
 cn_name: "公司网盘下载产品"
 platform: "local/nas"
 hermes_auto: true
-dry_run_cmd: "python3 run.py 公司网盘下载产品 --brand XX --category XX --models XX --dry-run"
+dry_run_cmd: "python3 run.py workflow company_nas_listing --path 苏泊尔/按摩靠垫/K4 --dry-run"
 run_cmd: "去掉 `--dry-run"
 triggers: ["company_nas_listing", "公司网盘下载产品", "NAS产品资料下载", "下载产品资料并生成上架数据"]
 ---
@@ -34,7 +34,7 @@ local/nas
 
 ```bash
 # dry-run（安全预览）
-python3 run.py workflow company_nas_listing --dry-run
+python3 run.py workflow company_nas_listing --path 苏泊尔/按摩靠垫/K4 --dry-run
 ```
 
 中文兼容入口（`tasks/company_nas_listing.yaml` 直接映射本 workflow）：
@@ -48,13 +48,24 @@ workflow 入口：
 
 ```bash
 python3 run.py workflow company_nas_listing --dry-run
+python3 run.py workflow company_nas_listing --path 苏泊尔/按摩靠垫/K4 --dry-run   # 显式路径引导（推荐）
 python3 run.py workflow company_nas_listing --brand 奥克斯 --category 足疗机 --models AQA-JT-RFY06 --dry-run
 python3 run.py workflow company_nas_listing --text "从公司网盘下载奥克斯足疗机AQA-JT-RFY06"   # 真实下载
 ```
 
-支持参数（透传给复用逻辑）：`--text`（自然语言）、`--brand`、`--category`、`--models`、`--models-file`、`--target-root`、`--jst-workbook`、`--include-buyer-show`、`--keep-mounted`、`--no-replace`、`--skip-excel`、`--dry-run`。
+支持参数（透传给复用逻辑）：`--text`（自然语言）、`--path`（显式 NAS 路径）、`--brand`、`--category`、`--models`、`--models-file`、`--target-root`、`--include-buyer-show`、`--keep-mounted`、`--no-replace`、`--dry-run`。
 
-> 真实执行必须提供品牌 + 类目 + 型号（可经 `--text` 自然语言或显式参数）。无这些时 dry-run 安全跳过并提示。
+> 真实执行必须提供品牌 + 类目 + 型号，或直接给 `--path`。无这些时 dry-run 安全跳过并提示。
+> ⚠️ 2026-08-20 起不再生成「上架数据.xlsx」：只负责从 NAS 下载素材到本地产品库。
+
+## --path 显式路径引导（替代索引定位，2026-08-20 起）
+
+`--path` 直接从 NAS 素材根定位源目录，**不再依赖本地索引**，支持两种写法自动识别：
+
+- 短路径：`苏泊尔/按摩靠垫/K4` —— 品牌自动匹配目录（`苏泊尔` → `4.苏泊尔`），也支持 `4.苏泊尔/按摩靠垫/K4`。
+- 完整路径：`产品资料（运营）/1.产品资料/4.苏泊尔/按摩靠垫/K4（K3、K4）` 或挂载点绝对路径。
+
+型号目录带括号/别名（如实际目录 `K4（K3、K4)`）时写简写 `K4` 也能模糊命中（前缀优先、包含次之，全角/半角自动归一化）。
 
 ## 业务目标
 
@@ -64,12 +75,11 @@ _详见 `01-工作流/company_nas_listing.md` 人工描述区域_
 
 | step | 作用 | dry-run 行为 |
 |------|------|--------------|
-| `check_inputs` | 解析参数（含自然语言）、校验品牌/类目/型号 | 缺参数时安全跳过 |
+| `check_inputs` | 解析参数（含自然语言/`--path`）、校验品牌/类目/型号 | 缺参数时安全跳过 |
 | `parse_listing_request` | 解析型号规格（`load_models`） | 只解析 |
-| `search_nas_index` | 挂载 NAS + 索引定位源目录 + 选材计数（索引加速 / 实时回退） | 只读预览 |
+| `search_nas_source` | 挂载 NAS + 路径定位源目录 + 实时选材计数（WebDAV 并发） | 只读预览 |
 | `copy_product_assets` | 复制素材到目标目录（`copy_product`） | **跳过：不复制/移动任何文件** |
-| `build_listing_data` | 匹配聚水潭 + 生成上架数据 Excel（「天猫搜索标题」按类目+品牌从标题库随机取） | **跳过：不生成/覆盖 Excel** |
-| `collect_artifacts` | 校验产出、收尾卸载 NAS | 卸载 + 汇总 |
+| `collect_artifacts` | 校验产出（素材合法性/买家秀）、收尾卸载 NAS | 卸载 + 汇总 |
 
 ## 依赖能力
 
