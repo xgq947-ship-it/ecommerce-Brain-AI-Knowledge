@@ -35,7 +35,8 @@ jst
 - 每个 request：`request_id / date / shop / workbook_key / targets`。
 - 每个 target：`config_id / sheet_name / product_codes`。
 - `--workbook-registry`：可选覆盖本地工作簿注册表。
-- `--field-map`、`--backup-dir`：可选覆盖字段映射和备份目录。
+- `--field-map`：可选覆盖字段映射。
+- `--backup-dir`：仅为旧命令兼容而保留，现已忽略，不生成持久备份。
 
 工作簿 Key 在 `运营自动化工具/config/hot_sales_finance_workbooks.json` 注册，只允许映射到桌面下的 `.xlsx` 文件。以后新增店铺工作簿只登记 Key 和文件名，无需修改 workflow。
 
@@ -54,6 +55,8 @@ python3 run.py workflow jst_hot_sales_finance_fill --request-file <config.json> 
 python3 run.py workflow jst_hot_sales_finance_fill --request-file <config.json> --execute
 ```
 
+Hermes 定时任务每天先读取飞书配置并生成昨天日期的请求文件，再在业务目录执行第二条命令。调试只执行第一条命令。`run.py` 会自动切换到业务层 `.venv`。
+
 ## 执行流程
 
 | Step | 说明 |
@@ -61,7 +64,7 @@ python3 run.py workflow jst_hot_sales_finance_fill --request-file <config.json> 
 | `check_inputs` | 校验请求 schema、配置指纹、工作簿 Key、字段映射、子表和日期行 |
 | `fetch_profit_rows` | 按 request/target 经 Ops-Cli 查询商品利润 |
 | `prepare_write` | 校验字段和异常行，按子表聚合接口返回行 |
-| `write_workbook` | 全部工作簿先生成临时文件并复验，再备份和原子替换；中途失败回滚 |
+| `write_workbook` | 全部工作簿先生成临时文件并复验，再原子替换；中途失败使用瞬时回滚副本恢复 |
 
 ## 写入与公式规则
 
@@ -69,7 +72,7 @@ python3 run.py workflow jst_hot_sales_finance_fill --request-file <config.json> 
 
 ## 输出
 
-请求快照登记 `config_snapshot` Artifact；每个工作簿分别登记 `output` 和 `backup` Artifact，并记录 request、日期、店铺、工作簿 Key、配置指纹和执行指纹。
+请求快照登记 `config_snapshot` Artifact；每个工作簿只登记 `output` Artifact，并记录 request、日期、店铺、工作簿 Key、配置指纹和执行指纹。不再登记或保留 `backup` Artifact。
 
 ## 安全边界
 
@@ -77,7 +80,7 @@ python3 run.py workflow jst_hot_sales_finance_fill --request-file <config.json> 
 - 真实查询与写表必须显式传 `--execute`。
 - workflow 不含平台 URL、Cookie、Token、浏览器或飞书访问逻辑。
 - 工作簿 Key 未注册、子表不存在、无数据、必需字段缺失或命中幽灵行规则时整体失败。
-- 多工作簿写入采用准备、复验、备份、原子替换、失败回滚。
+- 多工作簿写入采用准备、复验、瞬时回滚副本、原子替换、失败恢复；瞬时副本在成功或失败后都会删除，不形成持久备份。
 
 ## 依赖能力
 
@@ -92,7 +95,7 @@ python3 run.py workflow jst_hot_sales_finance_fill --request-file <config.json> 
 
 ## 验证状态
 
-2026-08-24 已用 Hermes 的 2026-08-23 配置真实执行：2 个店铺、2 个工作簿、6 个财务子表全部写入成功，共写 84 个输入单元格；两个工作簿均生成备份，目标行数据、公式和渲染通过复验。业务层全量 574 项测试通过。
+2026-08-24 已用 Hermes 的 2026-08-23 配置真实执行：2 个店铺、2 个工作簿、6 个财务子表全部写入成功，共写 84 个输入单元格；目标行数据、公式和渲染通过复验。取消持久备份后，事务回滚和无残留临时副本测试通过，业务层全量 576 项测试通过。
 
 ## 已知问题
 
@@ -104,7 +107,7 @@ python3 run.py workflow jst_hot_sales_finance_fill --request-file <config.json> 
 
 ## Hermes
 
-该 workflow 不在 `HERMES_AUTO_SAFE` 白名单。Hermes 可生成请求并先运行 dry-run；真实写表需用户明确授权并传 `--execute`。
+该 workflow 不在 `HERMES_AUTO_SAFE` 白名单。Hermes 可生成请求并先运行 dry-run；定时任务获得用户授权后以 `--execute` 直接更新工作簿。应检查 stdout JSON 的 `status`：成功时读取 `outputs.workbooks` 和 `output` Artifact，失败时读取 `errors`，不要无条件重试。
 
 ## Codex
 
