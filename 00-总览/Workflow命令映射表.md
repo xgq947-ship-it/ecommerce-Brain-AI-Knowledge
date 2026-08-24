@@ -16,7 +16,7 @@ source: ai-updated
 
 由 `scripts/gen_workflow_dispatch.py` 从各 workflow 文件 frontmatter 确定性生成，请勿手改本区。
 
-## 全量派发表（共 36 个）
+## 全量派发表（共 37 个）
 
 | 中文名 | workflow_id | 平台 | 状态 | dry-run 命令 | 真实执行 | Hermes |
 |---|---|---|---|---|---|---|
@@ -27,6 +27,7 @@ source: ai-updated
 | 更新公司网盘索引 | `company_nas_index` | local/nas | active | `python3 run.py 更新公司网盘索引 --dry-run` | `python3 run.py 更新公司网盘索引` | ✅ 可自动调用 |
 | 公司网盘下载产品 | `company_nas_listing` | local/nas | active | `python3 run.py workflow company_nas_listing --path 苏泊尔/按摩靠垫/K4 --dry-run` | 去掉 --dry-run | ✅ 可自动调用 |
 | 聚水潭刷单报销工单 | `jst_brush_reimburse_workorder` | jst | active | `python3 run.py 刷单报销登记 --dry-run` | `python3 run.py 刷单报销登记` | ✅ 可自动调用 |
+| 爆款财务数据自动填写 | `jst_hot_sales_finance_fill` | jst | active | `python3 run.py workflow jst_hot_sales_finance_fill --dry-run` | `python3 run.py workflow jst_hot_sales_finance_fill --execute` | ⚠️ 需确认 |
 | 按摩椅订单自动备注 | `jst_massage_chair_order_remark` | jst | active | `python3 run.py 按摩椅订单自动备注 --dry-run` | `python3 run.py 按摩椅订单自动备注 --execute` | ✅ 可自动调用 |
 | 聚水潭订单换货补发 | `jst_order_exchange_resend` | jst | active | `python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode exchange --sku-code 商品编码 --dry-run` | `python3 run.py workflow jst_order_exchange_resend --order-no 订单号 --mode exchange --sku-code 商品编码 --execute --confirm-order-no 订单号` | ✅ 可自动调用 |
 | 聚水潭发票工单 | `jst_order_invoice_workorder` | jst | active | `python3 run.py workflow jst_order_invoice_workorder --dry-run --outer-order-id <订单号> --title <抬头> --tax-no <税号> --address <注册地址> --phone <注册电话> --bank <开户行> --bank-account <账号> --amount <金额>` | `python3 run.py workflow jst_order_invoice_workorder --outer-order-id <订单号> --title <抬头> --tax-no <税号> --address <注册地址> --phone <注册电话> --bank <开户行> --bank-account <账号> --amount <金额> --execute` | ✅ 可自动调用 |
@@ -102,6 +103,11 @@ source: ai-updated
 | 刷单报销登记 | `jst_brush_reimburse_workorder` |
 | 聚水潭刷单报销工单 | `jst_brush_reimburse_workorder` |
 | 运营特殊单报销打款 | `jst_brush_reimburse_workorder` |
+| jst_hot_sales_finance_fill | `jst_hot_sales_finance_fill` |
+| 昨日爆款财务数据填写 | `jst_hot_sales_finance_fill` |
+| 爆款数据登记表填写 | `jst_hot_sales_finance_fill` |
+| 爆款财务数据自动填写 | `jst_hot_sales_finance_fill` |
+| 聚水潭商品利润填表 | `jst_hot_sales_finance_fill` |
 | jst_massage_chair_order_remark | `jst_massage_chair_order_remark` |
 | 按摩椅订单自动备注 | `jst_massage_chair_order_remark` |
 | jst_order_exchange_resend | `jst_order_exchange_resend` |
