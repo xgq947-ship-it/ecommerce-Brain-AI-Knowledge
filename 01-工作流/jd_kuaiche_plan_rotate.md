@@ -42,7 +42,7 @@ python3 run.py workflow jd_kuaiche_plan_rotate --execute
 
 ## 业务目标
 
-管理单个工具创建的京东快车计划：创建并启用，按小时读取总订单行；达到配置阈值后先保存最终指标，再安全删除并换名重建。workflow 单次执行不驻留，调度由外层负责。
+管理单个工具创建的京东快车计划：创建并启用，按小时读取总订单行；达到配置阈值后先保存最终指标，再安全删除并换名重建。workflow 单次执行不驻留，调度由外层负责；多 SKU 由 `jd_kuaiche_plan_rotate_batch` 逐项复用本流程。
 
 ## 执行流程（Steps）
 
@@ -76,7 +76,7 @@ python3 run.py workflow jd_kuaiche_plan_rotate --execute
 
 ## 配置与 Artifact
 
-默认配置为 `运营自动化工具/config/jd_kuaiche_rotate.json`。默认 state 位于被 gitignore 的 `运营自动化工具/data/jd/kuaiche_rotate_state.json`，记录当前计划、轮次、当日花费和 `history[].final_metrics`。真实写入 state 时登记 `type=json / role=rotation_state / platform=jd` Artifact。
+默认配置为 `运营自动化工具/config/jd_kuaiche_rotate.json`。默认 state 位于被 gitignore 的 `运营自动化工具/data/jd/kuaiche_rotate_state.json`，记录当前计划、轮次、当日花费、最近执行时间和 `history[].final_metrics`。真实写入 state 时登记 `type=json / role=rotation_state / platform=jd` Artifact。
 
 ## 依赖能力
 

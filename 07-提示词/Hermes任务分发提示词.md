@@ -59,6 +59,7 @@ ROI → python3 run.py workflow tmcs_sku_roi
 备注 / 按摩椅 → python3 run.py workflow jst_massage_chair_order_remark
 推广计划 / 智多星 → python3 run.py workflow tmcs_zdx_fullsite_plan_create
 优先推广 / 猫超推广清单建计划 / 猫超智多星批量建计划 → python3 run.py workflow tmcs_priority_promotion_plan_create --month 2026-05 --daily-budget 100 --dry-run
+京东快车批量轮换 / 京准通快车批量轮换 → python3 run.py workflow jd_kuaiche_plan_rotate_batch --request-file <request.json> --dry-run
 ```
 
 <!-- AUTO-GENERATED:END -->
