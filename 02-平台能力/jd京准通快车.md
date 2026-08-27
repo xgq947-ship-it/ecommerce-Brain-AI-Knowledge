@@ -1,7 +1,7 @@
 ---
 type: platform
 status: active
-updated: 2026-08-26
+updated: 2026-08-27
 source: ai-updated
 platform: jd
 ---
@@ -40,7 +40,7 @@ ops --json jd kuaiche plan delete --plan-id <ID> --expected-plan-name <AUTO_名�
 
 生产创建以当前官方表单为请求体来源：选择 SKU，设置日预算、目标成交成本和计划名，在路由层截获并终止官方创建请求；平台此时没有收到写入。Ops-Cli 校验捕获 body 后，在同一页面生成新签名并单次重放创建，再按需启用。
 
-商品与类目定向是可选项；当前官方默认表单不选择这两类定向。创建提交前强制核对计划名、预算、目标成交成本、SKU、关键词和必需策略票据。
+官方表单选品后会自动加入关键词、定向商品和定向类目。Ops-Cli 截获官方请求体后、真正 HTTP 提交前，固定将 `adGroupCreateCommand.keywordList` 与 `commodityDeliveryList` 清空，等价于页面分别执行两次“清空已选”并确认；单 SKU 与批量 workflow 无需新增配置。创建提交前强制核对计划名、预算、目标成交成本、SKU、两个数组均为空以及必需策略票据。
 
 ## 状态与删除保护
 
@@ -56,6 +56,6 @@ ops --json jd kuaiche plan delete --plan-id <ID> --expected-plan-name <AUTO_名�
 
 ## 已验证
 
-2026-08-26 已完成真实创建、自动启用、状态与预算回读、零指标订单读取、安全删除及删除后精确查无残留。具体接口契约见主仓库 `Ops-Cli/docs/jd_kuaiche_http.md`。
+2026-08-26 已完成真实创建、自动启用、状态与预算回读、零指标订单读取、安全删除及删除后精确查无残留。2026-08-27 已用真实 SKU 完成无写入 HTTP 预览，确认待提交请求中的关键词、定向商品和定向类目数量均为 0。具体接口契约见主仓库 `Ops-Cli/docs/jd_kuaiche_http.md`。
 
 <!-- AUTO-GENERATED:END -->

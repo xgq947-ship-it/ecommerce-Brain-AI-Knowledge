@@ -1,7 +1,7 @@
 ---
 type: workflow
 status: active
-updated: 2026-08-26
+updated: 2026-08-27
 source: ai-updated
 workflow_id: jd_kuaiche_plan_rotate
 cn_name: "京东快车推广轮换"
@@ -70,6 +70,7 @@ python3 run.py workflow jd_kuaiche_plan_rotate --execute
 - `--dry-run` 不启动浏览器、不访问京东、不创建、启用、删除计划，也不写 state。
 - 删除必须同时满足：ID 存在、平台名称与预期名称完全一致、名称以 `AUTO_` 开头。
 - 创建与删除写请求永不自动重试；连续 3 个名称冲突后停止。
+- 创建请求提交前由 Ops-Cli 固定清空系统默认关键词、定向商品和定向类目；单 SKU 与批量入口无需新增配置。
 - 创建成功但自动启用失败时保留已建计划并返回 warning，不执行补偿删除。
 - workflow 不含平台 URL、Cookie、Token、签名、Selector、Playwright 或 CDP；平台交互只经 `clients/ops_cli_client.py`。
 - workflow 不直接发通知，只输出 `should_notify` 与 `notify_content`，由外层 watchdog 投递。
@@ -94,7 +95,7 @@ python3 run.py workflow jd_kuaiche_plan_rotate --execute
 
 ## 已验证
 
-2026-08-26 已用真实测试参数完成创建、自动启用、列表回读、订单指标读取、三重保护删除和删除后精确查无残留的完整闭环。
+2026-08-26 已用真实测试参数完成创建、自动启用、列表回读、订单指标读取、三重保护删除和删除后精确查无残留的完整闭环。2026-08-27 已用真实 SKU 完成无写入 HTTP 预览，确认创建请求默认清空关键词和全部商品/类目定向。
 
 ## Hermes 调用建议
 
