@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-08-28
+updated: 2026-08-29
 source: auto-generated
 ---
 
@@ -52,6 +52,7 @@ AI Agent 进入本目录时，先读 `AGENTS.md` 和 `KNOWLEDGE_INDEX.md`，再�
 | Codex 开发 | `03-SOP/Codex开发交付SOP.md` |
 | 了解架构原理 | `04-项目文档/架构分层说明.md` |
 | dry-run 规范 | `04-项目文档/干跑规范.md` |
+| Hermes 运行提示词底稿 | `07-提示词/Hermes提示词底稿索引.md` |
 
 ## 源项目位置
 
@@ -74,4 +75,4 @@ python3 scripts/gen_workflow_dispatch.py        # 重新生成派发表
 python3 scripts/validate_ai_knowledge_base.py   # 校验（含新鲜度 + 分类闸门）
 ```
 
-最后同步时间：2026-08-28
+最后同步时间：2026-08-29

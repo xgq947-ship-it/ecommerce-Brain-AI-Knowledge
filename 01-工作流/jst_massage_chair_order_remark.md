@@ -1,7 +1,7 @@
 ---
 type: workflow
 status: active
-updated: 2026-06-22
+updated: 2026-08-29
 source: ai-updated
 workflow_id: jst_massage_chair_order_remark
 cn_name: "按摩椅订单自动备注"
@@ -41,7 +41,14 @@ python3 run.py workflow jst_massage_chair_order_remark --dry-run
 
 ## 业务目标
 
-_详见 `01-工作流/jst_massage_chair_order_remark.md` 人工描述区域_
+默认查询今天和昨天两天内、符合配置店铺/状态/关键词的聚水潭订单，结合本地按摩椅资料表生成备注；只有显式 `--execute` 才写备注，并把「异常状态 + 本次成功备注」的订单转回正常单。
+
+## 输入
+
+- 默认配置：`运营自动化工具/config/jst_massage_chair_order_remark.json`，字段为 `shop_name / status / keyword`。
+- 配置缺失时使用内置默认值；命令行 `--shop-name / --status / --keyword` 可临时覆盖。
+- 未传 `--date` 时查今天和昨天；显式传入时只查该日。
+- 资料表路径使用 `config_loader` 的 `massage_chair_mapping_file` 锚点配置。
 
 ## 执行流程（Steps）
 
@@ -57,12 +64,27 @@ _详见 `01-工作流/jst_massage_chair_order_remark.md` 人工描述区域_
 
 ## 依赖能力
 
-_详见 `01-工作流/jst_massage_chair_order_remark.md` 人工描述区域_
+- `ops --json jst order query`
+- `ops --json jst order remark --execute`
+- `ops --json jst order normalize --execute`
+- 本地按摩椅资料表
 
 ## 相关文件
 
 - `运营自动化工具/workflows/jst_massage_chair_order_remark/`
 - `运营自动化工具/tasks/jst_massage_chair_order_remark/task.yaml`
+
+## 输出
+
+输出备注计划、跳过原因和执行汇总，包括 `abnormal_remarked_count / normalized_count / normalize_failed_count`。
+
+## 已知问题
+
+商品编码无法在资料表明确匹配、订单已有备注或缺少编码时会跳过，不做猜测性备注。
+
+## 下次优化
+
+店铺、状态和关键词继续由配置文件维护；不要把生产筛选条件写死回 workflow。
 
 ## Hermes 调用建议
 

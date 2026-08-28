@@ -2,7 +2,7 @@
 type: overview
 status: active
 platform: all
-updated: 2026-06-03
+updated: 2026-08-29
 source: ai-updated
 ---
 
@@ -64,6 +64,7 @@ Hermes 在执行任何以下任务前，必须重新读取 AI Knowledge Base，�
 - `scripts/sync_ai_knowledge_base.py` 只作为 legacy / fallback
 - 不要只凭历史 memory 直接执行旧命令
 - 如果 memory 与知识库冲突，以知识库为准
+- 涉及爆款财务在线表格时，先读 `01-工作流/jst_hot_sales_finance_fill.md` 与 `07-提示词/Hermes提示词底稿索引.md`；外层只搬运 workflow 输出，不重算业务列
 
 ## 知识库维护
 
