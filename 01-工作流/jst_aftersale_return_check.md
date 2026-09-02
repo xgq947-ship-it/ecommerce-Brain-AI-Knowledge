@@ -33,13 +33,16 @@ jst
 `jst_aftersale_return_check`, `聚水潭售后退货判定`, `售后退货退回仓库`, `退货退回仓库判定`, `判断退货退回仓库`
 
 ```bash
-# 沃瑞店 卖家已收到退货 的退货退回仓库判定（输出逐单判定 + CSV）
+# 单查：按订单号判断这一单退货成功/失败（订单原商品编码自动识别，无需手输）
+python3 run.py workflow jst_aftersale_return_check --order-id 260825-127596040601301
+# 单查：按退货快递单号
+python3 run.py workflow jst_aftersale_return_check --return-no 777441210741435
+
+# 批量：沃瑞店 卖家已收到退货 的退货退回仓库判定（输出逐单判定 + CSV）
 python3 run.py workflow jst_aftersale_return_check
 
-# 中文入口
-python3 run.py 聚水潭售后退货判定
-
-# 查全部店铺 / 全部货物状态
+# 中文入口 / 查全部店铺 / 全部货物状态
+python3 run.py 聚水潭售后退货判定 --order-id 260825-127596040601301
 python3 run.py workflow jst_aftersale_return_check --shop 全部 --good-status 全部
 ```
 
@@ -58,6 +61,8 @@ python3 run.py workflow jst_aftersale_return_check --shop 全部 --good-status �
 
 | 参数 | 规则 |
 |------|------|
+| `--order-id` | 按线上订单号单查（不限店铺/状态，返回退货成功/退货失败；订单原编码自动识别） |
+| `--return-no` | 按退货快递单号单查 |
 | `--shop` | 店铺（key/店铺名/shop_id；默认沃瑞；传 all/全部 查全部店铺） |
 | `--good-status` | 货物状态过滤（默认「卖家已收到退货」；传 all/全部 不过滤） |
 | `--limit` | 最多返回条数（0=不限） |
