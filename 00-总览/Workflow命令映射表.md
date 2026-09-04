@@ -16,7 +16,7 @@ source: ai-updated
 
 由 `scripts/gen_workflow_dispatch.py` 从各 workflow 文件 frontmatter 确定性生成，请勿手改本区。
 
-## 全量派发表（共 45 个）
+## 全量派发表（共 46 个）
 
 | 中文名 | workflow_id | 平台 | 状态 | dry-run 命令 | 真实执行 | Hermes |
 |---|---|---|---|---|---|---|
@@ -48,6 +48,8 @@ source: ai-updated
 | 聚水潭商品维度利润查询 | `jst_tmcs_shop_product_sales_analysis` | jst | active | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --shop worui --date YYYY-MM-DD --product-code 商品编码 --dry-run` | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --shop worui --date YYYY-MM-DD --product-code 商品编码 --execute` | ✅ 可自动调用 |
 | 买家秀文件整理 | `organize_buyer_show` | local | active | `python3 run.py workflow organize_buyer_show --path XXX --dry-run` | `python3 run.py 买家秀文件整理 --path XXX --execute` | ⚠️ 需确认 |
 | 拼多多每日趋势与降价建议 | `pdd_daily_trend_recommendation` | pdd | active | `python3 run.py 拼多多每日降价建议 --simulate-rising --dry-run` | `python3 run.py 拼多多每日降价建议 --notify` | ✅ 可自动调用 |
+| 拼多多商品数据查询 | `pdd_goods_data_query` | pdd | active | `python3 run.py 拼多多商品数据查询 --goods-id 993378518512 --dry-run` | `python3 run.py 拼多多商品数据查询 --goods-id 993378518512` | ⚠️ 需确认 |
+| 拼多多推广保本测算 | `pdd_promotion_breakeven` | local | active | `python3 run.py 拼多多推广保本测算 --price 111 --cost 55 --refund-rate 0.5 --dry-run` | `python3 run.py 拼多多推广保本测算 --price 111 --cost 55 --refund-rate 0.5` | ⚠️ 需确认 |
 | 失败任务重试队列 | `retry_queue` | local | active | `python3 run.py 查看失败任务` | `python3 run.py 查看失败任务 <id> --execute` | ✅ 可自动调用 |
 | 营业额查询 | `revenue_query` | jst | active | `python3 run.py workflow revenue_query --dry-run` | `python3 run.py workflow revenue_query` | ✅ 可自动调用 |
 | 猫超账单整理 | `tmall_monthly_bill` | tmcs | active | `python3 run.py 猫超账单整理 --dry-run` | `python3 run.py 猫超账单整理` | ✅ 可自动调用 |
@@ -61,7 +63,6 @@ source: ai-updated
 | 猫超优先推广自动建计划 | `tmcs_priority_promotion_plan_create` | tmcs | active | `python3 run.py 猫超优先推广自动建计划 --month 2026-05 --daily-budget 100 --dry-run` | `python3 run.py 猫超优先推广自动建计划 --month 2026-05 --daily-budget 100 --execute` | ⚠️ 需确认 |
 | 猫超商品编码查询 | `tmcs_product_code_lookup` | local | active |  |  | ✅ 可自动调用 |
 | 猫超库存实时监测 | `tmcs_realtime_inventory_watch` | tmcs | active | `python3 run.py 猫超库存实时监测 --dry-run` | `python3 run.py 猫超库存实时监测 --output <桌面路径>` | ✅ 可自动调用 |
-| 猫超单品ROI测算 | `tmcs_sku_roi` | local | active | `python3 run.py 猫超单品ROI测算 --sku-code XXX --dry-run` | `python3 run.py 猫超单品ROI测算 --sku-code XXX` | ✅ 可自动调用 |
 | 猫超商品信息同步聚水潭 | `tmcs_sync_jst_shop_goods` | multi | active | `python3 run.py 猫超商品同步聚水潭 --item-ids XXX --dry-run` | `python3 run.py 猫超商品同步聚水潭 --item-ids XXX --import-jst --import-mode cover` | ✅ 可自动调用 |
 | 猫超XP工单监控 | `tmcs_xp_workorder_watch` | tmcs | active | `python3 run.py 猫超工单监控 --dry-run` | `python3 run.py 猫超工单监控` | ✅ 可自动调用 |
 | 创建智多星全站推广计划 | `tmcs_zdx_fullsite_plan_create` | tmcs | active | `python3 run.py 创建智多星全站推广计划 --item-id XXX --daily-budget 100 --dry-run` | 需 --execute --confirm-plan-name XXX | ✅ 可自动调用 |
@@ -227,6 +228,16 @@ source: ai-updated
 | 拼多多每日调价建议 | `pdd_daily_trend_recommendation` |
 | 拼多多每日趋势 | `pdd_daily_trend_recommendation` |
 | 拼多多每日降价建议 | `pdd_daily_trend_recommendation` |
+| pdd_goods_data_query | `pdd_goods_data_query` |
+| 拼多多商品ID查询 | `pdd_goods_data_query` |
+| 拼多多商品数据 | `pdd_goods_data_query` |
+| 拼多多商品数据查询 | `pdd_goods_data_query` |
+| 拼多多商品经营数据 | `pdd_goods_data_query` |
+| 拼多多查商品数据 | `pdd_goods_data_query` |
+| pdd_promotion_breakeven | `pdd_promotion_breakeven` |
+| 拼多多保本测算 | `pdd_promotion_breakeven` |
+| 拼多多推广保本测算 | `pdd_promotion_breakeven` |
+| 推广保本测算 | `pdd_promotion_breakeven` |
 | retry_queue | `retry_queue` |
 | 查看失败任务 | `retry_queue` |
 | 查看重试队列 | `retry_queue` |
@@ -284,8 +295,6 @@ source: ai-updated
 | 猫超库存实时监测 | `tmcs_realtime_inventory_watch` |
 | 猫超库存风险监测 | `tmcs_realtime_inventory_watch` |
 | 聚水潭猫超库存对比 | `tmcs_realtime_inventory_watch` |
-| tmcs_sku_roi | `tmcs_sku_roi` |
-| 猫超单品ROI测算 | `tmcs_sku_roi` |
 | tmcs_sync_jst_shop_goods | `tmcs_sync_jst_shop_goods` |
 | 平台商品ID同步聚水潭 | `tmcs_sync_jst_shop_goods` |
 | 推广商品同步聚水潭 | `tmcs_sync_jst_shop_goods` |

@@ -1,16 +1,19 @@
 ---
 type: workflow
-status: active
-updated: 2026-07-04
-source: auto-generated
+status: archived
+updated: 2026-09-04
+source: ai-updated
 workflow_id: tmcs_sku_roi
 cn_name: "猫超单品ROI测算"
 platform: "local"
-hermes_auto: true
-dry_run_cmd: "python3 run.py 猫超单品ROI测算 --sku-code XXX --dry-run"
-run_cmd: "python3 run.py 猫超单品ROI测算 --sku-code XXX"
+hermes_auto: false
+dry_run_cmd: "已废弃，见 pdd_promotion_breakeven"
+run_cmd: "已废弃，见 pdd_promotion_breakeven"
 triggers: ["tmcs_sku_roi", "猫超单品ROI测算"]
 ---
+
+> ⚠️ 2026-09-04 归档：原「猫超单品ROI测算」命令已被 `pdd_promotion_breakeven`（拼多多推广保本测算）取代。
+> `workflows/tmcs_sku_roi/` 目录仅保留 `excel_lookup.py` / `roi_calculator.py` 供 `tmcs_zdx_fullsite_plan_create` 复用，不再是独立 workflow。
 
 # tmcs_sku_roi — 猫超单品 ROI 测算
 
