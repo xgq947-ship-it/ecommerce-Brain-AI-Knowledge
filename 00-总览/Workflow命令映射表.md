@@ -16,7 +16,7 @@ source: ai-updated
 
 由 `scripts/gen_workflow_dispatch.py` 从各 workflow 文件 frontmatter 确定性生成，请勿手改本区。
 
-## 全量派发表（共 46 个）
+## 全量派发表（共 47 个）
 
 | 中文名 | workflow_id | 平台 | 状态 | dry-run 命令 | 真实执行 | Hermes |
 |---|---|---|---|---|---|---|
@@ -50,6 +50,7 @@ source: ai-updated
 | 拼多多每日趋势与降价建议 | `pdd_daily_trend_recommendation` | pdd | active | `python3 run.py 拼多多每日降价建议 --simulate-rising --dry-run` | `python3 run.py 拼多多每日降价建议 --notify` | ✅ 可自动调用 |
 | 拼多多商品数据查询 | `pdd_goods_data_query` | pdd | active | `python3 run.py 拼多多商品数据查询 --goods-id 993378518512 --dry-run` | `python3 run.py 拼多多商品数据查询 --goods-id 993378518512` | ⚠️ 需确认 |
 | 拼多多推广保本测算 | `pdd_promotion_breakeven` | local | active | `python3 run.py 拼多多推广保本测算 --price 111 --cost 55 --refund-rate 0.5 --dry-run` | `python3 run.py 拼多多推广保本测算 --price 111 --cost 55 --refund-rate 0.5` | ⚠️ 需确认 |
+| 拼多多登录态监控 | `pdd_session_watch` | pdd | active | `python3 run.py 拼多多登录态监控 --dry-run` | `python3 run.py workflow pdd_session_watch --notify` | ✅ 可自动调用 |
 | 失败任务重试队列 | `retry_queue` | local | active | `python3 run.py 查看失败任务` | `python3 run.py 查看失败任务 <id> --execute` | ✅ 可自动调用 |
 | 营业额查询 | `revenue_query` | jst | active | `python3 run.py workflow revenue_query --dry-run` | `python3 run.py workflow revenue_query` | ✅ 可自动调用 |
 | 猫超账单整理 | `tmall_monthly_bill` | tmcs | active | `python3 run.py 猫超账单整理 --dry-run` | `python3 run.py 猫超账单整理` | ✅ 可自动调用 |
@@ -238,6 +239,11 @@ source: ai-updated
 | 拼多多保本测算 | `pdd_promotion_breakeven` |
 | 拼多多推广保本测算 | `pdd_promotion_breakeven` |
 | 推广保本测算 | `pdd_promotion_breakeven` |
+| pdd_session_watch | `pdd_session_watch` |
+| 拼多多会话监控 | `pdd_session_watch` |
+| 拼多多登录态检查 | `pdd_session_watch` |
+| 拼多多登录态监控 | `pdd_session_watch` |
+| 拼多多登录监控 | `pdd_session_watch` |
 | retry_queue | `retry_queue` |
 | 查看失败任务 | `retry_queue` |
 | 查看重试队列 | `retry_queue` |
