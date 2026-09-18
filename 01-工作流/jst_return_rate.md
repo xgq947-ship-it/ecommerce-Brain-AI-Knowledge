@@ -46,7 +46,7 @@ python3 run.py workflow jst_return_rate --sku SUAMZKBL901 --shop suborpdd --dry-
 ## 业务目标
 
 替代手工「订单页组合查询 → 导出订单 → Excel 筛订单退款金额 → 计算器」流程：
-按下单时间 + 商品编码 + 店铺统计已发货订单的退货率，输出总体与按商品编码的退货率及订单明细 xlsx。
+按下单时间 + 商品编码（支持多个）+ 店铺统计已发货订单的退货率，只输出一张结果表：每个商品编码的发货单数 / 退货单数 / 退货率 + 合计（合计按订单去重），不生成文件。
 
 ## 判定口径
 
@@ -56,26 +56,22 @@ python3 run.py workflow jst_return_rate --sku SUAMZKBL901 --shop suborpdd --dry-
 | 刷单 | 排除黑色标、黄色旗帜 |
 | 退款金额 | 订单明细退款状态为「等待线上退款操作 / 退款成功」等的商品金额合计；「退款关闭」不算 |
 | 退货 | 退款金额 ≥ 付款金额 × 50%（`--min-refund-ratio`）；低于阈值为部分退款，不计入 |
-| 退货进度 | 订单备注含「(收)」= 已入库；否则 = 在退路上。两者都计入退货 |
 
 ## 参数规则
 
 | 参数 | 规则 |
 |------|------|
-| `--sku` | 商品编码，逗号分隔或重复传入（必填）；组合装编码不自动展开，需要就显式传入 |
+| `--sku` | 商品编码，支持多个：逗号分隔或重复传入（必填）；组合装编码不自动展开，需要就显式传入 |
 | `--shop` | 店铺 key / shop_id / 店铺名（必填，如 `suborpdd`） |
 | `--begin` / `--end` | 下单时间 YYYY-MM-DD，默认本月 1 号 ~ 今天 |
 | `--min-refund-ratio` | 退货判定阈值，默认 0.5 |
-| `--output` | xlsx 路径（留空=runtime/artifacts/jst_return_rate/ 下自动命名） |
-| `--dry-run` | 干跑，不落盘 |
+| `--dry-run` | 干跑 |
 
 ## 执行流程（Steps）
 
 1. check_inputs — 解析参数、补默认日期
 2. fetch_orders — 调 `ops jst order return-rate`（只读；dry-run 不触发交互登录，平台不可达则 skip）
-3. calculate — `return_rate_calculator` 判定退货、计算总体/按编码退货率
-4. write_output — 写 xlsx（汇总 / 按商品编码 / 订单明细；dry-run 不落盘）
-5. collect_outputs — 汇总 `--json` 输出
+3. calculate — `return_rate_calculator` 判定退货，输出按编码 + 合计的结果表
 
 ## 依赖能力
 
@@ -90,8 +86,16 @@ python3 run.py workflow jst_return_rate --sku SUAMZKBL901 --shop suborpdd --dry-
 
 ## 输出
 
-- `order_count` / `return_count` / `return_rate`、`return_received_count`（已入库）、`return_in_transit_count`（在退路上）、`partial_refund_excluded_count`、`per_sku`
-- xlsx 产物：`runtime/artifacts/jst_return_rate/退货率_<店铺>_<起>_<止>_<时间戳>.xlsx`
+```
+| 商品编码 | 发货单数 | 退货单数 | 退货率 |
+|---|---|---|---|
+| SUAMZKBL901 | 319 | 120 | 37.62% |
+| SUAMZKBL801 | 87 | 31 | 35.63% |
+| SUAMZKBL701 | 288 | 129 | 44.79% |
+| 合计 | 694 | 280 | 40.35% |
+```
+
+- `--json` 中为 `outputs.结果`（逐行）与 `outputs.结果表`（表格文本），另有 `下单时间`、`店铺`；无文件产物
 
 ## 已知问题
 
