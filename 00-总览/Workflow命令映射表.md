@@ -16,7 +16,7 @@ source: ai-updated
 
 由 `scripts/gen_workflow_dispatch.py` 从各 workflow 文件 frontmatter 确定性生成，请勿手改本区。
 
-## 全量派发表（共 47 个）
+## 全量派发表（共 48 个）
 
 | 中文名 | workflow_id | 平台 | 状态 | dry-run 命令 | 真实执行 | Hermes |
 |---|---|---|---|---|---|---|
@@ -43,6 +43,7 @@ source: ai-updated
 | 聚水潭订单物流查询 | `jst_order_logistics` | jst | active | `python3 run.py workflow jst_order_logistics --dry-run --order-id XXX` | `python3 run.py 物流查询 --order-id XXX --output 结果.json` | ✅ 可自动调用 |
 | 聚水潭揽收监控 | `jst_pickup_watch` | jst | active | `python3 run.py 聚水潭揽收监控 --dry-run` | `python3 run.py 聚水潭揽收监控 --notify` | ✅ 可自动调用 |
 | 更新聚水潭商品资料 | `jst_product_sync` | jst | active | `python3 run.py 更新聚水潭资料 --dry-run` | `python3 run.py 更新聚水潭资料` | ✅ 可自动调用 |
+| 聚水潭退货率统计 | `jst_return_rate` | jst | active | `python3 run.py 计算退货率 --sku SUAMZKBL901,SUAMZKBL801,SUAMZKBL701 --shop suborpdd --dry-run` | `python3 run.py 计算退货率 --sku SUAMZKBL901,SUAMZKBL801,SUAMZKBL701 --shop suborpdd` | ⚠️ 需确认 |
 | 聚水潭店铺利润快照 | `jst_shop_profit_snapshot` | jst | active | `python3 run.py workflow jst_shop_profit_snapshot --dry-run` | `python3 run.py workflow jst_shop_profit_snapshot` | ✅ 可自动调用 |
 | 聚水潭短信验证码提交 | `jst_sms_verification_submit` | jst | active | `python3 run.py 聚水潭短信验证码提交 --code 1234 --dry-run` | `python3 run.py 聚水潭短信验证码提交 --code 1234 --execute` | ✅ 可自动调用 |
 | 聚水潭商品维度利润查询 | `jst_tmcs_shop_product_sales_analysis` | jst | active | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --shop worui --date YYYY-MM-DD --product-code 商品编码 --dry-run` | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --shop worui --date YYYY-MM-DD --product-code 商品编码 --execute` | ✅ 可自动调用 |
@@ -186,6 +187,12 @@ source: ai-updated
 | 订单揽收异常提醒 | `jst_pickup_watch` |
 | jst_product_sync | `jst_product_sync` |
 | 更新聚水潭资料 | `jst_product_sync` |
+| jst_return_rate | `jst_return_rate` |
+| 商品退货率 | `jst_return_rate` |
+| 查退货率 | `jst_return_rate` |
+| 聚水潭退货率 | `jst_return_rate` |
+| 计算退货率 | `jst_return_rate` |
+| 退货率统计 | `jst_return_rate` |
 | jst_shop_profit_snapshot | `jst_shop_profit_snapshot` |
 | 利润快照 | `jst_shop_profit_snapshot` |
 | 店铺利润 | `jst_shop_profit_snapshot` |
