@@ -16,7 +16,7 @@ source: ai-updated
 
 由 `scripts/gen_workflow_dispatch.py` 从各 workflow 文件 frontmatter 确定性生成，请勿手改本区。
 
-## 全量派发表（共 48 个）
+## 全量派发表（共 49 个）
 
 | 中文名 | workflow_id | 平台 | 状态 | dry-run 命令 | 真实执行 | Hermes |
 |---|---|---|---|---|---|---|
@@ -46,6 +46,7 @@ source: ai-updated
 | 聚水潭退货率统计 | `jst_return_rate` | jst | active | `python3 run.py 计算退货率 --sku SUAMZKBL901,SUAMZKBL801,SUAMZKBL701 --shop suborpdd --dry-run` | `python3 run.py 计算退货率 --sku SUAMZKBL901,SUAMZKBL801,SUAMZKBL701 --shop suborpdd` | ⚠️ 需确认 |
 | 聚水潭店铺利润快照 | `jst_shop_profit_snapshot` | jst | active | `python3 run.py workflow jst_shop_profit_snapshot --dry-run` | `python3 run.py workflow jst_shop_profit_snapshot` | ✅ 可自动调用 |
 | 聚水潭短信验证码提交 | `jst_sms_verification_submit` | jst | active | `python3 run.py 聚水潭短信验证码提交 --code 1234 --dry-run` | `python3 run.py 聚水潭短信验证码提交 --code 1234 --execute` | ✅ 可自动调用 |
+| 聚水潭商品库存分仓查询 | `jst_stock_by_warehouse` | jst | active | `python3 run.py 查商品库存 --sku SUJJPJA301 --dry-run` | `python3 run.py 查商品库存 --sku SUJJPJA301` | ⚠️ 需确认 |
 | 聚水潭商品维度利润查询 | `jst_tmcs_shop_product_sales_analysis` | jst | active | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --shop worui --date YYYY-MM-DD --product-code 商品编码 --dry-run` | `python3 run.py workflow jst_tmcs_shop_product_sales_analysis --shop worui --date YYYY-MM-DD --product-code 商品编码 --execute` | ✅ 可自动调用 |
 | 买家秀文件整理 | `organize_buyer_show` | local | active | `python3 run.py workflow organize_buyer_show --path XXX --dry-run` | `python3 run.py 买家秀文件整理 --path XXX --execute` | ⚠️ 需确认 |
 | 拼多多每日趋势与降价建议 | `pdd_daily_trend_recommendation` | pdd | active | `python3 run.py 拼多多每日降价建议 --simulate-rising --dry-run` | `python3 run.py 拼多多每日降价建议 --notify` | ✅ 可自动调用 |
@@ -217,6 +218,14 @@ source: ai-updated
 | 聚水潭短信验证 | `jst_sms_verification_submit` |
 | 聚水潭短信验证码提交 | `jst_sms_verification_submit` |
 | 聚水潭验证码提交 | `jst_sms_verification_submit` |
+| jst_stock_by_warehouse | `jst_stock_by_warehouse` |
+| 商品分仓库存 | `jst_stock_by_warehouse` |
+| 商品库存分仓 | `jst_stock_by_warehouse` |
+| 商品库存查询 | `jst_stock_by_warehouse` |
+| 查商品库存 | `jst_stock_by_warehouse` |
+| 查库存分仓 | `jst_stock_by_warehouse` |
+| 查询商品库存 | `jst_stock_by_warehouse` |
+| 查询商品库存情况 | `jst_stock_by_warehouse` |
 | jst_tmcs_shop_product_sales_analysis | `jst_tmcs_shop_product_sales_analysis` |
 | 猫超商品销售情况分析 | `jst_tmcs_shop_product_sales_analysis` |
 | 猫超店铺商品利润导出 | `jst_tmcs_shop_product_sales_analysis` |
