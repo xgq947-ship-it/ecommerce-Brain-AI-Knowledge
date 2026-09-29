@@ -16,7 +16,7 @@ source: ai-updated
 
 由 `scripts/gen_workflow_dispatch.py` 从各 workflow 文件 frontmatter 确定性生成，请勿手改本区。
 
-## 全量派发表（共 49 个）
+## 全量派发表（共 50 个）
 
 | 中文名 | workflow_id | 平台 | 状态 | dry-run 命令 | 真实执行 | Hermes |
 |---|---|---|---|---|---|---|
@@ -30,6 +30,7 @@ source: ai-updated
 | 京东快车批量推广轮换 | `jd_kuaiche_plan_rotate_batch` | jd | active | `python3 run.py workflow jd_kuaiche_plan_rotate_batch --request-file <request.json> --dry-run` | `python3 run.py workflow jd_kuaiche_plan_rotate_batch --request-file <request.json> --execute` | ⚠️ 需确认 |
 | 京东快车秒级监控 | `jd_kuaiche_plan_rotate_watch` | jd | active | `python3 run.py workflow jd_kuaiche_plan_rotate_watch --request-file <request.json> --dry-run` | `python3 run.py workflow jd_kuaiche_plan_rotate_watch --request-file <request.json> --execute` | ⚠️ 需确认 |
 | 聚水潭售后自动完成工单 | `jst_aftersale_auto_complete` | jst | active | `python3 run.py workflow jst_aftersale_auto_complete --dry-run` | `python3 run.py workflow jst_aftersale_auto_complete --execute --json` | ⚠️ 需确认 |
+| 聚水潭换货售后单 | `jst_aftersale_exchange` | jst | active | `python3 run.py 售后换货 --order-no <线上订单号> --dry-run` | `python3 run.py 售后换货 --order-no <线上订单号> --execute --confirm-order-no <线上订单号>` | ⚠️ 需确认 |
 | 聚水潭售后退货退回仓库判定 | `jst_aftersale_return_check` | jst | active | `python3 run.py workflow jst_aftersale_return_check --dry-run` | `python3 run.py workflow jst_aftersale_return_check` | ⚠️ 需确认 |
 | 聚水潭售后工单检测 | `jst_aftersales_workorder_scan` | jst | active | `python3 run.py workflow jst_aftersales_workorder_scan --dry-run` | `python3 run.py workflow jst_aftersales_workorder_scan` | ⚠️ 需确认 |
 | 聚水潭刷单报销工单 | `jst_brush_reimburse_workorder` | jst | active | `python3 run.py 刷单报销登记 --dry-run` | `python3 run.py 刷单报销登记` | ✅ 可自动调用 |
@@ -128,6 +129,12 @@ source: ai-updated
 | 售后自动完成工单 | `jst_aftersale_auto_complete` |
 | 聚水潭售后自动完成工单 | `jst_aftersale_auto_complete` |
 | 退回仓库自动完成工单 | `jst_aftersale_auto_complete` |
+| jst_aftersale_exchange | `jst_aftersale_exchange` |
+| 创建换货售后单 | `jst_aftersale_exchange` |
+| 售后换货 | `jst_aftersale_exchange` |
+| 换货售后单 | `jst_aftersale_exchange` |
+| 聚水潭售后换货 | `jst_aftersale_exchange` |
+| 聚水潭换货售后单 | `jst_aftersale_exchange` |
 | jst_aftersale_return_check | `jst_aftersale_return_check` |
 | 判断退货退回仓库 | `jst_aftersale_return_check` |
 | 售后退回仓库检测 | `jst_aftersale_return_check` |

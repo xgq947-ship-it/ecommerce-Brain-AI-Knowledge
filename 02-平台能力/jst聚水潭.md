@@ -1,7 +1,7 @@
 ---
 type: platform
 status: active
-updated: 2026-06-22
+updated: 2026-09-29
 source: ai-updated
 platform: jst
 ---
@@ -166,6 +166,17 @@ platform: jst
 | `ops --json jst order exchange-resend submit --order-no 订单号 --mode resend --execute --confirm-order-no 订单号` | 真实补发提交，必须二次确认订单号 |
 
 当前 confirmed 模板支持 `resend` 补发原订单商品。未传商品编码时，平台层默认从订单明细取原商品编码。`exchange` 已能学习真实换货创建链路并生成退货行 / 换货行草稿预览；没有 confirmed exchange 模板时，submit 会停在 `pending_confirmation`，不会创建换货单。聚水潭返回二次确认提示时不会默认强制重复创建。
+
+### 售后换货单（发货后换货）
+
+与上面的「订单换货 / 补发」不同：这里在订单上**创建换货售后单**（退货行 + 换货行），默认「创建并确认售后单」后聚水潭派生换货新订单。v1 只换同款，纯 HTTP。
+
+| 命令 | 说明 |
+|---|---|
+| `ops --json jst aftersale exchange preview --order-no 订单号` | 定位订单、列出已有售后单、生成换货明细与提交预览，不创建 |
+| `ops --json jst aftersale exchange submit --order-no 订单号 --execute --confirm-order-no 订单号` | 真实创建换货售后单（不可逆），必须二次确认订单号；订单已有换货记录时默认不强制，需显式 `--allow-duplicate` |
+
+平台层在 `Ops-Cli/src/ops_cli/platforms/jst/aftersale_exchange.py`：订单列表定位（排除换货 / 补发衍生单）→ `asv2.aspx` 取订单 KeyData 与 ViewState → `asv2_item.aspx` 取退货行、默认退货仓、问题类型 → 回调 `AddReturns` 生成换货行 → 回调 `Confirm` 创建。`Confirm` 首次返回 `IsSuccess=false` 的「提示:当前订单有过换货记录」是二次确认而非失败。
 
 ## SessionHub 恢复机制
 
