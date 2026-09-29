@@ -1,14 +1,14 @@
 ---
 type: workflow
 status: active
-updated: 2026-09-24
+updated: 2026-09-29
 source: ai-updated
 workflow_id: jst_order_invoice_workorder
 cn_name: "聚水潭发票工单"
 platform: jst
 hermes_auto: true
 dry_run_cmd: "python3 run.py workflow jst_order_invoice_workorder --dry-run --order-id <线上订单号> --title <抬头>"
-run_cmd: "python3 run.py workflow jst_order_invoice_workorder --order-id <线上订单号> --title <抬头> [--tax-no <税号>] --execute"
+run_cmd: "python3 run.py workflow jst_order_invoice_workorder --order-id <线上订单号> --title <抬头> [--tax-no <税号>] [--amount <开票金额>] --execute"
 triggers: ["jst_order_invoice_workorder", "聚水潭发票工单", "发票工单", "jst发票工单", "个人发票工单", "聚水潭个人发票工单", "jst个人发票工单", "个人发票"]
 ---
 
@@ -18,7 +18,7 @@ triggers: ["jst_order_invoice_workorder", "聚水潭发票工单", "发票工单
 
 ## 状态
 
-active（2026-09-24 重写：个人/公司抬头统一入口，替代旧的专票手填版）
+active（2026-09-24 重写：个人/公司抬头统一入口，替代旧的专票手填版；2026-09-29 起开票金额可用 --amount 覆盖）
 
 ## 所属平台
 
@@ -38,6 +38,8 @@ python3 run.py 发票工单 --order-id <线上订单号> --title <抬头>
 
 # 真实提交（个人抬头 → 普通电子发票）
 python3 run.py 发票工单 --order-id <线上订单号> --title <抬头> --execute
+# 指定开票金额（客户申请口径；写入工单「实付金额」字段，财务按此开票）
+python3 run.py 发票工单 --order-id <线上订单号> --title <抬头> --amount 221.40 --execute
 
 # 公司抬头（有税号）→ 专用发票
 python3 run.py 发票工单 --order-id <线上订单号> --title <公司抬头> --tax-no <税号> --execute
@@ -45,7 +47,7 @@ python3 run.py 发票工单 --order-id <线上订单号> --title <公司抬头> 
 
 ## 业务目标
 
-按订单号在聚水潭创建「发票.」工单。沿用新建工单页面的真实链路：订单自动带出店铺、商品编码、款式、数量、实付金额、下单时间、商品信息、收件人，调用方只需补发票抬头。开票金额固定按订单实付。
+按订单号在聚水潭创建「发票.」工单。沿用新建工单页面的真实链路：订单自动带出店铺、商品编码、款式、数量、实付金额、下单时间、商品信息、收件人，调用方只需补发票抬头。开票金额默认按订单实付，可用 `--amount` 指定客户申请口径（写入工单「实付金额」字段，财务按该字段开票）。
 
 ## 业务规则
 
@@ -68,11 +70,12 @@ python3 run.py 发票工单 --order-id <线上订单号> --title <公司抬头> 
 | `--tax-no` | 税号；有则按公司开专用发票 |
 | `--invoice-entity` | 可选，覆盖店铺映射 |
 | `--company-address` / `--company-bank` | 专票可选 |
+| `--amount` | 开票金额（客户申请口径）；不传按订单实付，写入工单「实付金额」字段 |
 | `--allow-duplicate` | 已有发票工单仍创建（聚水潭唯一校验仍可能拒绝） |
 | `--execute` | 真实提交；不传只预览 |
 | `--dry-run` | 干跑；强制跳过提交 |
 | 旧参数 `--address/--phone/--bank/--bank-account` | 兼容，合并进专票字段 |
-| 旧参数 `--amount/--quantity/--shop-name/--invoice-type` | 兼容但忽略（取订单实付/订单/规则），输出 `ignored_legacy_args` |
+| 旧参数 `--quantity/--shop-name/--invoice-type` | 兼容但忽略（取订单/规则），输出 `ignored_legacy_args` |
 
 ## 执行流程（Steps）
 
@@ -97,7 +100,7 @@ python3 run.py 发票工单 --order-id <线上订单号> --title <公司抬头> 
 
 ## Hermes 调用建议
 
-✅ 可自动调用，但真实提交必须显式确认并加 `--execute`。调用方给出订单号和抬头即可（公司再给税号）；不要追问金额、店铺、开票主体，只有店铺映射缺失时再要求人工补 `--invoice-entity`。
+✅ 可自动调用，但真实提交必须显式确认并加 `--execute`。调用方给出订单号和抬头即可（公司再给税号）；**发票通知场景须把通知里的开票金额用 `--amount` 传入**（否则工单按订单实付，开票金额会对不上）；不要追问金额、店铺、开票主体，只有店铺映射缺失时再要求人工补 `--invoice-entity`。
 
 ## Codex 开发建议
 
